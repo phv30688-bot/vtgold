@@ -637,6 +637,8 @@ html{scroll-behavior:auto}
 .inner .hd.no-tag+main{padding-top:calc(var(--head-top) - 20px)}
 .hero{padding-top:150px}
 @media (max-width:1240px){.hd-menu li+li::before{margin:0 12px}.hd-menu a{font-size:.72rem;letter-spacing:.11em}.hd-r2,.top.solid .hd-r2{gap:16px}.hd-mini{font-size:.9rem;letter-spacing:.3em}.hd-tim input{width:142px}}
+.hd-menu a[href$="qua-tet-2027.html"]{color:var(--gold-sang)}
+@media (min-width:1021px) and (max-width:1240px){.hd-menu li+li::before{margin:0 8px}.hd-menu a{letter-spacing:.07em;font-size:.7rem}.hd-r2,.top.solid .hd-r2{gap:12px}.hd-mini{letter-spacing:.2em}.hd-tim input{width:134px;font-size:.78rem}}
 @media (max-width:1020px){
 :root{--head:68px;--head-top:106px}
 .hd-r1{grid-template-columns:1fr;padding:12px 56px 4px}
