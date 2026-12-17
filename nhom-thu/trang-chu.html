@@ -26,12 +26,17 @@
 <main id="noi-dung">
 <style>
 .h-wrap{max-width:1160px;margin:0 auto;padding:72px var(--gutter) 0}
-.h-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-top:48px}
+.h-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-top:48px}
 .h-hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.08;margin:0 0 20px}
 .h-hero h1 em{color:var(--gold-sang)}
-.h-hero figure{margin:0;max-width:460px;justify-self:end}
-.h-hero figure img{display:block;width:100%;height:auto;border:1px solid var(--vien);box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.h-hero figcaption{color:var(--chu-mo);font-size:.86rem;margin-top:10px;text-align:center}
+/* vòng quay tác phẩm: mẫu tiến ra trước thì lớn dần, đi qua thì nhỏ lại */
+.vq{position:relative;overflow:hidden;min-width:0;width:100%;aspect-ratio:1;perspective:1300px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.vq:active{cursor:grabbing}
+.vq-mau{position:absolute;left:50%;top:47%;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;box-sizing:border-box;display:block;border:1px solid var(--gold);padding:5px;background:#121319;backface-visibility:hidden;box-shadow:0 30px 44px -22px #000}
+.vq-mau img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vq-mau:focus-visible{outline:2px solid var(--gold-sang);outline-offset:4px}
+.vq-san{position:absolute;left:10%;right:10%;bottom:9%;height:13%;border-radius:50%;border:1px solid rgba(217,195,146,.35);box-shadow:0 0 50px rgba(217,195,146,.18),inset 0 0 30px rgba(217,195,146,.12)}
 .h-intro{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .h-intro h2{margin-top:0}
 .h-usp{font-family:var(--serif);font-size:1.3rem;color:var(--gold-sang);line-height:1.45}
@@ -74,9 +79,9 @@
 }
 @media (max-width:640px){
 .h-wrap{padding-top:52px}
-.h-hero,.h-intro{grid-template-columns:1fr;gap:28px}
+.h-hero,.h-intro{grid-template-columns:minmax(0,1fr);gap:28px}
 .h-hero{padding-top:8px}
-.h-hero figure{justify-self:center}
+.vq-mau{width:54%;margin:-27% 0 0 -27%}
 }
 @media (prefers-reduced-motion:reduce){.ke-bia,[data-hien] .ke-dung{transition:none!important}}
 </style>
@@ -111,8 +116,7 @@
 <p class="lead">Quà tặng dát vàng, cho những khoảnh khắc muốn được giữ lại.</p>
 <p class="actions"><a class="button" href="../tu-van.html">Nhận tư vấn</a> <a class="more" href="#cac-nhom">Chọn tác phẩm</a></p>
 </div>
-<figure><a href="bieu-trung-di-san.html"><img src="../assets/an-rong.jpg" alt="Ấn Rồng dát vàng" width="1000" height="1000"></a>
-<figcaption>Ấn Rồng</figcaption></figure>
+<div class="vq" data-vq role="group" aria-label="Tác phẩm tiêu biểu"><a class="vq-mau" href="bieu-trung-di-san.html" draggable="false"><img draggable="false" src="../assets/an-rong.jpg" alt="Ấn Rồng dát vàng" width="1000" height="1000"></a><a class="vq-mau" href="thuyen-buom.html#m731" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0065_9ba0b304c1_01_106f229503ca4ceb8baf6d3047ddcf43.jpg" alt="Tranh Thuyền Buồm, mẫu Xanh, dạng đứng" width="1000" height="1000"></a><a class="vq-mau" href="tuong-rong.html#m217" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0309_5d21d02584_01_7622bea8212641aaa7e696f17dd92a3f.jpg" alt="Tượng Rồng, mẫu Vờn ngọc" width="1000" height="1000"></a><a class="vq-mau" href="mo-hinh-thuyen-buom.html#m178" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0039_51546c4f23_01_d4812526f25842adabd9fd756def298a.jpg" alt="Mô Hình Thuyền Buồm, mẫu Cỡ nhỏ" width="1000" height="1000"></a><a class="vq-mau" href="tieu-canh-sen.html#m10" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0357_58808d4ec3_01_419bef4b52aa4532819ce75a9a28d631.jpg" alt="Bình và Chậu Sen, mẫu Bình Hoa Sen" width="1000" height="1000"></a><a class="vq-mau" href="ngua-ma-dao.html#m246" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3650-0007_fb6cb484b0_01_406bc1b19c5d48f6b26b6c49b28a2040.jpg" alt="Tranh Ngựa, mẫu Tám ngựa, mặt trời" width="1000" height="1000"></a><a class="vq-mau" href="tuong-ngua.html#m198" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/01_act-bt-0029_chinh-dien_658044b25acd43cdbe69bea6cba7e2f5.jpg" alt="Tượng Ngựa, mẫu Chiến Thắng" width="1000" height="1000"></a><a class="vq-mau" href="hoa-lan.html#m4" draggable="false"><img draggable="false" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0347_356e78c9c3_01_1e8dafa0e93946ffbb2eac6e043680c6.jpg" alt="Bình và Chậu Lan, mẫu 2 cành" width="1000" height="1000"></a><div class="vq-san" aria-hidden="true"></div></div>
 </section>
 
 <section class="h-wrap h-intro">
@@ -176,6 +180,64 @@
   window.addEventListener("pageshow", function () {
     [].forEach.call(document.querySelectorAll(".chon"), function (a) { a.classList.remove("chon"); a.blur(); });
   });
+})();
+</script>
+<script>
+(function () {
+  var stage = document.querySelector("[data-vq]");
+  if (!stage) return;
+  var items = [].slice.call(stage.querySelectorAll(".vq-mau")), n = items.length;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pos = 0, from = 0, to = 0, run = 1, hold = false, seen = true, moved = 0, x0 = null, p0 = 0;
+  var PACE = 4, TURN = 1.2;  /* quay đều: PACE giây đi hết một mẫu; TURN: giây đưa mẫu được bấm ra giữa */
+  function wrap(d) { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function draw() {
+    var w = items[0].offsetWidth, r = w * 1.38;
+    items.forEach(function (it, i) {
+      var d = wrap(i - pos), a = Math.abs(d), deg = d * 360 / n, c = Math.cos(deg * Math.PI / 180);
+      var near = Math.max(0, 1 - a), grow = near * near * (3 - 2 * near);  /* 0 ở hai bên, 1 khi đứng chính giữa */
+      it.style.transform = "translateZ(" + -r + "px) rotateY(" + deg + "deg) translateZ(" + r + "px) scale(" + (.88 + .42 * grow) + ")";
+      it.style.filter = "brightness(" + (.34 + .26 * Math.pow(Math.max(0, c), 2) + .4 * grow) + ")";
+      it.style.zIndex = 100 + Math.round(c * 90);
+      it.style.visibility = c < -.05 ? "hidden" : "visible";
+      it.style.borderColor = grow > .5 ? "var(--gold-sang)" : "";
+      it.tabIndex = a < 1.5 ? 0 : -1;
+    });
+  }
+  function go(target) { from = pos; to = target; run = 0; if (calm) { pos = to; run = 1; draw(); } }
+  stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; p0 = pos; moved = 0; });
+  window.addEventListener("pointermove", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) { pos = from = to = p0 - dx / (stage.clientWidth * .35); run = 1; draw(); }
+  });
+  function up() { if (x0 === null) return; x0 = null; if (moved > 6 && calm) go(Math.round(pos)); }
+  window.addEventListener("pointerup", up);
+  window.addEventListener("pointercancel", up);
+  stage.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) hold = true; });  /* chỉ khi dùng bàn phím */
+  stage.addEventListener("focusout", function () { hold = false; });
+  /* bấm mẫu bên cạnh: đưa ra trước; bấm mẫu đang ở trước: mở trang */
+  stage.addEventListener("click", function (e) {
+    if (moved > 6 && e.detail) { e.preventDefault(); return; }
+    var i = items.indexOf(e.target.closest(".vq-mau"));
+    if (i < 0) return;
+    var d = wrap(i - pos);
+    if (Math.abs(d) > .5) { e.preventDefault(); go(Math.round(pos + d)); }
+  });
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(stage);
+  var last = performance.now();
+  function tick(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (seen && x0 === null) {
+      if (run < 1) { run = Math.min(1, run + dt / TURN); pos = from + (to - from) * ease(run); draw(); }
+      else if (!calm && !hold) { pos += dt / PACE; draw(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  draw();
+  requestAnimationFrame(tick);
+  window.addEventListener("resize", draw);
 })();
 </script>
 
