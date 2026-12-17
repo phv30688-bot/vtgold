@@ -154,6 +154,53 @@
 <p class="actions center-actions"><a class="more" href="qua-doanh-nghiep.html">Xem tuyển chọn</a></p>
 </section>
 
+<style>
+.blog{text-align:center}
+.blog-khung{position:relative;text-align:left}
+.blog-day{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px) / 3);gap:28px;list-style:none;margin:0;padding:0 0 4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.blog-day::-webkit-scrollbar{display:none}
+.blog-day li{scroll-snap-align:start;display:flex}
+.blog-day a{display:flex;flex-direction:column;width:100%;text-decoration:none;color:var(--chu);border:1px solid var(--vien);background:linear-gradient(180deg,#14161f,#0d0d11);transition:border-color .4s}
+.blog-day a:hover,.blog-day a:focus-visible{border-color:var(--gold)}
+.blog-anh{display:block;aspect-ratio:1;overflow:hidden}
+.blog-anh img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.blog-day a:hover img{transform:scale(1.04)}
+.blog-chu{display:flex;flex-direction:column;flex:1;gap:10px;padding:20px 22px 24px}
+.blog-ngay{display:flex;align-items:baseline;gap:8px;color:var(--gold-sang);font-size:.76rem;letter-spacing:.16em}
+.blog-ngay b{font:400 1.7rem/1 var(--serif);letter-spacing:0}
+.blog-chu h3{margin:0;font:400 1.18rem/1.4 var(--serif)}
+.blog-chu p{margin:0;font-size:.9rem;line-height:1.65;color:var(--chu-mo)}
+.blog-doc{margin-top:auto;padding-top:6px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-sang)}
+.blog-nut{position:absolute;top:32%;z-index:2;width:44px;height:44px;padding:0;background:#0a0a0dee;border:1px solid var(--gold);border-radius:50%;color:var(--gold-sang);font:400 1.5rem/1 var(--serif);cursor:pointer;transition:opacity .3s,background .3s}
+.blog-nut:hover{background:var(--gold);color:#0a0a0d}
+.blog-nut.truoc{left:-22px}.blog-nut.sau{right:-22px}
+.blog-nut:disabled{opacity:0;pointer-events:none}
+.blog .actions{margin-top:30px}
+@media (max-width:980px){.blog-day{grid-auto-columns:calc((100% - 20px) / 2);gap:20px}}
+@media (max-width:620px){.blog-day{grid-auto-columns:82%;gap:14px}.blog-nut{display:none}}
+</style>
+<section class="h-wrap blog" id="blog-tu-van"><div class="h-head"><h2>Blog tư vấn</h2><p class="lead">Tư vấn quà tặng.</p></div><div class="blog-khung"><button type="button" class="blog-nut truoc" aria-label="Bài trước">‹</button><ul class="blog-day" data-blog><li><a href="https://quatangdatvang.com/blogs/tu-van/cam-nang-chon-qua-tang-dat-vang-theo-doi-tuong-nhan" target="_blank" rel="noopener"><span class="blog-anh"><img src="../assets/mo-hinh-thuyen-buom.jpg" alt="Mô hình thuyền buồm dát vàng" width="1000" height="1000" loading="lazy"></span><span class="blog-chu"><span class="blog-ngay"><b>02</b>11/2026</span><h3>Cẩm Nang Chọn Quà Tặng Dát Vàng Theo Đối Tượng Nhận</h3><p>Chọn quà tặng dát vàng không khó, nhưng chọn đúng người, đúng mẫu lại là việc nhiều người băn khoăn nhất.</p><span class="blog-doc">Đọc bài</span></span></a></li><li><a href="https://quatangdatvang.com/blogs/tu-van/nghe-thuat-dat-vang-truyen-thong-va-cau-chuyen-vt-gold" target="_blank" rel="noopener"><span class="blog-anh"><img src="../assets/chau-lan-9-canh-co-dai.jpg" alt="Chậu lan chín cành dát vàng" width="1000" height="1000" loading="lazy"></span><span class="blog-chu"><span class="blog-ngay"><b>02</b>11/2026</span><h3>Nghệ thuật dát vàng truyền thống và câu chuyện VT Gold</h3><p>Với người Việt, vàng gắn với sự trang trọng, lòng biết ơn và mong ước về sự bền lâu.</p><span class="blog-doc">Đọc bài</span></span></a></li><li><a href="https://quatangdatvang.com/blogs/tu-van/qua-dat-vang-giao-di-tinh-dong-goi-bao-hiem-kiem-tra-khi-nhan" target="_blank" rel="noopener"><span class="blog-anh"><img src="../assets/dia-bieu-trung-hoa-sen-goc02.jpg" alt="Đĩa biểu trưng hoa sen" width="1000" height="1000" loading="lazy"></span><span class="blog-chu"><span class="blog-ngay"><b>30</b>10/2026</span><h3>Trước khi đóng gói: khóa đúng sản phẩm, người nhận và thời hạn</h3><p>Với quà có khắc tên, logo hoặc lời chúc, người đặt nên yêu cầu xác nhận bằng văn bản.</p><span class="blog-doc">Đọc bài</span></span></a></li><li><a href="https://quatangdatvang.com/blogs/tu-van/y-nghia-rong-dat-vang-qua-quyen-uy-co-phu-hop-voi-moi-lanh-dao" target="_blank" rel="noopener"><span class="blog-anh"><img src="../assets/an-rong.jpg" alt="Ấn Rồng dát vàng" width="1000" height="1000" loading="lazy"></span><span class="blog-chu"><span class="blog-ngay"><b>29</b>10/2026</span><h3>Ý nghĩa Rồng dát vàng: quà quyền uy có phù hợp với mọi lãnh đạo?</h3><p>Rồng là một trong những biểu tượng mạnh nhất trong nhóm quà tặng dành cho lãnh đạo.</p><span class="blog-doc">Đọc bài</span></span></a></li></ul><button type="button" class="blog-nut sau" aria-label="Bài sau">›</button></div><p class="actions center-actions"><a class="more" href="https://quatangdatvang.com/blogs/tu-van" target="_blank" rel="noopener">Xem tất cả bài viết</a></p></section><script>
+(function () {
+  var day = document.querySelector("[data-blog]");
+  if (!day) return;
+  var truoc = document.querySelector(".blog-nut.truoc"), sau = document.querySelector(".blog-nut.sau");
+  function moc() {
+    truoc.disabled = day.scrollLeft < 8;
+    sau.disabled = day.scrollLeft > day.scrollWidth - day.clientWidth - 8;
+  }
+  function lat(chieu) {
+    var the = day.children[0], cach = parseFloat(getComputedStyle(day).columnGap) || 0;
+    day.scrollBy({ left: chieu * (the.offsetWidth + cach), behavior: "smooth" });
+  }
+  truoc.addEventListener("click", function () { lat(-1); });
+  sau.addEventListener("click", function () { lat(1); });
+  day.addEventListener("scroll", moc, { passive: true });
+  window.addEventListener("resize", moc);
+  moc();
+})();
+</script>
+
+
 <section class="h-wrap h-end">
 <h2>Hãy cho VT Gold biết người nhận và dịp tặng.</h2>
 <p>VT Gold nhận cá nhân hoá: khắc tên, logo, thông điệp.</p>
