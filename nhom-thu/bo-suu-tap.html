@@ -66,7 +66,7 @@
 .bst-nut button:hover:not(:disabled),.bst-nut button:focus-visible{border-color:var(--gold-sang);color:var(--gold-sang)}
 .bst-nut button:disabled{opacity:.3;cursor:default}
 .bst-nut span{font-size:.82rem;color:var(--chu-mo);min-width:8.5em;text-align:center}
-.sach.lat~.bst-nut,.sach.cuon~.bst-nut{display:flex}
+.sach.lat~.bst-nut,.sach.don~.bst-nut{display:flex}
 
 /* cuốn mở hai trang, lật quanh gáy */
 .sach.lat{position:relative;width:min(1100px,100%);height:clamp(390px,calc(100vh - 214px),680px);margin:0 auto;perspective:2600px;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
@@ -80,53 +80,76 @@
 .sach.lat .mat-truoc::after{background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 9%)}
 .sach.lat .mat-sau::after{background:linear-gradient(270deg,rgba(0,0,0,.55),transparent 9%)}
 
-/* điện thoại: vuốt ngang từng trang */
-.sach.cuon{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.sach.cuon .la{display:contents}
-.sach.cuon .mat{flex:0 0 100%;scroll-snap-align:center;margin:0;min-height:0;height:clamp(440px,calc(100vh - 260px),620px);overflow:hidden;padding:26px 22px}
-@media (max-width:759px){.bst{padding:10px 14px 32px}.bst-nut{gap:10px}.bst-nut button{padding:8px 12px}.bst-nut span{min-width:6.5em}.luoi{gap:12px}.o-nhom span.ten{font-size:.86rem}}
-@media (prefers-reduced-motion:reduce){.sach,.sach .la,.o-nhom img{transition:none!important}}
+/* điện thoại: một trang, lật quanh gáy bên trái */
+.sach.don{position:relative;height:clamp(440px,calc(100vh - 250px),640px);margin:0 6px 0 8px;perspective:1500px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sach.don::before{content:"";position:absolute;left:-8px;top:2px;bottom:2px;width:8px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#1a160f,#b39256 55%,#3a3020)}
+.sach.don::after{content:"";position:absolute;right:-6px;top:7px;bottom:7px;width:6px;background:repeating-linear-gradient(90deg,#121319 0 1px,#6b5c3c 1px 2px)}
+.sach.don .la{display:contents}
+.sach.don .mat{position:absolute;inset:0;margin:0;min-height:0;overflow:hidden;padding:26px 20px;transform-origin:left center;box-shadow:0 26px 40px -24px #000;cursor:pointer;
+ transition:transform .95s cubic-bezier(.4,.05,.2,1),opacity .2s ease,box-shadow .4s}
+.sach.don .mat.qua{transform:rotateY(-125deg);opacity:0;pointer-events:none;transition:transform .95s cubic-bezier(.4,.05,.2,1),opacity .35s ease .6s,box-shadow .4s}
+.sach.don .mat.dang{box-shadow:22px 0 44px rgba(0,0,0,.75);background:linear-gradient(100deg,#0d0e12,#23242d 55%,#14151b)}
+.sach.don .mat::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 10%)}
+.sach.don .mat>*{transition:visibility 0s linear .45s}
+.sach.don .mat.qua>*{visibility:hidden}
+.sach.don .mat.dang>*{transition:visibility 0s linear .45s}
+.sach.don .mat.keo>*{transition:none;visibility:visible}
+.sach.don .mat.keo.lung>*{visibility:hidden}
+.sach.don .mat.xa>*{display:none}
+.sach.don .luoi{grid-template-rows:auto auto;align-content:center;row-gap:26px}
+.sach.don .o-nhom span.khung{flex:none}
+.sach.don .o-nhom img{height:auto}
+.mat.bia::before{inset:14px;border-color:var(--gold);box-shadow:inset 0 0 0 5px #121319,inset 0 0 0 6px var(--vien)}
+.mo{margin-top:18px!important;font-family:var(--serif);font-style:italic;color:var(--gold-sang);animation:moi 2.4s ease-in-out infinite}
+@keyframes moi{0%,100%{opacity:.55;transform:translateX(0)}50%{opacity:1;transform:translateX(6px)}}
+@media (max-width:759px){.bst{padding:10px 14px 32px;overflow:hidden}.bst-nut{gap:10px}.bst-nut button{padding:8px 12px}.bst-nut span{min-width:6.5em}.luoi{gap:12px}.o-nhom span.ten{font-size:.86rem}}
+@media (prefers-reduced-motion:reduce){.sach,.sach .la,.sach .mat,.sach .mat>*,.o-nhom img{transition:none!important}.mo{animation:none}}
 </style>
 <div class="bst"><h1>Bộ sưu tập</h1>
-<div class="sach" data-sach><div class="la"><div class="mat mat-truoc bia"><div class="giua"><p class="nho">VT Gold</p><i class="thoi"></i><p class="to">Bộ sưu tập</p><p class="nho" lang="en">Where Gold Becomes Legacy</p></div></div><div class="mat mat-sau"><div class="giua"><p class="nho">Mục lục</p><ul class="mucluc"><li><a href="#bst-n1">Tranh dát vàng</a></li><li><a href="#bst-n2">Tranh chữ</a></li><li><a href="#bst-n3">Tượng</a></li><li><a href="#bst-n4">Trưng bày</a></li><li><a href="#bst-n5">Quà bàn làm việc</a></li></ul></div></div></div><div class="la"><div class="mat mat-truoc"><div class="giua"><i class="thoi"></i><p class="cau">Không bán vàng. Bán giá trị được biểu trưng bằng vàng.</p><p class="phu">Quà tặng dát vàng, cho những khoảnh khắc muốn được giữ lại.</p></div></div><div class="mat mat-sau" data-bo="n1" data-mo="n1"><div class="giua ten-bo" style="flex:none"><p class="nho">19 nhóm tác phẩm</p><h2>Tranh dát vàng</h2><p class="phu">Thuyền, sen, ngựa, cá chép và những hình ảnh gần gũi với người Việt.</p><p><a href="loai-tranh.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0065_9ba0b304c1_01_106f229503ca4ceb8baf6d3047ddcf43.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n1"><div class="luoi"><a class="o-nhom" href="thuyen-buom.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0065_9ba0b304c1_01_106f229503ca4ceb8baf6d3047ddcf43.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Thuyền Buồm</span></a><a class="o-nhom" href="ngua-ma-dao.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3650-0007_fb6cb484b0_01_406bc1b19c5d48f6b26b6c49b28a2040.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Ngựa</span></a><a class="o-nhom" href="ca-chep-va-hoa.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2424-0005_487a371b29_01_c585b675688d416da7388bed80d04712.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cá Chép và Hoa</span></a><a class="o-nhom" href="ca-chep-vuot-vu-mon.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3540-0004_58483c5954_01_e4dd64d312404e1b9463ae7efafaaebe.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cá Chép Vượt Vũ Môn</span></a></div></div><div class="mat mat-sau" data-bo="n1"><div class="luoi"><a class="o-nhom" href="dan-ca.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-6161-0002_2cbb57a7b8_01_0a881a8e1f304043bba5d6749b34527e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cửu Ngư, Đàn Cá</span></a><a class="o-nhom" href="ca-rong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-5590-0011_1a9797970a_01_d75cf29b43eb4ca28f7c8b8751033447.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cá Rồng</span></a><a class="o-nhom" href="rong-va-phuong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-4681-0018_chinh-dien_cba9a76193f944ebbb6acf9803284803.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Rồng và Phượng</span></a><a class="o-nhom" href="ho-va-dai-bang.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3540-0017_b0d8fe37ce_01_918e2c35637b4a6aa3d7547ee8aa8183.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Hổ và Đại Bàng</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n1"><div class="luoi"><a class="o-nhom" href="linh-vat-cat-tuong.html"><span class="khung"><img src="../assets/drive/522-ga-ben-truc-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Dê, Trâu, Gà, Mèo, Chó</span></a><a class="o-nhom" href="tung-hac.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0116_04f190a883_01_33dab5db493f4381bb7a435c3fbadfbd.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Tùng Hạc</span></a><a class="o-nhom" href="doi-chim-cong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-80150-0002_chinh-dien_9e18273d35f54f3a9f8a6ce1cfa8b2e8.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Đôi Chim Công</span></a><a class="o-nhom" href="doi-chim-sum-vay.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0054_19f24fef6b_01_4e7cfc5185eb467c80f3571a33f79420.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Đôi Thiên Nga, Họa Mi</span></a></div></div><div class="mat mat-sau" data-bo="n1"><div class="luoi"><a class="o-nhom" href="hoa-sen.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3540-0016_d3becbfb5b_01_f5ae2e0bd6664248b796e34aaddf87b7.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Hoa Sen</span></a><a class="o-nhom" href="tu-quy-va-hoa.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2026-0061_21da753bc4_01_2ca432aa7b3742f89a5c94c9604927b6.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Tứ Quý và Mẫu Đơn</span></a><a class="o-nhom" href="cay-tai-loc.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-3338-0001_chinh-dien_c575893b99a148298af3de22f3e760c7.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cây Tài Lộc và Bông Lúa</span></a><a class="o-nhom" href="phat-giao-bo-de.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0093_3ee61bccf7_01_3dadf1fbc6f54aecb8c3e517e517a32e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Phật, Bồ Tát, Bồ Đề</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n1"><div class="luoi"><a class="o-nhom" href="phuc-loc-tho.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0047_ef790dad63_01_cfa141f2f8184b219de36b47c79368a2.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Phúc Lộc Thọ</span></a><a class="o-nhom" href="danh-thang-dat-viet.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3535-0033_0d59126fd2_01_26cf2bf564034fb1bb87e1cadde27424.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Biểu Tượng Việt Nam</span></a><a class="o-nhom" href="tinh-than.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3535-0010_aac16f151e_01_576b2c1f2ab945698ab02bb70d416691.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cưới và Gia Đình</span></a></div></div><div class="mat mat-sau" data-bo="n2" data-mo="n2"><div class="giua ten-bo" style="flex:none"><p class="nho">6 nhóm tác phẩm</p><h2>Tranh chữ</h2><p class="phu">Một chữ treo lên, một điều muốn gửi.</p><p><a href="loai-tranh-chu.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2424-0071_f3c66ad412_01_91bc0b59de1b461baf6094f1fd39936b.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n2"><div class="luoi"><a class="o-nhom" href="phuc-loc-phat.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0079_594c0752e5_01_3fbbaf1cab994493b834e862d7cd61fc.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Phúc, Lộc, Phát</span></a><a class="o-nhom" href="chu-tho.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-4545-0023_9ca0b28112_01_90c94f2986ab4c3fb28cc1738191e0c6.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Thọ</span></a><a class="o-nhom" href="chu-tam.html"><span class="khung"><img src="../assets/drive/394-chu-tam-hoa-sen-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Tâm</span></a><a class="o-nhom" href="an-hanh-phuc.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3030-0054_0c9001377f_01_57d6243690504fa297f6fc3c887805ef.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ An, Hạnh Phúc</span></a></div></div><div class="mat mat-sau" data-bo="n2"><div class="luoi"><a class="o-nhom" href="cha-me-tri-an.html"><span class="khung"><img src="../assets/drive/315-chu-cha-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Cha Mẹ, Tri Ân</span></a><a class="o-nhom" href="mot-chu-gui-trao.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0078_bc0de25030_01_37ad4c2cf2044a7d95f4fca00e42e11e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Một Chữ Gửi Trao</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n2"><a class="o-nhom" style="flex:1" href="chu-tho.html#m369"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-4545-0023_9ca0b28112_01_90c94f2986ab4c3fb28cc1738191e0c6.jpg" alt="Tranh Chữ Thọ, mẫu Chữ Thọ" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Thọ</span></a></div><div class="mat mat-sau" data-bo="n3" data-mo="n3"><div class="giua ten-bo" style="flex:none"><p class="nho">8 nhóm tác phẩm</p><h2>Tượng</h2><p class="phu">Hình khối để chiêm ngắm. Ý nghĩa để giữ lại.</p><p><a href="loai-tuong.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0154_71779a00c9_01_fd1af9726c6a4d32bad6be4f8292a966.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n3"><div class="luoi"><a class="o-nhom" href="tuong-rong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0309_5d21d02584_01_7622bea8212641aaa7e696f17dd92a3f.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Rồng</span></a><a class="o-nhom" href="tu-tuong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0250_a960dc2bf1_01_cdd123ace48843b9a30dfd05740d6cb0.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Tứ Tượng</span></a><a class="o-nhom" href="tuong-ngua.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-bt-0029_chinh-dien_658044b25acd43cdbe69bea6cba7e2f5.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Ngựa</span></a><a class="o-nhom" href="con-giap.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0226_e8e0577f4e_01_a67ffc6b8fa944af8674d6033a2dcbb9.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Con Giáp</span></a></div></div><div class="mat mat-sau" data-bo="n3"><div class="luoi"><a class="o-nhom" href="linh-vat-chieu-tai.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0222_db635db930_01_5f53f91b36e949829be4bf2fb222d65f.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Tỳ Hưu và Linh Vật</span></a><a class="o-nhom" href="tuong-phat.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0241_d0f8493e87_01_a8f8b1e6db284fa989d7b3d8adf4f84b.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Phật, Bồ Tát</span></a><a class="o-nhom" href="chim-cat-tuong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0051_f572a79a42_01_2b52a9144d684c86a805308ba1b923da.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Chim Cát Tường</span></a><a class="o-nhom" href="tuong-ca.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0156_7b34480aa2_01_ac366724b4194609b4e35ef2a5472198.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Cá Chép, Cá Rồng</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n3"><a class="o-nhom" style="flex:1" href="chim-cat-tuong.html#m883"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0061_54df5870fa_01_1711611ea8e7422a99def42e36a74c9a.jpg" alt="Tượng Chim Cát Tường, mẫu Đại Bàng" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Chim Cát Tường</span></a></div><div class="mat mat-sau" data-bo="n4" data-mo="n4"><div class="giua ten-bo" style="flex:none"><p class="nho">6 nhóm tác phẩm</p><h2>Trưng bày</h2><p class="phu">Những vật được đặt ở nơi trang trọng, và ở lại đó.</p><p><a href="loai-trung-bay.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0242_370a95ef43_01_e94a9bcad1d9451e817e07c09035b24b.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n4"><div class="luoi"><a class="o-nhom" href="mo-hinh-thuyen-buom.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0039_51546c4f23_01_d4812526f25842adabd9fd756def298a.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Mô Hình Thuyền Buồm</span></a><a class="o-nhom" href="tieu-canh-sen.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0357_58808d4ec3_01_419bef4b52aa4532819ce75a9a28d631.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Bình và Chậu Sen</span></a><a class="o-nhom" href="hoa-lan.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0347_356e78c9c3_01_1e8dafa0e93946ffbb2eac6e043680c6.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Bình và Chậu Lan</span></a><a class="o-nhom" href="cay-the.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0282_fea7c23dbd_01_68e223f2c75a4ad38fa03896c6d687fe.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Cây Mai, Tùng, Kim Ngân</span></a></div></div><div class="mat mat-sau" data-bo="n4"><div class="luoi"><a class="o-nhom" href="bieu-trung-di-san.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0121_fab703f407_01_8072652909db4033944d48c1b0c98259.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Ấn Rồng và Trống Đồng</span></a><a class="o-nhom" href="nhu-y-truong-tho.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0322_f25bd5b9ec_01_e495d6b12f7d4a62a0c4e22218af2be7.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Như Ý, Nguyên Bảo, Đào Thọ</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n4"><a class="o-nhom" style="flex:1" href="bieu-trung-di-san.html#m964"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0273_6c9b06bcd8_01_2218873f2e2c4793bcae5954655e14e8.jpg" alt="Ấn Rồng và Trống Đồng, mẫu Trống đồng" width="1000" height="1000" loading="lazy"></span><span class="ten">Ấn Rồng và Trống Đồng</span></a></div><div class="mat mat-sau" data-bo="n5" data-mo="n5"><div class="giua ten-bo" style="flex:none"><p class="nho">3 nhóm tác phẩm</p><h2>Quà bàn làm việc</h2><p class="phu">Những món nhỏ, đặt trong tầm mắt mỗi ngày.</p><p><a href="loai-ban-lam-viec.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n5"><div class="luoi"><a class="o-nhom" href="chan-giay-pha-le.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Chặn Giấy Pha Lê</span></a><a class="o-nhom" href="qua-ban-lam-viec.html"><span class="khung"><img src="../assets/drive/14-but-van-xuong-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Bút và Cốc Để Bàn</span></a><a class="o-nhom" href="dia-bieu-trung.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-dp-0005_7cd0f74e93_01_d52d7c42bb314eb9a3d6c2a89a1c211e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Đĩa Trưng Bày</span></a></div></div><div class="mat mat-sau bia"><div class="giua"><i class="thoi"></i><p class="cau">Hãy cho VT Gold biết người nhận và dịp tặng.</p><a class="button" href="../tu-van.html">Nhận tư vấn</a><p><a href="index.html">Xem tất cả 42 nhóm tác phẩm</a></p></div></div></div></div>
+<div class="sach" data-sach><div class="la"><div class="mat mat-truoc bia"><div class="giua"><p class="nho">VT Gold</p><i class="thoi"></i><p class="to">Bộ sưu tập</p><p class="nho" lang="en">Where Gold Becomes Legacy</p><p class="mo">Mở sách ›</p></div></div><div class="mat mat-sau"><div class="giua"><p class="nho">Mục lục</p><ul class="mucluc"><li><a href="#bst-n1">Tranh dát vàng</a></li><li><a href="#bst-n2">Tranh chữ</a></li><li><a href="#bst-n3">Tượng</a></li><li><a href="#bst-n4">Trưng bày</a></li><li><a href="#bst-n5">Quà bàn làm việc</a></li></ul></div></div></div><div class="la"><div class="mat mat-truoc"><div class="giua"><i class="thoi"></i><p class="cau">Không bán vàng. Bán giá trị được biểu trưng bằng vàng.</p><p class="phu">Quà tặng dát vàng, cho những khoảnh khắc muốn được giữ lại.</p></div></div><div class="mat mat-sau" data-bo="n1" data-mo="n1"><div class="giua ten-bo" style="flex:none"><p class="nho">19 nhóm tác phẩm</p><h2>Tranh dát vàng</h2><p class="phu">Thuyền, sen, ngựa, cá chép và những hình ảnh gần gũi với người Việt.</p><p><a href="loai-tranh.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0065_9ba0b304c1_01_106f229503ca4ceb8baf6d3047ddcf43.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n1"><div class="luoi"><a class="o-nhom" href="thuyen-buom.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0065_9ba0b304c1_01_106f229503ca4ceb8baf6d3047ddcf43.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Thuyền Buồm</span></a><a class="o-nhom" href="ngua-ma-dao.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3650-0007_fb6cb484b0_01_406bc1b19c5d48f6b26b6c49b28a2040.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Ngựa</span></a><a class="o-nhom" href="ca-chep-va-hoa.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2424-0005_487a371b29_01_c585b675688d416da7388bed80d04712.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cá Chép và Hoa</span></a><a class="o-nhom" href="ca-chep-vuot-vu-mon.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3540-0004_58483c5954_01_e4dd64d312404e1b9463ae7efafaaebe.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cá Chép Vượt Vũ Môn</span></a></div></div><div class="mat mat-sau" data-bo="n1"><div class="luoi"><a class="o-nhom" href="dan-ca.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-6161-0002_2cbb57a7b8_01_0a881a8e1f304043bba5d6749b34527e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cửu Ngư, Đàn Cá</span></a><a class="o-nhom" href="ca-rong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-5590-0011_1a9797970a_01_d75cf29b43eb4ca28f7c8b8751033447.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cá Rồng</span></a><a class="o-nhom" href="rong-va-phuong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-4681-0018_chinh-dien_cba9a76193f944ebbb6acf9803284803.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Rồng và Phượng</span></a><a class="o-nhom" href="ho-va-dai-bang.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3540-0017_b0d8fe37ce_01_918e2c35637b4a6aa3d7547ee8aa8183.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Hổ và Đại Bàng</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n1"><div class="luoi"><a class="o-nhom" href="linh-vat-cat-tuong.html"><span class="khung"><img src="../assets/drive/522-ga-ben-truc-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Dê, Trâu, Gà, Mèo, Chó</span></a><a class="o-nhom" href="tung-hac.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0116_04f190a883_01_33dab5db493f4381bb7a435c3fbadfbd.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Tùng Hạc</span></a><a class="o-nhom" href="doi-chim-cong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-80150-0002_chinh-dien_9e18273d35f54f3a9f8a6ce1cfa8b2e8.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Đôi Chim Công</span></a><a class="o-nhom" href="doi-chim-sum-vay.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0054_19f24fef6b_01_4e7cfc5185eb467c80f3571a33f79420.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Đôi Thiên Nga, Họa Mi</span></a></div></div><div class="mat mat-sau" data-bo="n1"><div class="luoi"><a class="o-nhom" href="hoa-sen.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3540-0016_d3becbfb5b_01_f5ae2e0bd6664248b796e34aaddf87b7.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Hoa Sen</span></a><a class="o-nhom" href="tu-quy-va-hoa.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2026-0061_21da753bc4_01_2ca432aa7b3742f89a5c94c9604927b6.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Tứ Quý và Mẫu Đơn</span></a><a class="o-nhom" href="cay-tai-loc.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-3338-0001_chinh-dien_c575893b99a148298af3de22f3e760c7.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cây Tài Lộc và Bông Lúa</span></a><a class="o-nhom" href="phat-giao-bo-de.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0093_3ee61bccf7_01_3dadf1fbc6f54aecb8c3e517e517a32e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Phật, Bồ Tát, Bồ Đề</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n1"><div class="luoi"><a class="o-nhom" href="phuc-loc-tho.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0047_ef790dad63_01_cfa141f2f8184b219de36b47c79368a2.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Phúc Lộc Thọ</span></a><a class="o-nhom" href="danh-thang-dat-viet.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3535-0033_0d59126fd2_01_26cf2bf564034fb1bb87e1cadde27424.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Biểu Tượng Việt Nam</span></a><a class="o-nhom" href="tinh-than.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3535-0010_aac16f151e_01_576b2c1f2ab945698ab02bb70d416691.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Cưới và Gia Đình</span></a></div></div><div class="mat mat-sau" data-bo="n2" data-mo="n2"><div class="giua ten-bo" style="flex:none"><p class="nho">6 nhóm tác phẩm</p><h2>Tranh chữ</h2><p class="phu">Một chữ treo lên, một điều muốn gửi.</p><p><a href="loai-tranh-chu.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2424-0071_f3c66ad412_01_91bc0b59de1b461baf6094f1fd39936b.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n2"><div class="luoi"><a class="o-nhom" href="phuc-loc-phat.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0079_594c0752e5_01_3fbbaf1cab994493b834e862d7cd61fc.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Phúc, Lộc, Phát</span></a><a class="o-nhom" href="chu-tho.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-4545-0023_9ca0b28112_01_90c94f2986ab4c3fb28cc1738191e0c6.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Thọ</span></a><a class="o-nhom" href="chu-tam.html"><span class="khung"><img src="../assets/drive/394-chu-tam-hoa-sen-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Tâm</span></a><a class="o-nhom" href="an-hanh-phuc.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-3030-0054_0c9001377f_01_57d6243690504fa297f6fc3c887805ef.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ An, Hạnh Phúc</span></a></div></div><div class="mat mat-sau" data-bo="n2"><div class="luoi"><a class="o-nhom" href="cha-me-tri-an.html"><span class="khung"><img src="../assets/drive/315-chu-cha-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Cha Mẹ, Tri Ân</span></a><a class="o-nhom" href="mot-chu-gui-trao.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2020-0078_bc0de25030_01_37ad4c2cf2044a7d95f4fca00e42e11e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Một Chữ Gửi Trao</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n2"><a class="o-nhom" style="flex:1" href="chu-tho.html#m369"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-4545-0023_9ca0b28112_01_90c94f2986ab4c3fb28cc1738191e0c6.jpg" alt="Tranh Chữ Thọ, mẫu Chữ Thọ" width="1000" height="1000" loading="lazy"></span><span class="ten">Tranh Chữ Thọ</span></a></div><div class="mat mat-sau" data-bo="n3" data-mo="n3"><div class="giua ten-bo" style="flex:none"><p class="nho">8 nhóm tác phẩm</p><h2>Tượng</h2><p class="phu">Hình khối để chiêm ngắm. Ý nghĩa để giữ lại.</p><p><a href="loai-tuong.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0154_71779a00c9_01_fd1af9726c6a4d32bad6be4f8292a966.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n3"><div class="luoi"><a class="o-nhom" href="tuong-rong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0309_5d21d02584_01_7622bea8212641aaa7e696f17dd92a3f.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Rồng</span></a><a class="o-nhom" href="tu-tuong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0250_a960dc2bf1_01_cdd123ace48843b9a30dfd05740d6cb0.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Tứ Tượng</span></a><a class="o-nhom" href="tuong-ngua.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/01_act-bt-0029_chinh-dien_658044b25acd43cdbe69bea6cba7e2f5.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Ngựa</span></a><a class="o-nhom" href="con-giap.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0226_e8e0577f4e_01_a67ffc6b8fa944af8674d6033a2dcbb9.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Con Giáp</span></a></div></div><div class="mat mat-sau" data-bo="n3"><div class="luoi"><a class="o-nhom" href="linh-vat-chieu-tai.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0222_db635db930_01_5f53f91b36e949829be4bf2fb222d65f.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Tỳ Hưu và Linh Vật</span></a><a class="o-nhom" href="tuong-phat.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0241_d0f8493e87_01_a8f8b1e6db284fa989d7b3d8adf4f84b.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Phật, Bồ Tát</span></a><a class="o-nhom" href="chim-cat-tuong.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0051_f572a79a42_01_2b52a9144d684c86a805308ba1b923da.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Chim Cát Tường</span></a><a class="o-nhom" href="tuong-ca.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0156_7b34480aa2_01_ac366724b4194609b4e35ef2a5472198.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Cá Chép, Cá Rồng</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n3"><a class="o-nhom" style="flex:1" href="chim-cat-tuong.html#m883"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0061_54df5870fa_01_1711611ea8e7422a99def42e36a74c9a.jpg" alt="Tượng Chim Cát Tường, mẫu Đại Bàng" width="1000" height="1000" loading="lazy"></span><span class="ten">Tượng Chim Cát Tường</span></a></div><div class="mat mat-sau" data-bo="n4" data-mo="n4"><div class="giua ten-bo" style="flex:none"><p class="nho">6 nhóm tác phẩm</p><h2>Trưng bày</h2><p class="phu">Những vật được đặt ở nơi trang trọng, và ở lại đó.</p><p><a href="loai-trung-bay.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0242_370a95ef43_01_e94a9bcad1d9451e817e07c09035b24b.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n4"><div class="luoi"><a class="o-nhom" href="mo-hinh-thuyen-buom.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0039_51546c4f23_01_d4812526f25842adabd9fd756def298a.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Mô Hình Thuyền Buồm</span></a><a class="o-nhom" href="tieu-canh-sen.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0357_58808d4ec3_01_419bef4b52aa4532819ce75a9a28d631.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Bình và Chậu Sen</span></a><a class="o-nhom" href="hoa-lan.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0347_356e78c9c3_01_1e8dafa0e93946ffbb2eac6e043680c6.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Bình và Chậu Lan</span></a><a class="o-nhom" href="cay-the.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0282_fea7c23dbd_01_68e223f2c75a4ad38fa03896c6d687fe.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Cây Mai, Tùng, Kim Ngân</span></a></div></div><div class="mat mat-sau" data-bo="n4"><div class="luoi"><a class="o-nhom" href="bieu-trung-di-san.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0121_fab703f407_01_8072652909db4033944d48c1b0c98259.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Ấn Rồng và Trống Đồng</span></a><a class="o-nhom" href="nhu-y-truong-tho.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0322_f25bd5b9ec_01_e495d6b12f7d4a62a0c4e22218af2be7.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Như Ý, Nguyên Bảo, Đào Thọ</span></a></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n4"><a class="o-nhom" style="flex:1" href="bieu-trung-di-san.html#m964"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0273_6c9b06bcd8_01_2218873f2e2c4793bcae5954655e14e8.jpg" alt="Ấn Rồng và Trống Đồng, mẫu Trống đồng" width="1000" height="1000" loading="lazy"></span><span class="ten">Ấn Rồng và Trống Đồng</span></a></div><div class="mat mat-sau" data-bo="n5" data-mo="n5"><div class="giua ten-bo" style="flex:none"><p class="nho">3 nhóm tác phẩm</p><h2>Quà bàn làm việc</h2><p class="phu">Những món nhỏ, đặt trong tầm mắt mỗi ngày.</p><p><a href="loai-ban-lam-viec.html">Xem dạng lưới</a></p></div><div class="anh-to"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></div></div></div><div class="la"><div class="mat mat-truoc" data-bo="n5"><div class="luoi"><a class="o-nhom" href="chan-giay-pha-le.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Chặn Giấy Pha Lê</span></a><a class="o-nhom" href="qua-ban-lam-viec.html"><span class="khung"><img src="../assets/drive/14-but-van-xuong-1.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Bút và Cốc Để Bàn</span></a><a class="o-nhom" href="dia-bieu-trung.html"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-dp-0005_7cd0f74e93_01_d52d7c42bb314eb9a3d6c2a89a1c211e.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="ten">Đĩa Trưng Bày</span></a></div></div><div class="mat mat-sau bia"><div class="giua"><i class="thoi"></i><p class="cau">Hãy cho VT Gold biết người nhận và dịp tặng.</p><a class="button" href="../tu-van.html">Nhận tư vấn</a><p><a href="index.html">Xem tất cả 42 nhóm tác phẩm</a></p></div></div></div></div>
 <div class="bst-nut"><button type="button" data-truoc>‹ Trang trước</button><span data-so aria-live="polite"></span><button type="button" data-sau>Trang sau ›</button></div></div><script>
 (function () {
   var book = document.querySelector("[data-sach]");
   if (!book) return;
   var leaves = [].slice.call(book.querySelectorAll(".la"));
   var faces = [].slice.call(book.querySelectorAll(".mat"));
-  var n = leaves.length, k = 0, timers = [];
+  var n = leaves.length, m = faces.length, k = 0, at = 0, timers = [];
   var wide = window.matchMedia("(min-width:760px)");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var prev = document.querySelector("[data-truoc]"), next = document.querySelector("[data-sau]"), count = document.querySelector("[data-so]");
 
+  function stop() { timers.forEach(clearTimeout); timers = []; faces.forEach(function (f) { f.classList.remove("dang"); }); }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function rest(i) { return leaves[i].classList.contains("roi") ? i + 1 : n - i; }
   function mark(bo) {
     [].forEach.call(document.querySelectorAll(".loai-row a"), function (a) {
       if (bo && a.getAttribute("href").slice(-(bo.length + 4)) === "bst-" + bo) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
   }
+  /* chỉ giữ nội dung quanh trang đang xem để điện thoại không phải tải hết ảnh một lúc */
+  function near(from, to) {
+    var lo = Math.min(from, to) - 2, hi = Math.max(from, to) + 3;
+    faces.forEach(function (f, i) { f.classList.toggle("xa", !wide.matches && (i < lo || i > hi)); });
+  }
   function show() {
-    var seen = wide.matches ? [faces[2 * k - 1], faces[2 * k]].filter(Boolean) : [faces[single()]];
-    faces.forEach(function (f) { if (wide.matches && seen.indexOf(f) < 0) f.setAttribute("inert", ""); else f.removeAttribute("inert"); });
-    var at = wide.matches ? k : single(), end = wide.matches ? n : faces.length - 1;
-    prev.disabled = at <= 0;
-    next.disabled = at >= end;
+    var seen = wide.matches ? [faces[2 * k - 1], faces[2 * k]].filter(Boolean) : [faces[at]];
+    faces.forEach(function (f) { if (seen.indexOf(f) < 0) f.setAttribute("inert", ""); else f.removeAttribute("inert"); });
+    prev.disabled = wide.matches ? k <= 0 : at <= 0;
+    next.disabled = wide.matches ? k >= n : at >= m - 1;
     if (wide.matches) {
       book.classList.toggle("o-bia", k === 0);
       book.classList.toggle("o-cuoi", k === n);
       count.textContent = k === 0 ? "Bìa" : k === n ? "Bìa sau" : "Trang " + (2 * k) + "–" + (2 * k + 1);
     } else {
-      count.textContent = "Trang " + (at + 1) + " / " + faces.length;
+      count.textContent = at === 0 ? "Bìa" : at === m - 1 ? "Bìa sau" : "Trang " + (at + 1) + " / " + m;
     }
-    var bo = seen.map(function (f) { return f.getAttribute("data-bo"); }).filter(Boolean)[0];
-    mark(bo);
+    mark(seen.map(function (f) { return f.getAttribute("data-bo"); }).filter(Boolean)[0]);
   }
-  function single() { return Math.max(0, Math.min(faces.length - 1, Math.round(book.scrollLeft / (faces[0].offsetWidth + 12)))); }
 
+  /* máy tính: lật từng tờ quanh gáy giữa */
   function turn(to, quiet) {
     to = Math.max(0, Math.min(n, to));
-    timers.forEach(clearTimeout); timers = [];
+    stop();
     var moving = [];
     for (var i = 0; i < n; i++) {
       if ((i < to) !== leaves[i].classList.contains("roi")) moving.push(i);
@@ -135,67 +158,144 @@
     if (to < k) moving.reverse();
     k = to;
     var slow = quiet || calm;
-    moving.forEach(function (i, step) {
-      var leaf = leaves[i], wait = slow ? 0 : step * Math.min(110, 500 / moving.length);
+    moving.forEach(function (i, order) {
+      var leaf = leaves[i], wait = slow ? 0 : order * Math.min(110, 500 / moving.length);
       leaf.style.zIndex = 200 + rest(i);
       leaf.style.transition = slow ? "none" : "";
-      timers.push(setTimeout(function () {
+      later(function () {
         leaf.classList.toggle("roi", i < to);
         if (slow) { leaf.style.zIndex = rest(i); return; }
-        timers.push(setTimeout(function () { leaf.style.zIndex = 200 + rest(i); }, 475));
-        timers.push(setTimeout(function () { leaf.style.zIndex = rest(i); }, 980));
-      }, wait));
+        later(function () { leaf.style.zIndex = 200 + rest(i); }, 475);
+        later(function () { leaf.style.zIndex = rest(i); }, 980);
+      }, wait);
     });
     show();
     if (!quiet) history.replaceState(null, "", "#t" + k);
   }
-  function page(i, quiet) {
-    i = Math.max(0, Math.min(faces.length - 1, i));
-    book.scrollTo({ left: i * (faces[0].offsetWidth + 12), behavior: quiet || calm ? "auto" : "smooth" });
+
+  /* điện thoại: lật từng trang quanh gáy trái */
+  function flip(to, quiet) {
+    to = Math.max(0, Math.min(m - 1, to));
+    stop();
+    var moving = [], from = at;
+    for (var i = 0; i < m; i++) if ((i < to) !== faces[i].classList.contains("qua")) moving.push(i);
+    if (to < from) moving.reverse();
+    at = to;
+    var slow = quiet || calm;
+    near(from, to);
+    moving.forEach(function (i, order) {
+      var face = faces[i], instant = slow || order < moving.length - 4;   // nhảy xa: chỉ lật bốn trang cuối
+      if (instant) { face.style.transition = "none"; face.classList.toggle("qua", i < to); return; }
+      face.style.transition = "";
+      later(function () {
+        face.classList.add("dang");
+        face.classList.toggle("qua", i < to);
+        later(function () { face.classList.remove("dang"); }, 1000);
+      }, 30 + (order - Math.max(0, moving.length - 4)) * 170);
+    });
+    later(function () { faces.forEach(function (f) { f.style.transition = ""; }); near(at, at); }, slow ? 50 : 1900);
+    show();
+    if (!quiet) history.replaceState(null, "", "#p" + at);
   }
+
   function open(hash, quiet) {
-    var m = /^#bst-(n\d+)$/.exec(hash), t = /^#t(\d+)$/.exec(hash);
-    if (m) {
-      var at = faces.findIndex(function (f) { return f.getAttribute("data-mo") === m[1]; });
-      if (at < 0) return false;
-      if (wide.matches) turn((at + 1) / 2, quiet); else page(at, quiet);
-    } else if (t) {
-      if (wide.matches) turn(+t[1], quiet); else page(+t[1] * 2, quiet);
-    } else return false;
+    var bo = /^#bst-(n\d+)$/.exec(hash), spread = /^#t(\d+)$/.exec(hash), one = /^#p(\d+)$/.exec(hash), i;
+    if (bo) {
+      i = faces.findIndex(function (f) { return f.getAttribute("data-mo") === bo[1]; });
+      if (i < 0) return false;
+    } else if (spread) i = Math.max(0, 2 * +spread[1] - 1);
+    else if (one) i = +one[1];
+    else return false;
+    if (wide.matches) turn(Math.ceil(i / 2), quiet); else flip(i, quiet);
     return true;
   }
-  function step(d) { if (wide.matches) turn(k + d); else page(single() + d); }
+  function step(d) { if (wide.matches) turn(k + d); else flip(at + d); }
 
   function setup() {
-    timers.forEach(clearTimeout); timers = [];
+    stop();
     book.classList.toggle("lat", wide.matches);
-    book.classList.toggle("cuon", !wide.matches);
-    leaves.forEach(function (leaf, i) { leaf.style.zIndex = wide.matches ? rest(i) : ""; });
+    book.classList.toggle("don", !wide.matches);
+    leaves.forEach(function (leaf, i) {
+      leaf.style.transition = "none";
+      leaf.classList.toggle("roi", wide.matches && i < k);
+      leaf.style.zIndex = wide.matches ? rest(i) : "";
+    });
+    faces.forEach(function (f, i) {
+      f.style.transition = "none";
+      f.classList.toggle("qua", !wide.matches && i < at);
+      f.style.zIndex = wide.matches ? "" : m - i;
+    });
+    near(at, at);
     show();
+    book.offsetWidth;
+    leaves.concat(faces).forEach(function (el) { el.style.transition = ""; });
   }
   setup();
-  open(location.hash, true);
-  show();
-  if (wide.addEventListener) wide.addEventListener("change", setup);
+  /* vào từ một ô hay một bộ: thấy bìa trước, rồi sách tự mở tới bộ đó */
+  if (/^#bst-/.test(location.hash) && !calm) later(function () { open(location.hash, false); }, 800);
+  else open(location.hash, true);
+  if (wide.addEventListener) wide.addEventListener("change", function () {
+    if (wide.matches) k = Math.ceil(at / 2); else at = Math.max(0, 2 * k - 1);
+    setup();
+  });
 
   prev.addEventListener("click", function () { step(-1); });
   next.addEventListener("click", function () { step(1); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1);
   });
-  book.addEventListener("scroll", function () { if (!wide.matches) show(); }, { passive: true });
+
+  /* vuốt: trang đi theo ngón tay */
+  var x0 = 0, y0 = 0, drag = null, dragged = 0;
+  book.addEventListener("touchstart", function (e) {
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; drag = null;
+  }, { passive: true });
+  book.addEventListener("touchmove", function (e) {
+    if (wide.matches) return;
+    var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (!drag) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
+      var d = dx < 0 ? 1 : -1;
+      if (d > 0 ? at >= m - 1 : at <= 0) return;
+      stop();
+      drag = { face: faces[d > 0 ? at : at - 1], d: d, p: 0 };
+      drag.face.classList.add("keo", "dang");
+      drag.face.style.transition = "none";
+    }
+    drag.p = Math.max(0, Math.min(1, dx * -drag.d / (book.clientWidth * .85)));
+    var angle = -125 * (drag.d > 0 ? drag.p : 1 - drag.p);
+    drag.face.style.transform = "rotateY(" + angle + "deg)";
+    drag.face.style.opacity = drag.d > 0 ? 1 : Math.min(1, drag.p * 3);
+    drag.face.classList.toggle("lung", angle < -90);
+  }, { passive: true });
+  function release() {
+    if (!drag) return;
+    var face = drag.face, to = drag.p > .2 ? at + drag.d : at;
+    face.style.transition = "";
+    face.offsetWidth;
+    face.classList.remove("keo", "lung");
+    face.style.transform = face.style.opacity = "";
+    dragged = Date.now();
+    drag = null;
+    if (to !== at) flip(to); else { face.classList.remove("dang"); }
+  }
+  book.addEventListener("touchend", release);
+  book.addEventListener("touchcancel", release);
+
   book.addEventListener("click", function (e) {
-    if (!wide.matches || e.target.closest("a")) return;
+    if (Date.now() - dragged < 400 || e.target.closest("a")) return;
     var face = e.target.closest(".mat");
-    if (face) step(face.classList.contains("mat-truoc") ? 1 : -1);
+    if (wide.matches) { if (face) step(face.classList.contains("mat-truoc") ? 1 : -1); return; }
+    var box = book.getBoundingClientRect();
+    step(at > 0 && e.clientX - box.left < box.width * .28 ? -1 : 1);
   });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a");
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var href = a.getAttribute("href"), at = href.indexOf("#bst-");
-    if (at === 0 || href.indexOf("bo-suu-tap.html#bst-") === 0) {
+    var href = a.getAttribute("href"), pos = href.indexOf("#bst-");
+    if (pos === 0 || href.indexOf("bo-suu-tap.html#bst-") === 0) {
       e.preventDefault();
-      open(href.slice(at), false);
+      open(href.slice(pos), false);
     }
   });
   window.addEventListener("hashchange", function () { open(location.hash, false); });
