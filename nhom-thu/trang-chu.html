@@ -11,28 +11,17 @@
 <link rel="stylesheet" href="../assets/site.css">
 <noscript><style>[data-sc-in],[data-sc-stagger]>*{opacity:1;transform:none}.angles{display:none}</style></noscript>
 <style>
-.loai-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:0 var(--gutter) 10px}
-.loai-row a{color:var(--chu-mo);text-decoration:none;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
-.loai-row a:hover,.loai-row a[aria-current]{color:var(--gold-sang);border-bottom-color:var(--gold)}
 .top,.top.solid,.inner .top{background:#0a0a0d;border-bottom-color:var(--vien)}
-.inner main{padding-top:124px}
-@media (min-width:980px){.work-art{top:144px}}
-@media (max-width:759px){
-.loai-row{gap:2px 10px;padding:0 6px 8px}
-.loai-row a{font-size:.6rem;letter-spacing:0}
-.inner main{padding-top:132px}
-}
 </style>
 </head>
 <body class="inner">
 <a class="skip" href="#noi-dung">Đến nội dung</a>
 <header class="top" data-top>
 <nav class="top-row" aria-label="Menu chính">
-<ul class="side"><li><a href="bo-suu-tap.html">Bộ sưu tập</a></li><li><a href="qua-doanh-nghiep.html">Quà doanh nghiệp</a></li></ul>
+<ul class="side"><li><a href="#cac-nhom">Bộ sưu tập</a></li><li><a href="qua-doanh-nghiep.html">Quà doanh nghiệp</a></li></ul>
 <a class="brand" href="trang-chu.html">VT Gold</a>
 <ul class="side right"><li><a href="../cau-chuyen.html">Câu chuyện</a></li><li><a href="../tu-van.html">Tư vấn</a></li></ul>
 </nav>
-<nav class="loai-row" aria-label="Bộ sưu tập"><a href="sach-tranh-dat-vang.html">Tranh dát vàng</a><a href="sach-tranh-chu.html">Tranh chữ</a><a href="sach-tuong.html">Tượng</a><a href="sach-trung-bay.html">Trưng bày</a><a href="sach-ban-lam-viec.html">Quà bàn làm việc</a></nav>
 </header>
 <main id="noi-dung">
 <style>
@@ -52,60 +41,69 @@
 .h-intro dd{margin:4px 0 0;color:var(--chu-mo)}
 .h-head{text-align:center;margin-bottom:32px}
 .h-head h2{margin:0 0 8px}
-/* A1: hốc trưng bày hình vòm */
-.h-a1{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding-top:18px}
-.h-a1>.o,.h-b1>.o{display:flex;flex-direction:column}
-.hoc{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--chu);
- border:1px solid var(--vien);border-radius:200px 200px 0 0;padding:52px 14px 22px;background:#111218;
- transition:transform .7s cubic-bezier(.2,.7,.2,1),border-color .6s,box-shadow .7s,filter .6s}
-.hoc::before,.hoc::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transition:opacity .7s}
-.hoc::before{background:radial-gradient(120% 60% at 50% 0,rgba(217,195,146,.16),transparent 70%)}
-.hoc::after{background:radial-gradient(120% 75% at 50% 8%,rgba(217,195,146,.34),transparent 72%);opacity:0}
-.hoc-ten{font-family:var(--serif);font-size:1.3rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;transition:color .5s}
-.hoc-ten::after{content:"";position:absolute;left:50%;top:calc(52px + 3.6em);width:46px;height:1px;margin-left:-23px;background:var(--gold-sang);transform:scaleX(0);transition:transform .6s}
-.hoc-vat{display:block;margin:30px 0 22px;width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.hoc-vat img{display:block;width:100%;height:auto;box-shadow:0 26px 34px -18px #000}
-.hoc-so{margin-top:auto;font-size:.82rem;color:var(--chu-mo)}
-.hoc:hover,.hoc:focus-visible,.hoc.chon{transform:translateY(-14px) scale(1.06);z-index:2;border-color:var(--gold-sang);
- box-shadow:0 0 0 1px var(--gold-sang),0 30px 60px -18px #000,0 0 46px -6px rgba(217,195,146,.45)}
-.hoc:hover::after,.hoc:focus-visible::after,.hoc.chon::after{opacity:1}
-.hoc:hover .hoc-ten,.hoc:focus-visible .hoc-ten,.hoc.chon .hoc-ten{color:var(--gold-sang)}
-.hoc:hover .hoc-ten::after,.hoc:focus-visible .hoc-ten::after,.hoc.chon .hoc-ten::after{transform:scaleX(1)}
-.hoc:hover .hoc-vat,.hoc:focus-visible .hoc-vat,.hoc.chon .hoc-vat{transform:scale(1.07)}
-.h-a1:has(.hoc:hover,.hoc:focus-visible,.hoc.chon) .hoc:not(:hover):not(:focus-visible):not(.chon){filter:brightness(.5) saturate(.75);transform:scale(.97)}
-
-/* B1: thiệp mời */
-.h-b1{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:980px;margin:0 auto;padding:8px 0}
-.thiep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;aspect-ratio:5/3;text-align:center;padding:24px;
- text-decoration:none;color:var(--chu);border:1px solid var(--vien);outline:1px solid var(--vien);outline-offset:6px;background:#111218;
- transition:outline-offset .5s,border-color .5s,box-shadow .6s,transform .6s}
-.thiep i{width:9px;height:9px;border:1px solid var(--gold-sang);transform:rotate(45deg);transition:background-color .5s}
-.thiep span{font-family:var(--serif);font-size:1.6rem;line-height:1.25}
-.thiep:hover,.thiep:focus-visible,.thiep.chon{border-color:var(--gold-sang);outline-offset:2px;transform:translateY(-6px);box-shadow:0 0 40px -10px rgba(217,195,146,.45)}
-.thiep:hover i,.thiep:focus-visible i,.thiep.chon i{background:var(--gold-sang)}
+/* kệ sách: sách dựng trên một thanh gỗ viền vàng */
+.ke{--khe:26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--khe);row-gap:34px;max-width:1080px;margin:0 auto;padding-top:20px}
+.ke-6{--khe:22px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.ke-mot{display:flex;flex-direction:column;text-decoration:none;color:var(--chu);text-align:center}
+.ke-dung{display:block;padding:0 6px}
+.ke-bia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:2/3;padding:28px 16px;overflow:hidden;
+ box-shadow:-6px 0 0 -1px #6b5c3c,8px 6px 14px -6px #000;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,filter .5s}
+.ke-6 .ke-bia{padding:24px 14px;gap:10px}
+.ke .ke-bia.dip::before{inset:8px;box-shadow:inset 0 0 0 3px var(--nen),inset 0 0 0 4px var(--vien),inset 0 0 0 6px var(--nen),inset 0 0 0 7px var(--gold)}
+.ke-6 .ke-bia .nho{font-size:.62rem;letter-spacing:.2em}
+.ke-bia .net{width:66%;max-height:34%}
+.ke-ten{font-family:var(--serif);font-size:1.12rem;line-height:1.25;color:var(--gold-sang);text-wrap:balance}
+.ke-6 .ke-ten{font-size:.98rem}
+.ke-go{display:block;height:15px;margin:0 calc(var(--khe) / -2);border-top:1px solid var(--gold-sang);background:linear-gradient(#8a7248,#3a2f1c 34%,#17130d);box-shadow:0 18px 20px -10px #000}
+.ke-so{display:block;margin-top:14px;font-size:.82rem;color:var(--chu-mo)}
+.ke-mot:hover .ke-bia,.ke-mot:focus-visible .ke-bia,.ke-mot.chon .ke-bia{transform:translateY(-16px) scale(1.06);
+ box-shadow:-6px 0 0 -1px #d9c392,0 30px 40px -18px #000,0 0 40px -6px rgba(217,195,146,.5)}
+.ke:has(.ke-mot:hover,.ke-mot:focus-visible,.ke-mot.chon) .ke-mot:not(:hover):not(:focus-visible):not(.chon) .ke-bia{filter:brightness(.55) saturate(.8)}
 
 /* xuất hiện lần lượt khi cuộn tới (chỉ khi có JavaScript) */
-[data-hien]>.o{transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.16,.8,.24,1);transition-delay:calc(var(--i)*.16s)}
-[data-hien="cho"]>.o{opacity:0;transform:translateY(46px)}
+[data-hien] .ke-dung{transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.16,.8,.24,1);transition-delay:calc(var(--i)*.14s)}
+[data-hien="cho"] .ke-dung{opacity:0;transform:translateY(-34px)}
 .h-end{text-align:center;padding-bottom:24px}
-@media (max-width:900px){
-.h-a1{grid-template-columns:repeat(2,1fr);gap:16px}
-.h-a1>.o:last-child{grid-column:span 2;justify-self:center;width:calc(50% - 8px)}
-.h-b1{grid-template-columns:repeat(2,1fr);gap:20px}
-.thiep{aspect-ratio:auto;min-height:128px;min-width:0;padding:18px 10px}
-.thiep span{font-size:1.2rem}
+@media (max-width:979px){
+.ke,.ke-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:759px){
+.ke,.ke-6{--khe:20px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+.ke:not(.ke-6) .ke-mot:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 10px);justify-self:center}
+.ke-ten{font-size:1rem}
 }
 @media (max-width:640px){
 .h-wrap{padding-top:52px}
 .h-hero,.h-intro{grid-template-columns:1fr;gap:28px}
 .h-hero{padding-top:8px}
 .h-hero figure{justify-self:center}
-.hoc{padding:40px 8px 16px}
-.hoc-ten{font-size:1.05rem}
-.hoc-ten::after{top:calc(40px + 3em)}
-.hoc-vat{margin:24px 0 16px}
 }
-@media (prefers-reduced-motion:reduce){.hoc,.hoc-vat,.thiep,[data-hien]>.o{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ke-bia,[data-hien] .ke-dung{transition:none!important}}
+</style>
+<style>
+.nho{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--chu-mo)}
+/* bìa sách: cùng một khuôn, mỗi quyển một sắc nền, một kiểu khung và một nét vẽ */
+.mat.bia,.ke-bia{--nen:#121319;background:radial-gradient(120% 75% at 50% 0,rgba(217,195,146,.13),transparent 62%),var(--nen)}
+.mat.bia::before,.ke-bia::before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
+.bia-n1{--nen:#121a2e!important}
+.bia-n2{--nen:#0c0c0f!important}
+.bia-n3{--nen:#1d1e23!important}
+.bia-n4{--nen:#0f1522!important}
+.bia-n5{--nen:#191817!important}
+.mat.bia.bia-n1::before,.ke-bia.bia-n1::before{box-shadow:inset 0 0 0 6px var(--nen),inset 0 0 0 7px var(--gold)}
+.mat.bia.bia-n2::before,.ke-bia.bia-n2::before{inset:14px 24px;border-width:0 1px;box-shadow:inset 6px 0 0 var(--nen),inset 7px 0 0 var(--gold),inset -6px 0 0 var(--nen),inset -7px 0 0 var(--gold)}
+.mat.bia.bia-n3::before,.ke-bia.bia-n3::before{border-radius:220px 220px 0 0}
+.mat.bia.bia-n4::before,.ke-bia.bia-n4::before{border:0;--g:var(--gold);background:linear-gradient(var(--g),var(--g)) 0 0/46px 1px,linear-gradient(var(--g),var(--g)) 0 0/1px 46px,linear-gradient(var(--g),var(--g)) 100% 0/46px 1px,linear-gradient(var(--g),var(--g)) 100% 0/1px 46px,linear-gradient(var(--g),var(--g)) 0 100%/46px 1px,linear-gradient(var(--g),var(--g)) 0 100%/1px 46px,linear-gradient(var(--g),var(--g)) 100% 100%/46px 1px,linear-gradient(var(--g),var(--g)) 100% 100%/1px 46px;background-repeat:no-repeat}
+.mat.bia.bia-n5::before,.ke-bia.bia-n5::before{border-radius:26px;box-shadow:inset 0 0 0 5px var(--nen),inset 0 0 0 6px var(--vien)}
+.mat.bia.dip::before,.ke-bia.dip::before{box-shadow:inset 0 0 0 5px var(--nen),inset 0 0 0 6px var(--vien),inset 0 0 0 11px var(--nen),inset 0 0 0 12px var(--gold)}
+.bia-d1,.bia-d4{--nen:#121a2e!important}
+.bia-d2,.bia-d5{--nen:#0e0e11!important}
+.bia-d3,.bia-d6{--nen:#1c1d22!important}
+.bia .to{font-size:clamp(1.9rem,3.6vw,2.9rem);max-width:11em}
+.mat.bia.dip,.sach .mat.bia.dip{padding:32px 44px}
+.bia .to{text-wrap:balance}
+@media (max-width:759px){.bia p[lang]{letter-spacing:.18em;font-size:.68rem}}
+.net{fill:none;stroke:var(--gold-sang);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;width:min(58%,210px);height:auto;max-height:36%;flex:0 1 auto;min-height:0}
 </style>
 <section class="h-wrap h-hero">
 <div>
@@ -129,13 +127,12 @@
 
 <section class="h-wrap" id="cac-nhom" style="scroll-margin-top:120px">
 <div class="h-head"><h2>Chọn theo Bộ sưu tập</h2><p class="lead">Năm không gian, mỗi không gian một cách hiện diện.</p></div>
-<div class="h-a1" data-hien><div class="o" style="--i:0"><a class="hoc" href="sach-tranh-dat-vang.html"><span class="hoc-ten">Tranh dát vàng</span><span class="hoc-vat"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2734-0065_9ba0b304c1_01_106f229503ca4ceb8baf6d3047ddcf43.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="hoc-so">19 nhóm tác phẩm</span></a></div><div class="o" style="--i:1"><a class="hoc" href="sach-tranh-chu.html"><span class="hoc-ten">Tranh chữ</span><span class="hoc-vat"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-2424-0071_f3c66ad412_01_91bc0b59de1b461baf6094f1fd39936b.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="hoc-so">6 nhóm tác phẩm</span></a></div><div class="o" style="--i:2"><a class="hoc" href="sach-tuong.html"><span class="hoc-ten">Tượng</span><span class="hoc-vat"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0154_71779a00c9_01_fd1af9726c6a4d32bad6be4f8292a966.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="hoc-so">8 nhóm tác phẩm</span></a></div><div class="o" style="--i:3"><a class="hoc" href="sach-trung-bay.html"><span class="hoc-ten">Trưng bày</span><span class="hoc-vat"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0242_370a95ef43_01_e94a9bcad1d9451e817e07c09035b24b.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="hoc-so">6 nhóm tác phẩm</span></a></div><div class="o" style="--i:4"><a class="hoc" href="sach-ban-lam-viec.html"><span class="hoc-ten">Quà bàn làm việc</span><span class="hoc-vat"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></span><span class="hoc-so">3 nhóm tác phẩm</span></a></div></div>
-<p class="actions center-actions"><a class="more" href="bo-suu-tap.html">Xem thêm Bộ sưu tập</a></p>
+<div class="ke" data-hien><a class="ke-mot" style="--i:0" href="sach-tranh-dat-vang.html"><span class="ke-dung"><span class="ke-bia bia-n1"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M62 18H158V132H62Z"/><path d="M70 26H150V124H70Z"/><path d="M110 48C99 60 97 76 110 92C123 76 121 60 110 48"/><path d="M108 92C92 90 82 79 81 63C95 66 105 76 108 92"/><path d="M112 92C128 90 138 79 139 63C125 66 115 76 112 92"/><path d="M108 94C96 100 84 98 76 88C88 83 100 85 108 94"/><path d="M112 94C124 100 136 98 144 88C132 83 120 85 112 94"/><path d="M80 108C95 102 125 102 140 108"/><path d="M88 115C101 111 119 111 132 115"/></svg><span class="ke-ten">Tranh dát vàng</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">97 mẫu</span></a><a class="ke-mot" style="--i:1" href="sach-tranh-chu.html"><span class="ke-dung"><span class="ke-bia bia-n2"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M78 20H142"/><path d="M84 20V126"/><path d="M136 20V126"/><path d="M78 126H142"/><path d="M74 20a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/><path d="M138 20a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/><path d="M112 42C130 46 132 68 118 76C104 84 90 78 92 66C94 56 108 56 112 66C116 80 108 98 94 104"/><path d="M96 104C108 100 120 102 126 108"/></svg><span class="ke-ten">Tranh chữ</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">51 mẫu</span></a><a class="ke-mot" style="--i:2" href="sach-tuong.html"><span class="ke-dung"><span class="ke-bia bia-n3"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M84 132H136"/><path d="M90 132V122H130V132"/><path d="M98 122V110H122V122"/><path d="M110 46a27 27 0 1 0 0.1 0"/><path d="M110 62a11 11 0 1 0 0.1 0"/><path d="M110 46C104 34 112 28 108 16C122 24 122 36 116 47"/><path d="M86 60C76 56 74 46 78 38C84 48 90 50 94 52"/><path d="M134 60C144 56 146 46 142 38C136 48 130 50 126 52"/><path d="M110 100V110"/></svg><span class="ke-ten">Tượng</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">36 mẫu</span></a><a class="ke-mot" style="--i:3" href="sach-trung-bay.html"><span class="ke-dung"><span class="ke-bia bia-n4"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M84 134H136"/><path d="M92 134C84 122 86 108 98 104H122C134 108 136 122 128 134"/><path d="M110 104C108 78 118 52 142 36"/><path d="M110 104C104 86 92 74 74 70"/><path d="M150 34C138.0 18.6 162.0 18.6 150 34M150 34C160.9 17.8 168.3 40.7 150 34M150 34C168.7 39.4 149.3 53.5 150 34M150 34C150.7 53.5 131.3 39.4 150 34M150 34C131.7 40.7 139.1 17.8 150 34"/><path d="M123 57C115.0 46.8 131.0 46.8 123 57M123 57C130.3 46.2 135.2 61.4 123 57M123 57C135.5 60.6 122.5 70.0 123 57M123 57C123.5 70.0 110.5 60.6 123 57M123 57C110.8 61.4 115.7 46.2 123 57"/><path d="M70 70C63.6 61.8 76.4 61.8 70 70M70 70C75.8 61.4 79.8 73.6 70 70M70 70C80.0 72.9 69.6 80.4 70 70M70 70C70.4 80.4 60.0 72.9 70 70M70 70C60.2 73.6 64.2 61.4 70 70"/><path d="M110 104C114 90 128 84 140 86C132 94 122 100 110 104"/></svg><span class="ke-ten">Trưng bày</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">24 mẫu</span></a><a class="ke-mot" style="--i:4" href="sach-ban-lam-viec.html"><span class="ke-dung"><span class="ke-bia bia-n5"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M76 134C78 120 90 112 110 112C130 112 142 120 144 134"/><path d="M92 134C94 126 101 122 110 122C119 122 126 126 128 134"/><path d="M110 34a39 39 0 1 0 0.1 0"/><path d="M110 45a28 28 0 1 0 0.1 0"/><path d="M110 56C102 64 101 74 110 85C119 74 118 64 110 56"/><path d="M108 85C97 83 91 77 90 68C100 69 106 76 108 85"/><path d="M112 85C123 83 129 77 130 68C120 69 114 76 112 85"/><path d="M94 92C104 88 116 88 126 92"/></svg><span class="ke-ten">Quà bàn làm việc</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">11 mẫu</span></a></div>
 </section>
 
 <section class="h-wrap" id="dip-tang" style="scroll-margin-top:120px">
 <div class="h-head"><h2>Chọn theo dịp tặng</h2><p class="lead">Bắt đầu từ điều bạn muốn nói.</p></div>
-<div class="h-b1" data-hien><div class="o" style="--i:0"><a class="thiep" href="dip-tan-gia.html"><i aria-hidden="true"></i><span>Tân gia</span></a></div><div class="o" style="--i:1"><a class="thiep" href="dip-khai-truong.html"><i aria-hidden="true"></i><span>Khai trương</span></a></div><div class="o" style="--i:2"><a class="thiep" href="dip-thang-chuc.html"><i aria-hidden="true"></i><span>Thăng chức</span></a></div><div class="o" style="--i:3"><a class="thiep" href="dip-mung-tho.html"><i aria-hidden="true"></i><span>Mừng thọ</span></a></div><div class="o" style="--i:4"><a class="thiep" href="dip-cuoi-ky-niem.html"><i aria-hidden="true"></i><span>Cưới và kỷ niệm</span></a></div><div class="o" style="--i:5"><a class="thiep" href="dip-tri-an.html"><i aria-hidden="true"></i><span>Tri ân cha mẹ, thầy cô</span></a></div></div>
+<div class="ke ke-6" data-hien><a class="ke-mot" style="--i:0" href="dip-tan-gia.html"><span class="ke-dung"><span class="ke-bia dip bia-d1"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M58 74L110 32L162 74"/><path d="M72 64V134"/><path d="M148 64V134"/><path d="M96 134V96H124V134"/><path d="M110 56a9 9 0 1 0 0.1 0"/></svg><span class="ke-ten">Tân gia</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">25 mẫu</span></a><a class="ke-mot" style="--i:1" href="dip-khai-truong.html"><span class="ke-dung"><span class="ke-bia dip bia-d2"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M70 134V28H150V134"/><path d="M70 28L96 46V120L70 134"/><path d="M150 28L124 46V120L150 134"/><path d="M110 68L118 82L110 96L102 82Z"/></svg><span class="ke-ten">Khai trương</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">28 mẫu</span></a><a class="ke-mot" style="--i:2" href="dip-thang-chuc.html"><span class="ke-dung"><span class="ke-bia dip bia-d3"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M58 134V112H86V90H114V68H142V134"/><path d="M142 68H164V134"/><path d="M153 26L161 40L153 54L145 40Z"/></svg><span class="ke-ten">Thăng chức</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">24 mẫu</span></a><a class="ke-mot" style="--i:3" href="dip-mung-tho.html"><span class="ke-dung"><span class="ke-bia dip bia-d4"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M110 132C70 114 68 74 90 60C101 53 108 60 110 66C112 60 119 53 130 60C152 74 150 114 110 132"/><path d="M110 66C115 88 113 112 110 132"/><path d="M110 62C100 42 82 36 70 42C80 58 96 66 110 62"/><path d="M110 62C120 42 138 36 150 42C140 58 124 66 110 62"/></svg><span class="ke-ten">Mừng thọ</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">22 mẫu</span></a><a class="ke-mot" style="--i:4" href="dip-cuoi-ky-niem.html"><span class="ke-dung"><span class="ke-bia dip bia-d5"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M90 60a32 32 0 1 0 0.1 0"/><path d="M130 60a32 32 0 1 0 0.1 0"/><path d="M110 24L119 36L110 48L101 36Z"/><path d="M62 134H158"/></svg><span class="ke-ten">Cưới và kỷ niệm</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">21 mẫu</span></a><a class="ke-mot" style="--i:5" href="dip-tri-an.html"><span class="ke-dung"><span class="ke-bia dip bia-d6"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M110 52C89.2 25.4 130.8 25.4 110 52M110 52C128.9 24.0 141.8 63.6 110 52M110 52C142.5 61.3 108.8 85.8 110 52M110 52C111.2 85.8 77.5 61.3 110 52M110 52C78.2 63.6 91.1 24.0 110 52"/><path d="M110 60V134"/><path d="M110 114C95 112 82 101 80 86C97 88 108 99 110 114"/><path d="M110 114C125 112 138 101 140 86C123 88 112 99 110 114"/></svg><span class="ke-ten">Tri ân cha mẹ, thầy cô</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">21 mẫu</span></a></div>
 </section>
 
 <section class="h-wrap h-end">
@@ -160,7 +157,7 @@
     }, { threshold: 0.18 });
     groups.forEach(function (g) { g.setAttribute("data-hien", "cho"); seen.observe(g); });
   }
-  /* bấm hoặc chạm: ô được chọn nổi lên một nhịp rồi mới mở trang */
+  /* bấm hoặc chạm: quyển được chọn nhấc khỏi kệ một nhịp rồi mới mở */
   groups.forEach(function (g) {
     g.addEventListener("click", function (e) {
       var a = e.target.closest("a");
@@ -169,6 +166,12 @@
       a.classList.add("chon");
       setTimeout(function () { location.href = a.href; }, 420);
     });
+  });
+  /* vào từ menu của trang khác: đứng ngay ở kệ sách */
+  window.addEventListener("load", function () {
+    var spot = /^#[a-z-]+$/.test(location.hash) && document.querySelector(location.hash);
+    var back = (performance.getEntriesByType("navigation")[0] || {}).type === "back_forward";
+    if (spot && !back) spot.scrollIntoView({ behavior: "instant", block: "start" });
   });
   window.addEventListener("pageshow", function () {
     [].forEach.call(document.querySelectorAll(".chon"), function (a) { a.classList.remove("chon"); a.blur(); });

@@ -11,28 +11,17 @@
 <link rel="stylesheet" href="../assets/site.css">
 <noscript><style>[data-sc-in],[data-sc-stagger]>*{opacity:1;transform:none}.angles{display:none}</style></noscript>
 <style>
-.loai-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:0 var(--gutter) 10px}
-.loai-row a{color:var(--chu-mo);text-decoration:none;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
-.loai-row a:hover,.loai-row a[aria-current]{color:var(--gold-sang);border-bottom-color:var(--gold)}
 .top,.top.solid,.inner .top{background:#0a0a0d;border-bottom-color:var(--vien)}
-.inner main{padding-top:124px}
-@media (min-width:980px){.work-art{top:144px}}
-@media (max-width:759px){
-.loai-row{gap:2px 10px;padding:0 6px 8px}
-.loai-row a{font-size:.6rem;letter-spacing:0}
-.inner main{padding-top:132px}
-}
 </style>
 </head>
 <body class="inner">
 <a class="skip" href="#noi-dung">Đến nội dung</a>
 <header class="top" data-top>
 <nav class="top-row" aria-label="Menu chính">
-<ul class="side"><li><a href="bo-suu-tap.html" aria-current="page">Bộ sưu tập</a></li><li><a href="qua-doanh-nghiep.html">Quà doanh nghiệp</a></li></ul>
+<ul class="side"><li><a href="trang-chu.html#cac-nhom" aria-current="page">Bộ sưu tập</a></li><li><a href="qua-doanh-nghiep.html">Quà doanh nghiệp</a></li></ul>
 <a class="brand" href="trang-chu.html">VT Gold</a>
 <ul class="side right"><li><a href="../cau-chuyen.html">Câu chuyện</a></li><li><a href="../tu-van.html">Tư vấn</a></li></ul>
 </nav>
-<nav class="loai-row" aria-label="Bộ sưu tập"><a href="sach-tranh-dat-vang.html">Tranh dát vàng</a><a href="sach-tranh-chu.html">Tranh chữ</a><a href="sach-tuong.html">Tượng</a><a href="sach-trung-bay.html">Trưng bày</a><a href="sach-ban-lam-viec.html" aria-current="page">Quà bàn làm việc</a></nav>
 </header>
 <main id="noi-dung">
 <style>
@@ -66,7 +55,7 @@
 .sach.lat~.bst-nut,.sach.don~.bst-nut{display:flex}
 
 /* cuốn mở hai trang, lật quanh gáy */
-.sach.lat{position:relative;width:min(1100px,100%);height:clamp(390px,calc(100vh - 214px),680px);margin:0 auto;perspective:2600px;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+.sach.lat{position:relative;width:min(1100px,100%);height:clamp(390px,calc(100vh - 180px),680px);margin:0 auto;perspective:2600px;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
 .sach.lat.o-bia{transform:translateX(-25%)}
 .sach.lat.o-cuoi{transform:translateX(25%)}
 .sach.lat .la{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
@@ -78,7 +67,7 @@
 .sach.lat .mat-sau::after{background:linear-gradient(270deg,rgba(0,0,0,.55),transparent 9%)}
 
 /* điện thoại: một trang, lật quanh gáy bên trái */
-.sach.don{position:relative;height:clamp(440px,calc(100vh - 250px),640px);margin:0 6px 0 8px;perspective:1500px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sach.don{position:relative;height:clamp(440px,calc(100vh - 215px),640px);margin:0 6px 0 8px;perspective:1500px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .sach.don::before{content:"";position:absolute;left:-8px;top:2px;bottom:2px;width:8px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#1a160f,#b39256 55%,#3a3020)}
 .sach.don::after{content:"";position:absolute;right:-6px;top:7px;bottom:7px;width:6px;background:repeating-linear-gradient(90deg,#121319 0 1px,#6b5c3c 1px 2px)}
 .sach.don .la{display:contents}
@@ -118,6 +107,10 @@
 .ml.mot{grid-template-columns:minmax(0,300px);justify-content:center}
 .ml.mot a{min-height:44px;font-size:1.1rem}
 .cho a{font-size:.84rem;min-height:28px}
+@media (prefers-reduced-motion:reduce){.sach,.sach .la,.sach .mat,.sach .mat>*,.o-nhom img{transition:none!important}.mo{animation:none}}
+</style>
+<style>
+.nho{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--chu-mo)}
 /* bìa sách: cùng một khuôn, mỗi quyển một sắc nền, một kiểu khung và một nét vẽ */
 .mat.bia,.ke-bia{--nen:#121319;background:radial-gradient(120% 75% at 50% 0,rgba(217,195,146,.13),transparent 62%),var(--nen)}
 .mat.bia::before,.ke-bia::before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
@@ -131,7 +124,7 @@
 .mat.bia.bia-n3::before,.ke-bia.bia-n3::before{border-radius:220px 220px 0 0}
 .mat.bia.bia-n4::before,.ke-bia.bia-n4::before{border:0;--g:var(--gold);background:linear-gradient(var(--g),var(--g)) 0 0/46px 1px,linear-gradient(var(--g),var(--g)) 0 0/1px 46px,linear-gradient(var(--g),var(--g)) 100% 0/46px 1px,linear-gradient(var(--g),var(--g)) 100% 0/1px 46px,linear-gradient(var(--g),var(--g)) 0 100%/46px 1px,linear-gradient(var(--g),var(--g)) 0 100%/1px 46px,linear-gradient(var(--g),var(--g)) 100% 100%/46px 1px,linear-gradient(var(--g),var(--g)) 100% 100%/1px 46px;background-repeat:no-repeat}
 .mat.bia.bia-n5::before,.ke-bia.bia-n5::before{border-radius:26px;box-shadow:inset 0 0 0 5px var(--nen),inset 0 0 0 6px var(--vien)}
-.mat.bia.dip::before{box-shadow:inset 0 0 0 5px var(--nen),inset 0 0 0 6px var(--vien),inset 0 0 0 11px var(--nen),inset 0 0 0 12px var(--gold)}
+.mat.bia.dip::before,.ke-bia.dip::before{box-shadow:inset 0 0 0 5px var(--nen),inset 0 0 0 6px var(--vien),inset 0 0 0 11px var(--nen),inset 0 0 0 12px var(--gold)}
 .bia-d1,.bia-d4{--nen:#121a2e!important}
 .bia-d2,.bia-d5{--nen:#0e0e11!important}
 .bia-d3,.bia-d6{--nen:#1c1d22!important}
@@ -140,19 +133,9 @@
 .bia .to{text-wrap:balance}
 @media (max-width:759px){.bia p[lang]{letter-spacing:.18em;font-size:.68rem}}
 .net{fill:none;stroke:var(--gold-sang);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;width:min(58%,210px);height:auto;max-height:36%;flex:0 1 auto;min-height:0}
-.ke{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;max-width:1160px;margin:0 auto;padding:34px var(--gutter) 30px}
-.ke-mot{display:block;text-decoration:none;color:var(--chu);text-align:center}
-.ke-bia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:2/3;padding:26px 14px;box-shadow:-7px 0 0 -1px #6b5c3c,0 26px 36px -22px #000;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;overflow:hidden}
-.ke-ten{font-family:var(--serif);font-size:1.12rem;line-height:1.2;color:var(--gold-sang)}
-.ke-so{display:block;margin-top:16px;font-size:.82rem;color:var(--chu-mo)}
-.ke-mot:hover .ke-bia,.ke-mot:focus-visible .ke-bia{transform:translateY(-10px) perspective(900px) rotateY(-14deg);box-shadow:-7px 0 0 -1px #b39256,0 34px 44px -20px #000,0 0 34px -10px rgba(217,195,146,.45)}
-.ke-dau{text-align:center;padding:26px var(--gutter) 0}
-@media (max-width:979px){.ke{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:759px){.ke{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding:22px 20px 30px}.ke-mot:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 10px);justify-self:center}.ke-ten{font-size:1rem}.ml a{font-size:.82rem}.cho a{font-size:.78rem}}
-@media (prefers-reduced-motion:reduce){.ke-bia{transition:none}.sach,.sach .la,.sach .mat,.sach .mat>*,.o-nhom img{transition:none!important}.mo{animation:none}}
 </style>
 <div class="bst"><h1>Quà bàn làm việc</h1>
-<div class="sach" data-sach><div class="la"><div class="mat mat-truoc bia bia-n5"><div class="giua"><p class="nho">VT Gold</p><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M76 134C78 120 90 112 110 112C130 112 142 120 144 134"/><path d="M92 134C94 126 101 122 110 122C119 122 126 126 128 134"/><path d="M110 34a39 39 0 1 0 0.1 0"/><path d="M110 45a28 28 0 1 0 0.1 0"/><path d="M110 56C102 64 101 74 110 85C119 74 118 64 110 56"/><path d="M108 85C97 83 91 77 90 68C100 69 106 76 108 85"/><path d="M112 85C123 83 129 77 130 68C120 69 114 76 112 85"/><path d="M94 92C104 88 116 88 126 92"/></svg><p class="to">Quà bàn làm việc</p><p class="nho" lang="en">Where Gold Becomes Legacy</p><p class="mo">Mở sách ›</p></div></div><div class="mat mat-sau tapchi"><div class="tc-anh" style="--a:url('https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg')"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></div><div class="tc-chu"><p class="nho">3 nhóm · 11 mẫu</p><h2>Quà bàn làm việc</h2><p class="tc-loi">Chặn giấy, bút, đĩa trưng bày. Món quà nhỏ nằm trong tầm mắt, nhắc nhớ người đã tặng.</p></div></div></div><div class="la"><div class="mat mat-truoc"><div class="giua"><p class="nho">Mục lục</p><ul class="ml mot"><li><a href="#n-N042">Chặn Giấy Pha Lê</a></li><li><a href="#n-N044">Bút và Cốc Để Bàn</a></li><li><a href="#n-N045">Đĩa Trưng Bày</a></li></ul></div></div><div class="mat mat-sau" data-mo="N042 N044 N045"><div class="luoi"><a class="o-nhom" href="chan-giay-pha-le.html#m84"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="Chặn Giấy Pha Lê, mẫu Ngựa" width="1000" height="1000" loading="lazy"></span><span class="ten">Chặn Giấy Pha Lê</span><span class="mau">Ngựa</span></a><a class="o-nhom" href="chan-giay-pha-le.html#m85"><span class="khung"><img src="../assets/drive/85-chan-giay-ngua-tai-loc-1.jpg" alt="Chặn Giấy Pha Lê, mẫu Ngựa Tài Lộc" width="1000" height="1000" loading="lazy"></span><span class="ten">Chặn Giấy Pha Lê</span><span class="mau">Ngựa Tài Lộc</span></a><a class="o-nhom" href="qua-ban-lam-viec.html#m14"><span class="khung"><img src="../assets/drive/14-but-van-xuong-1.jpg" alt="Bút và Cốc Để Bàn, mẫu Bút Văn Xương" width="1000" height="1000" loading="lazy"></span><span class="ten">Bút và Cốc Để Bàn</span><span class="mau">Bút Văn Xương</span></a><a class="o-nhom" href="dia-bieu-trung.html#m989"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-dp-0005_7cd0f74e93_01_d52d7c42bb314eb9a3d6c2a89a1c211e.jpg" alt="Đĩa Trưng Bày, mẫu Men đỏ" width="1000" height="1000" loading="lazy"></span><span class="ten">Đĩa Trưng Bày</span><span class="mau">Men đỏ</span></a></div></div></div><div class="la"><div class="mat mat-truoc"><div class="luoi"><a class="o-nhom" href="dia-bieu-trung.html#m991"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-dp-0009_dc720b9335_01_47e72f37c8474ac29d1e9f81e71e983c.jpg" alt="Đĩa Trưng Bày, mẫu Tam Dương" width="1000" height="1000" loading="lazy"></span><span class="ten">Đĩa Trưng Bày</span><span class="mau">Tam Dương</span></a></div></div><div class="mat mat-sau"><div class="giua cho"><p class="nho">Ảnh đang được chuẩn bị</p><ul class="ml"><li><a href="chan-giay-pha-le.html#m78">Chặn Giấy Pha Lê · Chữ Tâm</a></li><li><a href="chan-giay-pha-le.html#m81">Chặn Giấy Pha Lê · Hoa sen</a></li><li><a href="qua-ban-lam-viec.html#m13">Bút và Cốc Để Bàn · Bút ký</a></li><li><a href="qua-ban-lam-viec.html#m98">Bút và Cốc Để Bàn · Cốc trà cá nhân</a></li><li><a href="dia-bieu-trung.html#m984">Đĩa Trưng Bày · Men xanh ngọc</a></li><li><a href="dia-bieu-trung.html#m985">Đĩa Trưng Bày · Men xanh đậm</a></li></ul></div></div></div><div class="la"><div class="mat mat-truoc"><div class="giua"><i class="thoi"></i><p class="cau">Không bán vàng. Bán giá trị được biểu trưng bằng vàng.</p><p class="phu">Quà tặng dát vàng, cho những khoảnh khắc muốn được giữ lại.</p></div></div><div class="mat mat-sau bia bia-n5"><div class="giua"><i class="thoi"></i><p class="cau">Hãy cho VT Gold biết người nhận và dịp tặng.</p><a class="button" href="../tu-van.html">Nhận tư vấn</a><p><a href="sach-tranh-dat-vang.html">Quyển tiếp theo: Tranh dát vàng ›</a></p><p><a href="bo-suu-tap.html">Về kệ sách</a></p></div></div></div></div>
+<div class="sach" data-sach><div class="la"><div class="mat mat-truoc bia bia-n5"><div class="giua"><p class="nho">VT Gold</p><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M76 134C78 120 90 112 110 112C130 112 142 120 144 134"/><path d="M92 134C94 126 101 122 110 122C119 122 126 126 128 134"/><path d="M110 34a39 39 0 1 0 0.1 0"/><path d="M110 45a28 28 0 1 0 0.1 0"/><path d="M110 56C102 64 101 74 110 85C119 74 118 64 110 56"/><path d="M108 85C97 83 91 77 90 68C100 69 106 76 108 85"/><path d="M112 85C123 83 129 77 130 68C120 69 114 76 112 85"/><path d="M94 92C104 88 116 88 126 92"/></svg><p class="to">Quà bàn làm việc</p><p class="nho" lang="en">Where Gold Becomes Legacy</p><p class="mo">Mở sách ›</p></div></div><div class="mat mat-sau tapchi"><div class="tc-anh" style="--a:url('https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg')"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="" width="1000" height="1000" loading="lazy"></div><div class="tc-chu"><p class="nho">3 nhóm · 11 mẫu</p><h2>Quà bàn làm việc</h2><p class="tc-loi">Chặn giấy, bút, đĩa trưng bày. Món quà nhỏ nằm trong tầm mắt, nhắc nhớ người đã tặng.</p></div></div></div><div class="la"><div class="mat mat-truoc"><div class="giua"><p class="nho">Mục lục</p><ul class="ml mot"><li><a href="#n-N042">Chặn Giấy Pha Lê</a></li><li><a href="#n-N044">Bút và Cốc Để Bàn</a></li><li><a href="#n-N045">Đĩa Trưng Bày</a></li></ul></div></div><div class="mat mat-sau" data-mo="N042 N044 N045"><div class="luoi"><a class="o-nhom" href="chan-giay-pha-le.html#m84"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-10-0029_6a004949fa_01_baefe009c3194000afcddf76eca90206.jpg" alt="Chặn Giấy Pha Lê, mẫu Ngựa" width="1000" height="1000" loading="lazy"></span><span class="ten">Chặn Giấy Pha Lê</span><span class="mau">Ngựa</span></a><a class="o-nhom" href="chan-giay-pha-le.html#m85"><span class="khung"><img src="../assets/drive/85-chan-giay-ngua-tai-loc-1.jpg" alt="Chặn Giấy Pha Lê, mẫu Ngựa Tài Lộc" width="1000" height="1000" loading="lazy"></span><span class="ten">Chặn Giấy Pha Lê</span><span class="mau">Ngựa Tài Lộc</span></a><a class="o-nhom" href="qua-ban-lam-viec.html#m14"><span class="khung"><img src="../assets/drive/14-but-van-xuong-1.jpg" alt="Bút và Cốc Để Bàn, mẫu Bút Văn Xương" width="1000" height="1000" loading="lazy"></span><span class="ten">Bút và Cốc Để Bàn</span><span class="mau">Bút Văn Xương</span></a><a class="o-nhom" href="dia-bieu-trung.html#m989"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-dp-0005_7cd0f74e93_01_d52d7c42bb314eb9a3d6c2a89a1c211e.jpg" alt="Đĩa Trưng Bày, mẫu Men đỏ" width="1000" height="1000" loading="lazy"></span><span class="ten">Đĩa Trưng Bày</span><span class="mau">Men đỏ</span></a></div></div></div><div class="la"><div class="mat mat-truoc"><div class="luoi"><a class="o-nhom" href="dia-bieu-trung.html#m991"><span class="khung"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-dp-0009_dc720b9335_01_47e72f37c8474ac29d1e9f81e71e983c.jpg" alt="Đĩa Trưng Bày, mẫu Tam Dương" width="1000" height="1000" loading="lazy"></span><span class="ten">Đĩa Trưng Bày</span><span class="mau">Tam Dương</span></a></div></div><div class="mat mat-sau"><div class="giua cho"><p class="nho">Ảnh đang được chuẩn bị</p><ul class="ml"><li><a href="chan-giay-pha-le.html#m78">Chặn Giấy Pha Lê · Chữ Tâm</a></li><li><a href="chan-giay-pha-le.html#m81">Chặn Giấy Pha Lê · Hoa sen</a></li><li><a href="qua-ban-lam-viec.html#m13">Bút và Cốc Để Bàn · Bút ký</a></li><li><a href="qua-ban-lam-viec.html#m98">Bút và Cốc Để Bàn · Cốc trà cá nhân</a></li><li><a href="dia-bieu-trung.html#m984">Đĩa Trưng Bày · Men xanh ngọc</a></li><li><a href="dia-bieu-trung.html#m985">Đĩa Trưng Bày · Men xanh đậm</a></li></ul></div></div></div><div class="la"><div class="mat mat-truoc"><div class="giua"><i class="thoi"></i><p class="cau">Không bán vàng. Bán giá trị được biểu trưng bằng vàng.</p><p class="phu">Quà tặng dát vàng, cho những khoảnh khắc muốn được giữ lại.</p></div></div><div class="mat mat-sau bia bia-n5"><div class="giua"><i class="thoi"></i><p class="cau">Hãy cho VT Gold biết người nhận và dịp tặng.</p><a class="button" href="../tu-van.html">Nhận tư vấn</a><p><a href="sach-tranh-dat-vang.html">Quyển tiếp theo: Tranh dát vàng ›</a></p><p><a href="trang-chu.html#cac-nhom">Về kệ sách</a></p></div></div></div></div>
 <div class="bst-nut"><button type="button" data-truoc>‹ Trang trước</button><span data-so aria-live="polite"></span><button type="button" data-sau>Trang sau ›</button></div></div><script>
 (function () {
   var book = document.querySelector("[data-sach]");
