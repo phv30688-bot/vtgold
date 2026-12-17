@@ -148,6 +148,102 @@
 <div class="ke ke-6" data-hien><a class="ke-mot" style="--i:0" href="dip-tan-gia.html"><span class="ke-dung"><span class="ke-bia dip bia-d1"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M58 74L110 32L162 74"/><path d="M72 64V134"/><path d="M148 64V134"/><path d="M96 134V96H124V134"/><path d="M110 56a9 9 0 1 0 0.1 0"/></svg><span class="ke-ten">Tân gia</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">25 mẫu</span></a><a class="ke-mot" style="--i:1" href="dip-khai-truong.html"><span class="ke-dung"><span class="ke-bia dip bia-d2"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M70 134V28H150V134"/><path d="M70 28L96 46V120L70 134"/><path d="M150 28L124 46V120L150 134"/><path d="M110 68L118 82L110 96L102 82Z"/></svg><span class="ke-ten">Khai trương</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">28 mẫu</span></a><a class="ke-mot" style="--i:2" href="dip-thang-chuc.html"><span class="ke-dung"><span class="ke-bia dip bia-d3"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M50 134H170"/><path d="M58 134V112H86V90H114V68H142V134"/><path d="M142 68H164V134"/><path d="M153 26L161 40L153 54L145 40Z"/></svg><span class="ke-ten">Thăng chức</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">24 mẫu</span></a><a class="ke-mot" style="--i:3" href="dip-mung-tho.html"><span class="ke-dung"><span class="ke-bia dip bia-d4"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M110 132C70 114 68 74 90 60C101 53 108 60 110 66C112 60 119 53 130 60C152 74 150 114 110 132"/><path d="M110 66C115 88 113 112 110 132"/><path d="M110 62C100 42 82 36 70 42C80 58 96 66 110 62"/><path d="M110 62C120 42 138 36 150 42C140 58 124 66 110 62"/></svg><span class="ke-ten">Mừng thọ</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">22 mẫu</span></a><a class="ke-mot" style="--i:4" href="dip-cuoi-ky-niem.html"><span class="ke-dung"><span class="ke-bia dip bia-d5"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M90 60a32 32 0 1 0 0.1 0"/><path d="M130 60a32 32 0 1 0 0.1 0"/><path d="M110 24L119 36L110 48L101 36Z"/><path d="M62 134H158"/></svg><span class="ke-ten">Cưới và kỷ niệm</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">21 mẫu</span></a><a class="ke-mot" style="--i:5" href="dip-tri-an.html"><span class="ke-dung"><span class="ke-bia dip bia-d6"><span class="nho">VT Gold</span><svg class="net" viewBox="0 0 220 150" aria-hidden="true"><path d="M110 52C89.2 25.4 130.8 25.4 110 52M110 52C128.9 24.0 141.8 63.6 110 52M110 52C142.5 61.3 108.8 85.8 110 52M110 52C111.2 85.8 77.5 61.3 110 52M110 52C78.2 63.6 91.1 24.0 110 52"/><path d="M110 60V134"/><path d="M110 114C95 112 82 101 80 86C97 88 108 99 110 114"/><path d="M110 114C125 112 138 101 140 86C123 88 112 99 110 114"/></svg><span class="ke-ten">Tri ân cha mẹ, thầy cô</span></span></span><span class="ke-go" aria-hidden="true"></span><span class="ke-so">21 mẫu</span></a></div>
 </section>
 
+<section class="h-wrap tv" id="anh-thuc-te" style="scroll-margin-top:96px">
+<style>
+.tv{padding-top:72px}
+.tv-rem{--h:540px;display:flex;gap:6px;height:var(--h)}
+.tv-la{position:relative;flex:1 1 0;min-width:0;overflow:hidden;padding:0;border:1px solid var(--vien);background:#0b0b0f;cursor:pointer;transition:flex-grow 1s cubic-bezier(.45,.05,.2,1),flex-basis 1s cubic-bezier(.45,.05,.2,1),border-color .6s}
+.tv-la img{position:absolute;top:0;left:50%;width:calc(var(--h) * var(--r,.8));height:100%;max-width:none;object-fit:cover;transform:translateX(-50%);filter:brightness(.4) saturate(.75);transition:filter 1s,opacity .5s}
+.tv-la:hover img{filter:brightness(.62) saturate(.9)}
+.tv-la.mo{flex:0 0 calc(var(--h) * var(--r,.8));border-color:var(--gold);cursor:zoom-in}
+.tv-la.mo img{filter:none}
+.tv-la span{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 14px;background:linear-gradient(transparent,#000000e0);color:var(--chu);font-family:var(--serif);font-style:italic;opacity:0;transition:opacity .5s}
+.tv-la.mo span{opacity:1;transition-delay:.5s}
+.tv-rem.doi img{opacity:0}
+.tv-cham{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.tv-cham button{width:34px;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.tv-cham button::after{content:"";display:block;height:2px;background:var(--gold);opacity:.3;transition:opacity .4s}
+.tv-cham button[aria-current="true"]::after{opacity:1}
+.tv-hop{border:1px solid var(--gold);background:#0a0a0d;padding:0;max-width:94vw;max-height:94vh;color:var(--chu)}
+.tv-hop::backdrop{background:#000000e6}
+.tv-hop img{display:block;max-width:90vw;max-height:80vh;margin:0 auto}
+.tv-hop p{margin:0;padding:14px 64px;text-align:center;font-family:var(--serif);font-style:italic}
+.tv-nut{position:absolute;appearance:none;background:#0a0a0dcc;border:1px solid var(--gold);color:var(--gold-sang);width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;font:400 1.5rem/1 var(--serif)}
+.tv-nut:hover{background:var(--gold);color:#0a0a0d}
+.tv-hop [data-dong]{right:10px;top:10px}
+.tv-hop [data-lui]{left:10px;top:calc(50% - 40px)}
+.tv-hop [data-toi]{right:10px;top:calc(50% - 40px)}
+@media (max-width:760px){.tv{padding-top:52px}
+.tv-rem{flex-direction:column;height:auto;gap:5px}
+.tv-la{flex:none;height:42px;transition:height .9s cubic-bezier(.45,.05,.2,1),border-color .6s}
+.tv-la img{top:50%;left:0;width:100%;height:auto;aspect-ratio:var(--r,.8);transform:translateY(-50%)}
+.tv-la.mo{flex:none;height:380px}}
+@media (prefers-reduced-motion:reduce){.tv-la,.tv-la img,.tv-la span{transition:none!important}}
+</style>
+<div class="h-head"><h2>Ảnh chụp thực tế</h2><p class="lead">Những khoảnh khắc trao tặng, và tác phẩm ngoài đời thật.</p></div>
+<div class="tv-rem"><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button><button type="button" class="tv-la"><img alt=""><span></span></button></div>
+<div class="tv-cham" data-cham></div>
+<noscript><style>#anh-thuc-te .tv-rem{display:none}#anh-thuc-te noscript img{width:48%;margin:1%}</style><img src="../assets/thuc-te/ng-45.jpg" alt="Trao quà lưu niệm tại lễ ký kết hợp tác" loading="lazy"><img src="../assets/thuc-te/st-29.jpg" alt="Mô hình thuyền buồm trên sóng, trong hộp trưng bày" loading="lazy"><img src="../assets/thuc-te/ng-47.jpg" alt="Trao tranh lưu niệm trong buổi tiếp khách quốc tế" loading="lazy"><img src="../assets/thuc-te/st-07.jpg" alt="Tượng ngựa bên hoa" loading="lazy"><img src="../assets/thuc-te/ng-42.jpg" alt="Tranh Tháp Rùa làm quà đối ngoại" loading="lazy"><img src="../assets/thuc-te/st-22.jpg" alt="Tiểu cảnh sen dát vàng" loading="lazy"><img src="../assets/thuc-te/ng-46.jpg" alt="Món quà gửi đoàn khách đến thăm" loading="lazy"><img src="../assets/thuc-te/st-37.jpg" alt="Tranh chữ Tâm dát vàng" loading="lazy"><img src="../assets/thuc-te/ng-44.jpg" alt="Trao tặng tác phẩm trong buổi tiệc" loading="lazy"><img src="../assets/thuc-te/st-24.jpg" alt="Tranh thuyền buồm nền đỏ" loading="lazy"><img src="../assets/thuc-te/ng-41.jpg" alt="Quà mừng sinh nhật" loading="lazy"><img src="../assets/thuc-te/st-51.jpg" alt="Gậy như ý bên hoa" loading="lazy"><img src="../assets/thuc-te/ng-43.jpg" alt="Trao quà tại phòng làm việc" loading="lazy"><img src="../assets/thuc-te/st-68.jpg" alt="Cây tùng dát vàng trong chậu xanh" loading="lazy"><img src="../assets/thuc-te/ng-64.jpg" alt="Tượng rồng trên sóng, tại phòng trưng bày" loading="lazy"><img src="../assets/thuc-te/st-49.jpg" alt="Tranh chữ Đức và đầm sen" loading="lazy"></noscript>
+<dialog class="tv-hop" aria-label="Ảnh lớn"><img alt=""><p></p><button type="button" class="tv-nut" data-dong aria-label="Đóng">×</button><button type="button" class="tv-nut" data-lui aria-label="Ảnh trước">‹</button><button type="button" class="tv-nut" data-toi aria-label="Ảnh sau">›</button></dialog>
+<script type="application/json" data-ds>[{"l": "../assets/thuc-te/ng-45.jpg", "t": "Trao quà lưu niệm tại lễ ký kết hợp tác", "r": 1.4995}, {"l": "../assets/thuc-te/st-29.jpg", "t": "Mô hình thuyền buồm trên sóng, trong hộp trưng bày", "r": 0.8}, {"l": "../assets/thuc-te/ng-47.jpg", "t": "Trao tranh lưu niệm trong buổi tiếp khách quốc tế", "r": 1.4995}, {"l": "../assets/thuc-te/st-07.jpg", "t": "Tượng ngựa bên hoa", "r": 0.8}, {"l": "../assets/thuc-te/ng-42.jpg", "t": "Tranh Tháp Rùa làm quà đối ngoại", "r": 1.4995}, {"l": "../assets/thuc-te/st-22.jpg", "t": "Tiểu cảnh sen dát vàng", "r": 0.8}, {"l": "../assets/thuc-te/ng-46.jpg", "t": "Món quà gửi đoàn khách đến thăm", "r": 1.5009}, {"l": "../assets/thuc-te/st-37.jpg", "t": "Tranh chữ Tâm dát vàng", "r": 0.8}, {"l": "../assets/thuc-te/ng-44.jpg", "t": "Trao tặng tác phẩm trong buổi tiệc", "r": 1.5009}, {"l": "../assets/thuc-te/st-24.jpg", "t": "Tranh thuyền buồm nền đỏ", "r": 0.8}, {"l": "../assets/thuc-te/ng-41.jpg", "t": "Quà mừng sinh nhật", "r": 1.5009}, {"l": "../assets/thuc-te/st-51.jpg", "t": "Gậy như ý bên hoa", "r": 0.8}, {"l": "../assets/thuc-te/ng-43.jpg", "t": "Trao quà tại phòng làm việc", "r": 0.75}, {"l": "../assets/thuc-te/st-68.jpg", "t": "Cây tùng dát vàng trong chậu xanh", "r": 0.8}, {"l": "../assets/thuc-te/ng-64.jpg", "t": "Tượng rồng trên sóng, tại phòng trưng bày", "r": 1.3333}, {"l": "../assets/thuc-te/st-49.jpg", "t": "Tranh chữ Đức và đầm sen", "r": 0.8}]</script>
+<script>
+(function () {
+  var muc = document.getElementById("anh-thuc-te"), ds = JSON.parse(muc.querySelector("[data-ds]").textContent);
+  var rem = muc.querySelector(".tv-rem"), la = muc.querySelectorAll(".tv-la"), cham = muc.querySelector("[data-cham]");
+  var hop = muc.querySelector("dialog"), to = hop.querySelector("img");
+  var so = Math.ceil(ds.length / la.length), bo = 0, k = 0, x = 0, hen, trongKhung = false, giu = false, daCo = false;
+  var nhe = matchMedia("(prefers-reduced-motion: reduce)").matches, chuot = matchMedia("(hover: hover)").matches;
+  var rong = Math.max.apply(null, ds.map(function (a) { return a.r; }));
+  for (var i = 0; i < so; i++) cham.insertAdjacentHTML("beforeend", '<button type="button" data-bo="' + i + '" aria-label="Lượt ảnh ' + (i + 1) + '"></button>');
+  /* chiều cao chọn sao cho ảnh ngang nhất vẫn mở trọn bên cạnh bảy nan hẹp */
+  function do_() { rem.style.setProperty("--h", Math.min(540, Math.floor((rem.clientWidth - 42 - 7 * 36) / rong)) + "px"); }
+  function nap() {
+    la.forEach(function (nut, j) {
+      var a = (bo * la.length + j) % ds.length, anh = nut.querySelector("img");
+      nut.style.setProperty("--r", ds[a].r); nut.dataset.a = a;
+      anh.src = ds[a].l; anh.alt = ds[a].t;
+      nut.querySelector("span").textContent = ds[a].t;
+      nut.setAttribute("aria-label", ds[a].t);
+    });
+    for (var j = 0; j < cham.children.length; j++) cham.children[j].setAttribute("aria-current", j === bo ? "true" : "false");
+  }
+  function mo(j) { k = j; la.forEach(function (nut, i) { nut.classList.toggle("mo", i === j); }); }
+  function thayLuot(b) {
+    rem.classList.add("doi");
+    setTimeout(function () { bo = (b + so) % so; nap(); mo(0); rem.classList.remove("doi"); }, nhe ? 0 : 500);
+  }
+  function hen_() {
+    clearTimeout(hen);
+    if (trongKhung && !giu && !nhe) hen = setTimeout(function () {
+      if (!hop.open) { if (k === la.length - 1) thayLuot(bo + 1); else mo(k + 1); }
+      hen_();
+    }, 4200);
+  }
+  function xem(i) { x = (i + ds.length) % ds.length; to.src = ds[x].l; to.alt = ds[x].t; hop.querySelector("p").textContent = ds[x].t; }
+  la.forEach(function (nut, j) {
+    nut.addEventListener("mouseenter", function () { if (chuot) mo(j); });
+    nut.onclick = function () { if (k === j) { xem(+nut.dataset.a); hop.showModal(); } else mo(j); hen_(); };
+  });
+  rem.addEventListener("mouseenter", function () { if (chuot) { giu = true; hen_(); } });
+  rem.addEventListener("mouseleave", function () { giu = false; hen_(); });
+  cham.onclick = function (e) { var b = e.target.closest("[data-bo]"); if (b) { thayLuot(+b.dataset.bo); hen_(); } };
+  hop.addEventListener("click", function (e) {
+    if (e.target === hop || e.target.closest("[data-dong]")) hop.close();
+    else if (e.target.closest("[data-lui]")) xem(x - 1);
+    else if (e.target.closest("[data-toi]")) xem(x + 1);
+  });
+  hop.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") xem(x - 1); if (e.key === "ArrowRight") xem(x + 1); });
+  addEventListener("resize", do_);
+  new IntersectionObserver(function (e) {
+    trongKhung = e[0].isIntersecting;
+    if (trongKhung && !daCo) { daCo = true; do_(); nap(); mo(0); }
+    hen_();
+  }, { rootMargin: "200px" }).observe(muc);
+})();
+</script>
+</section>
+
+
 <section class="h-wrap h-end">
 <h2>Quà doanh nghiệp</h2>
 <p>Tuyển chọn cho đối tác, kỷ niệm thành lập, vinh danh và khách quốc tế.</p>
