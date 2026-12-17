@@ -509,3 +509,53 @@
     }
   }
 })();
+
+(function () {
+  var box = document.querySelector("[data-tim]");
+  if (!box) return;
+  var o = box.querySelector("input"), kq = box.querySelector(".hd-kq"), up = box.getAttribute("data-up"), at = -1;
+  function bo(s) {
+    return " " + s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ");
+  }
+  function co(chu, tu) { return tu.every(function (w) { return chu.indexOf(" " + w) > -1; }); }
+  function dong() { kq.hidden = true; at = -1; }
+  function ghi(cha, ten, chu) { var e = document.createElement(ten); e.textContent = chu || ""; cha.appendChild(e); return e; }
+  function ve() {
+    var tu = bo(o.value).split(" ").filter(Boolean);
+    kq.textContent = "";
+    at = -1;
+    if (!tu.length) { kq.hidden = true; return; }
+    var ds = (window.VTG_TIM || []).filter(function (m) { return co(bo(m.n + " " + m.v + " " + m.g), tu); });
+    ds.sort(function (a, b) { return (co(bo(b.n), tu) - co(bo(a.n), tu)) || (!!b.i - !!a.i); });
+    ds.slice(0, 8).forEach(function (m) {
+      var a = document.createElement("a");
+      a.href = up + m.h;
+      if (m.i) { var h = document.createElement("img"); h.src = m.i; h.alt = ""; a.appendChild(h); } else ghi(a, "i");
+      var s = ghi(a, "span");
+      ghi(s, "b", m.n);
+      ghi(s, "small", m.v);
+      kq.appendChild(a);
+    });
+    if (!ds.length) ghi(kq, "p", "Chưa thấy tác phẩm phù hợp. Gọi 0904 866 869 để được tư vấn.");
+    else if (ds.length > 8) ghi(kq, "p", "Còn " + (ds.length - 8) + " mẫu khác. Gõ thêm để thu hẹp.");
+    kq.hidden = false;
+  }
+  o.addEventListener("input", ve);
+  o.addEventListener("focus", ve);
+  o.addEventListener("keydown", function (e) {
+    var a = kq.querySelectorAll("a");
+    if (e.key === "Escape") { o.value = ""; dong(); o.blur(); return; }
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && a.length) {
+      e.preventDefault();
+      at = (at + (e.key === "ArrowDown" ? 1 : a.length - (at < 0 ? 0 : 1))) % a.length;
+      [].forEach.call(a, function (x, i) { x.classList.toggle("on", i === at); });
+      a[at].scrollIntoView({ block: "nearest" });
+    }
+    if (e.key === "Enter") { e.preventDefault(); if (a.length) a[at < 0 ? 0 : at].click(); }
+  });
+  box.addEventListener("submit", function (e) { e.preventDefault(); });
+  kq.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { o.value = ""; dong(); o.blur(); }
+  });
+  document.addEventListener("click", function (e) { if (!box.contains(e.target)) dong(); });
+})();
