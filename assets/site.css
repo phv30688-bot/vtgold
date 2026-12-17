@@ -190,6 +190,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;letter-spacing:0;te
 select option{background:var(--than)}
 form .button{margin-top:32px;width:100%}
 .result{color:var(--gold-sang);margin-top:14px}
+.result.is-error{color:#e2897a}
 
 .foot{border-top:1px solid var(--vien);padding:72px var(--gutter) 56px;text-align:center}
 .tagline{font-family:var(--serif);font-style:italic;color:var(--chu-mo);margin-top:10px}

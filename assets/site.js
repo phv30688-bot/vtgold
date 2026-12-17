@@ -491,16 +491,62 @@
     return b;
   }
 
-  /* Biểu mẫu tư vấn: không gửi đi đâu. */
+  /* Biểu mẫu tư vấn: gửi thẳng vào Hộp thư đến của CRM để VT Gold duyệt. */
   var form = document.getElementById("tu-van");
   if (form) {
-    var notice = "Bản xem thử: biểu mẫu chưa gửi thông tin đi đâu.";
-    var say = function (event) {
+    var LEADS_URL = "https://crm-qtdv.vercel.app/api/leads/vtgold";
+    var ketQua = document.getElementById("ket-qua");
+    var nutGui = document.getElementById("gui");
+
+    var guiTuVan = function (event) {
       event.preventDefault();
-      document.getElementById("ket-qua").textContent = notice;
+
+      var ten = document.getElementById("f-ten").value.trim();
+      var lienHe = document.getElementById("f-lien-he").value.trim();
+      if (!ten || !lienHe) {
+        ketQua.className = "result is-error";
+        ketQua.textContent = "Vui lòng nhập tên và số điện thoại hoặc email.";
+        return;
+      }
+
+      var loaiSelect = document.getElementById("f-loai");
+      var tacPhamSelect = document.getElementById("f-tac-pham");
+      var loiNhan = document.getElementById("f-loi-nhan").value.trim();
+      var tacPhamText = tacPhamSelect.value ? tacPhamSelect.options[tacPhamSelect.selectedIndex].text : "";
+      var interest = loaiSelect.options[loaiSelect.selectedIndex].text + (tacPhamText ? " · " + tacPhamText : "");
+
+      nutGui.disabled = true;
+      ketQua.className = "result";
+      ketQua.textContent = "Đang gửi...";
+
+      fetch(LEADS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: ten,
+          phone: lienHe,
+          interest: interest,
+          message: loiNhan,
+          hp: document.getElementById("f-hp").value,
+        }),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("request failed");
+          ketQua.className = "result";
+          ketQua.textContent = "Đã gửi. VT Gold sẽ liên hệ lại sớm.";
+          form.reset();
+        })
+        .catch(function () {
+          ketQua.className = "result is-error";
+          ketQua.textContent = "Gửi chưa thành công, vui lòng gọi trực tiếp 0904 866 869.";
+        })
+        .finally(function () {
+          nutGui.disabled = false;
+        });
     };
-    form.addEventListener("submit", say);
-    document.getElementById("gui").addEventListener("click", say);
+
+    form.addEventListener("submit", guiTuVan);
+    nutGui.addEventListener("click", guiTuVan);
     var match = /[?&]tac-pham=([a-z0-9-]+)/.exec(window.location.search);
     if (match) {
       var select = document.getElementById("f-tac-pham");
