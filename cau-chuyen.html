@@ -15,13 +15,84 @@
 <a class="skip" href="#noi-dung">Đến nội dung</a>
 <header class="top" data-top>
 <nav class="top-row" aria-label="Menu chính">
-<ul class="side"><li><a href="bo-suu-tap.html">Bộ sưu tập</a></li><li><a href="qua-doanh-nghiep.html">Quà doanh nghiệp</a></li></ul>
-<a class="brand" href="index.html">VT Gold</a>
+<ul class="side"><li><a href="nhom-thu/trang-chu.html#cac-nhom">Bộ sưu tập</a></li><li><a href="nhom-thu/qua-doanh-nghiep.html">Quà doanh nghiệp</a></li></ul>
+<a class="brand" href="nhom-thu/trang-chu.html">VT Gold</a>
 <ul class="side right"><li><a href="cau-chuyen.html" aria-current="page">Câu chuyện</a></li><li><a href="tu-van.html">Tư vấn</a></li></ul>
 </nav>
 </header>
 <main id="noi-dung">
-<div class="bk-wrap" data-story>
+<style>
+.inner main:has(.tr){padding-top:0}
+.tr-lop{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:80svh;padding:110px var(--gutter) 90px;overflow:hidden;background:var(--den)}
+.tr-hinh,.tr-phu{position:absolute;inset:0}
+.tr-hinh img{width:100%;height:100%;object-fit:cover;opacity:.4}
+.tr-phu{background:radial-gradient(ellipse 62% 58% at 50% 52%,rgba(10,10,13,.68),rgba(10,10,13,.26) 70%,rgba(10,10,13,.72))}
+.tr-chu{position:relative;max-width:640px;text-shadow:0 1px 14px var(--den)}
+.tr-so{display:block;color:var(--gold-sang);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:16px}
+.tr-chu p{font-family:var(--serif);font-size:clamp(1.08rem,1.7vw,1.3rem);margin:0 0 .5em;color:var(--chu)}
+.tr-moc{display:none}
+.tr-ket{text-align:center;padding:90px var(--gutter) 40px}
+.tr-ket .tr-usp{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.35;color:var(--chu)}
+.tr-ket .tr-tag{font-family:var(--serif);font-style:italic;color:var(--gold-sang);margin:0}
+/* có JS: màn hình đứng yên, cuộn đến đâu cảnh đổi đến đó */
+.tr-on{height:540vh}
+.tr-on .tr-ghim{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--den)}
+.tr-on .tr-lop{position:absolute;inset:0;min-height:0;visibility:hidden;opacity:0;z-index:0}
+.tr-on .tr-lop.truoc{visibility:visible;opacity:1;z-index:1}
+.tr-on .tr-lop.on{visibility:visible;opacity:1;z-index:2;transition:opacity 2s ease}
+.tr-on .tr-hinh img{transform:scale(1.09);filter:blur(22px);transition:transform 8s cubic-bezier(.2,.6,.2,1),filter 2s ease}
+.tr-on .on .tr-hinh img{transform:scale(1);filter:none}
+.tr-on .truoc .tr-hinh img{transform:scale(1.02)}
+.tr-on .tr-chu>*{opacity:0;filter:blur(9px);transition:opacity .6s ease,filter .8s ease,letter-spacing 1.6s ease}
+.tr-on .on .tr-chu>*{opacity:1;filter:none;transition:opacity 1.4s ease,filter 1.6s ease,letter-spacing 2s ease;transition-delay:calc(.6s + var(--i) * .2s)}
+.tr-on .tr-lop:not(.on):not(.truoc) .tr-so{letter-spacing:.55em}
+.tr-on .tr-moc{position:absolute;left:0;right:0;bottom:22px;z-index:12;display:flex;justify-content:center;gap:6px}
+.tr-moc button{background:none;border:0;color:var(--chu-mo);font:inherit;font-size:.74rem;letter-spacing:.08em;cursor:pointer;padding:6px 4px;width:112px}
+.tr-moc i{display:block;height:1px;background:var(--vien);margin-bottom:8px;transition:background .8s ease}
+.tr-moc .on{color:var(--chu)}
+.tr-moc .on i{background:var(--gold-sang)}
+@media (max-width:759px){.tr-hinh img{opacity:.3}.tr-moc button{width:19%}.tr-moc button span{font-size:.66rem;letter-spacing:0}.tr-lop{padding-top:120px}}
+@media (prefers-reduced-motion:reduce){.tr-on .tr-hinh img,.tr-on .tr-chu>*{transform:none!important;filter:none!important;transition:opacity .6s ease!important}.tr-on .tr-so{letter-spacing:.3em!important}}
+</style><section class="tr" data-truyen aria-label="Câu chuyện của một món quà"><div class="tr-ghim"><div class="tr-lop"><div class="tr-hinh"><img src="assets/chau-lan-9-canh-co-dai.jpg" alt="" width="1000" height="1000" style="object-position:50% 22%"></div><div class="tr-phu"></div><div class="tr-chu"><span class="tr-so" style="--i:0">Khoảnh khắc</span><h2 style="--i:1">Có những ngày không nên trôi qua</h2><p style="--i:2">Cha mẹ mừng thọ.</p><p style="--i:3">Một cánh cửa mới vừa mở.</p><p style="--i:4">Một người đồng hành được vinh danh.</p><p style="--i:5">Lời chúc được nói ra. Rồi lắng đi.</p></div></div><div class="tr-lop"><div class="tr-hinh"><img src="assets/tranh-tung-hac.jpg" alt="" width="1000" height="1000" style="object-position:50% 45%" loading="lazy"></div><div class="tr-phu"></div><div class="tr-chu"><span class="tr-so" style="--i:0">Câu hỏi</span><h2 style="--i:1">Làm sao để lời ấy ở lại</h2><p style="--i:2">Một lời chúc hay cần một nơi để ở.</p><p style="--i:3">Một lòng biết ơn cần một hình dáng.</p><p style="--i:4">VT Gold tồn tại để trả lời câu hỏi ấy.</p></div></div><div class="tr-lop"><div class="tr-hinh"><img src="assets/tranh-hoa-sen.jpg" alt="" width="1000" height="1000" style="object-position:50% 40%" loading="lazy"></div><div class="tr-phu"></div><div class="tr-chu"><span class="tr-so" style="--i:0">Biểu tượng</span><h2 style="--i:1">Người Việt gửi lời vào hình ảnh</h2><p style="--i:2">Sen nói về sự thanh khiết.</p><p style="--i:3">Hạc nói về tuổi thọ.</p><p style="--i:4">Thuyền căng buồm nói về một chặng đường hanh thông.</p><p style="--i:5">Hiểu một hình ảnh, rồi mới đặt nó lên món quà.</p></div></div><div class="tr-lop"><div class="tr-hinh"><img src="assets/an-rong-goc02.jpg" alt="" width="1000" height="1000" style="object-position:50% 28%" loading="lazy"></div><div class="tr-phu"></div><div class="tr-chu"><span class="tr-so" style="--i:0">Cẩn trọng</span><h2 style="--i:1">Không vội, không phô trương</h2><p style="--i:2">Ý nghĩa đứng trước xa hoa.</p><p style="--i:3">Từng chi tiết được xem lại trước khi trao.</p><p style="--i:4">Vẻ đẹp được giữ trầm, để không cũ theo một mùa.</p></div></div><div class="tr-lop"><div class="tr-hinh"><img src="assets/mo-hinh-thuyen-buom.jpg" alt="" width="1000" height="1000" style="object-position:50% 32%" loading="lazy"></div><div class="tr-phu"></div><div class="tr-chu"><span class="tr-so" style="--i:0">Ở lại</span><h2 style="--i:1">Rồi món quà tìm được chỗ của mình</h2><p style="--i:2">Trên một bàn làm việc. Trong một phòng khách. Ở gian trang trọng của một tổ chức.</p><p style="--i:3">Nhiều năm sau, người ta vẫn nhìn thấy nó.</p><p style="--i:4">Và nhớ về ngày hôm ấy.</p></div></div><div class="tr-moc"><button type="button" data-moc="0"><i></i><span>Khoảnh khắc</span></button><button type="button" data-moc="1"><i></i><span>Câu hỏi</span></button><button type="button" data-moc="2"><i></i><span>Biểu tượng</span></button><button type="button" data-moc="3"><i></i><span>Cẩn trọng</span></button><button type="button" data-moc="4"><i></i><span>Ở lại</span></button></div></div></section><div class="tr-ket"><p class="tr-usp">Không bán vàng.<br>Bán giá trị được biểu trưng bằng vàng.</p><p class="tr-tag" lang="en">Where Gold Becomes Legacy</p></div><script>
+(function () {
+  var box = document.querySelector("[data-truyen]");
+  if (!box) return;
+  box.classList.add("tr-on");
+  var stage = box.querySelector(".tr-ghim");
+  var lop = [].slice.call(box.querySelectorAll(".tr-lop")), moc = [].slice.call(box.querySelectorAll("[data-moc]"));
+  var n = lop.length, now = -1, GAP = 2100, last = 0, timer = 0;
+  function top() { return box.getBoundingClientRect().top + window.scrollY; }
+  function want() {
+    var travel = box.offsetHeight - stage.offsetHeight;
+    var p = travel > 0 ? -box.getBoundingClientRect().top / travel : 0;
+    return Math.max(0, Math.min(n - 1, Math.floor(p * n)));
+  }
+  function show(i) {
+    /* quay lại cảnh vừa rời: đưa nó về trạng thái ẩn trước, để hiệu ứng chạy lại từ đầu */
+    lop[i].classList.remove("truoc", "on"); getComputedStyle(lop[i]).opacity;
+    lop.forEach(function (el, k) { el.classList.toggle("truoc", k === now && k !== i); el.classList.toggle("on", k === i); });
+    moc.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+    now = i; last = Date.now();
+  }
+  /* cuộn nhanh đến đâu, mỗi cảnh vẫn chuyển trọn vẹn rồi mới sang cảnh sau */
+  function check() {
+    clearTimeout(timer);
+    var i = want();
+    if (i === now) return;
+    var wait = GAP - (Date.now() - last);
+    if (wait > 0) { timer = setTimeout(check, wait); return; }
+    show(i);
+  }
+  window.addEventListener("scroll", check, { passive: true });
+  window.addEventListener("resize", check);
+  moc.forEach(function (b, k) {
+    b.addEventListener("click", function () {
+      window.scrollTo({ top: top() + (box.offsetHeight - stage.offsetHeight) * (k + .5) / n, behavior: "smooth" });
+    });
+  });
+  timer = setTimeout(function () { show(want()); }, 250);
+})();
+</script><div class="bk-wrap" data-story>
 <section class="bk" data-book style="--pages:8" aria-label="Câu chuyện">
 <div class="bk-stage shut">
 <div class="bk-book">
