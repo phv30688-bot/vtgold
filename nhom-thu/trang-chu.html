@@ -135,7 +135,31 @@
 <p>VT Gold làm quà tặng dát vàng cho những khoảnh khắc ấy: tranh, tượng, quà doanh nghiệp cá nhân hoá và tác phẩm trưng bày.</p>
 <p class="h-usp">Không bán vàng. Bán giá trị được biểu trưng bằng vàng.</p>
 </div>
-<div><h2>Bốn điều VT Gold giữ</h2><dl><div><dt>Ý nghĩa đứng trước xa hoa.</dt><dd>Món quà bắt đầu từ điều người tặng muốn nói.</dd></div><div><dt>Chế tác cẩn trọng.</dt><dd>Từng chi tiết được xem lại trước khi trao.</dd></div><div><dt>Thanh lịch và trầm tĩnh.</dt><dd>Vẻ đẹp không chạy theo một mùa.</dd></div><div><dt>Tôn trọng biểu tượng.</dt><dd>Hiểu một hình ảnh, rồi mới đặt nó lên món quà.</dd></div></dl></div>
+<div><style>
+.bd3{margin:0;padding:8px 0 0 46px;position:relative}
+.bd3>div{position:relative;padding:0 0 38px}
+.bd3>div:last-child{padding-bottom:0}
+.bd3>div::before{content:"";position:absolute;left:-46px;top:9px;width:13px;height:13px;box-sizing:border-box;border-radius:50%;border:1px solid var(--vien);background:var(--den);transition:background-color .7s,border-color .7s,box-shadow .7s}
+.bd3>div::after{content:"";position:absolute;left:-40px;top:26px;bottom:-9px;width:1px;background:var(--vien);transition:background-color .9s}
+.bd3>div:last-child::after{display:none}
+.bd3 dt{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.3;color:var(--chu);transition:color .7s}
+.bd3 dd{margin:8px 0 0;color:var(--chu-mo);font-size:1.02rem;line-height:1.65;transition:opacity .7s}
+.bd3.js>div:not(.on) dt{color:#eee9df66}
+.bd3.js>div:not(.on) dd{opacity:.4}
+.bd3>div.on::before{background:var(--gold);border-color:var(--gold-sang);box-shadow:0 0 14px rgba(217,195,146,.5)}
+.bd3>div.on::after{background:var(--gold)}
+.bd3>div.on dt{color:var(--gold-sang)}
+@media (prefers-reduced-motion:reduce){.bd3 *,.bd3>div::before,.bd3>div::after{transition:none!important}}
+</style><dl class="bd3" data-bd="3"><div style="--i:0"><dt>Ý nghĩa đứng trước xa hoa.</dt><dd>Món quà bắt đầu từ điều người tặng muốn nói.</dd></div><div style="--i:1"><dt>Chế tác cẩn trọng.</dt><dd>Từng chi tiết được xem lại trước khi trao.</dd></div><div style="--i:2"><dt>Thanh lịch và trầm tĩnh.</dt><dd>Vẻ đẹp không chạy theo một mùa.</dd></div><div style="--i:3"><dt>Tôn trọng biểu tượng.</dt><dd>Hiểu một hình ảnh, rồi mới đặt nó lên món quà.</dd></div></dl><script>
+(function(){var s=document.querySelector('[data-bd]');if(!s||!('IntersectionObserver' in window))return;
+var ds=[].slice.call(s.children);s.classList.add('js');
+var mode=s.getAttribute('data-bd');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add(mode==='3'?'on':'in');if(mode!=='3')io.unobserve(e.target)}
+else if(mode==='3'&&e.boundingClientRect.top>0){e.target.classList.remove('on')}})},
+mode==='3'?{rootMargin:'0px 0px -35% 0px'}:{threshold:.3});
+ds.forEach(function(d){io.observe(d)})})();
+</script></div>
 </section>
 
 <section class="h-wrap" id="cac-nhom" style="scroll-margin-top:120px">
