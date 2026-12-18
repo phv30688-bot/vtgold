@@ -42,7 +42,7 @@
 .vq{position:relative;overflow:hidden;min-width:0;width:100%;aspect-ratio:1;perspective:1300px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .vq:active{cursor:grabbing}
-.vq-mau{position:absolute;left:50%;top:47%;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;box-sizing:border-box;display:block;border:1px solid var(--gold);padding:5px;background:#121319;backface-visibility:hidden;box-shadow:0 30px 44px -22px #000}
+.vq-mau{position:absolute;left:50%;top:47%;width:65%;aspect-ratio:1;margin:-32.5% 0 0 -32.5%;box-sizing:border-box;display:block;border:1px solid var(--gold);padding:5px;background:#121319;backface-visibility:hidden;box-shadow:0 30px 44px -22px #000}
 .vq-mau img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .vq-mau:focus-visible{outline:2px solid var(--gold-sang);outline-offset:4px}
 .vq-san{position:absolute;left:10%;right:10%;bottom:9%;height:13%;border-radius:50%;border:1px solid rgba(217,195,146,.35);box-shadow:0 0 50px rgba(217,195,146,.18),inset 0 0 30px rgba(217,195,146,.12)}
@@ -90,7 +90,7 @@
 .h-wrap{padding-top:52px}
 .h-hero,.h-intro{grid-template-columns:minmax(0,1fr);gap:28px}
 .h-hero{padding-top:8px}
-.vq-mau{width:54%;margin:-27% 0 0 -27%}
+.vq-mau{width:70%;margin:-35% 0 0 -35%}
 }
 @media (prefers-reduced-motion:reduce){.ke-bia,[data-hien] .ke-dung{transition:none!important}}
 </style>
@@ -424,11 +424,11 @@ border-top:1px solid var(--vien);border-bottom:1px solid var(--vien)}
   function wrap(d) { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function draw() {
-    var w = items[0].offsetWidth, r = w * 1.38;
+    var w = items[0].offsetWidth, r = w * 1.06;  /* ảnh dựng ở khổ lớn rồi thu nhỏ (tối đa 1), không phóng to: phóng to làm ảnh mờ */
     items.forEach(function (it, i) {
       var d = wrap(i - pos), a = Math.abs(d), deg = d * 360 / n, c = Math.cos(deg * Math.PI / 180);
       var near = Math.max(0, 1 - a), grow = near * near * (3 - 2 * near);  /* 0 ở hai bên, 1 khi đứng chính giữa */
-      it.style.transform = "translateZ(" + -r + "px) rotateY(" + deg + "deg) translateZ(" + r + "px) scale(" + (.88 + .42 * grow) + ")";
+      it.style.transform = "translateZ(" + -r + "px) rotateY(" + deg + "deg) translateZ(" + r + "px) scale(" + (.677 + .323 * grow) + ")";
       it.style.filter = "brightness(" + (.34 + .26 * Math.pow(Math.max(0, c), 2) + .4 * grow) + ")";
       it.style.zIndex = 100 + Math.round(c * 90);
       it.style.visibility = c < -.05 ? "hidden" : "visible";
