@@ -291,6 +291,45 @@
 </script>
 
 
+<section class="h-wrap cn" id="cam-nhan" style="scroll-margin-top:96px"><div class="h-head"><h2>Cảm nhận khách hàng</h2><p class="lead">Lời của những người đã trao tặng.</p></div><style>
+.cn{padding-top:72px}
+.cn blockquote,.cn figure{margin:0}
+.cn-loi{font-family:var(--serif);font-style:italic;color:var(--chu);text-wrap:pretty}
+.cn-ten{display:block;color:var(--gold-sang);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.cn-dip{display:block;color:var(--chu-mo);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+</style><style>
+.cn5{max-width:660px;margin:8px auto 0}
+.cn5-bang{display:grid;padding-top:60px}
+.cn5-the{position:relative;grid-area:1/1;box-sizing:border-box;padding:46px 44px 36px;display:flex;flex-direction:column;gap:24px;text-align:center;
+background:linear-gradient(165deg,#1a170f,#0c0c10 60%,#15130d);border:1px solid var(--gold);outline:1px solid var(--vien);outline-offset:-9px;box-shadow:0 24px 50px -26px #000}
+.cn5-the::before{content:"\201C";position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:400 4.4rem/1 var(--serif);color:var(--gold);opacity:.5}
+.cn5 .cn-dip{margin-top:16px}
+.cn5 .cn-loi{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.7;flex:1}
+.cn5 figcaption::before{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:0 auto 14px}
+.cn5:not(.js) .cn5-the{grid-area:auto;margin-bottom:22px}
+.cn5.js .cn5-the{--p:0;transform-origin:50% 0;transform:translateY(calc(var(--p) * -18px)) scale(calc(1 - var(--p) * .05));opacity:calc(1 - var(--p) * .3);transition:transform .8s cubic-bezier(.45,.05,.2,1),opacity .8s;cursor:pointer}
+.cn5.js .cn5-the:not([aria-hidden="false"]){pointer-events:none}
+.cn5.js .cn5-the:not([aria-hidden="false"])::before{opacity:0}
+.cn5.js .cn5-the:not([aria-hidden="false"]) .cn-loi,.cn5.js .cn5-the:not([aria-hidden="false"]) figcaption,.cn5.js .cn5-the:not([aria-hidden="false"]) .cn-dip{visibility:hidden}
+.cn5-ct{display:none;justify-content:center;gap:18px;margin-top:30px}
+.cn5.js .cn5-ct{display:flex}
+.cn5-nut{appearance:none;background:none;border:1px solid var(--gold);color:var(--gold-sang);width:46px;height:46px;border-radius:50%;padding:0;cursor:pointer;font:400 1.5rem/1 var(--serif);transition:background-color .3s,color .3s}
+.cn5-nut:hover{background:var(--gold);color:#0a0a0d}
+@media (max-width:760px){.cn5-the{padding:44px 24px 30px}}
+@media (prefers-reduced-motion:reduce){.cn5.js .cn5-the{transition:none}}
+</style>
+<div class="cn5" data-cn5><div class="cn5-bang"><figure class="cn5-the"><span class="cn-dip">Tranh chữ</span><blockquote class="cn-loi">Ấn tượng ngay từ lúc bước vào cửa hàng, không gian đẹp, nhân viên thân thiện. … Món quà khiến người nhận cực kỳ hài lòng.</blockquote><figcaption><span class="cn-ten">Bà Hoàng Minh Anh</span></figcaption></figure><figure class="cn5-the"><span class="cn-dip">Quà tặng đối tác</span><blockquote class="cn-loi">Mình đặt tranh tặng đối tác, ai cũng ấn tượng với món quà độc đáo.</blockquote><figcaption><span class="cn-ten">Ông Trịnh Xuân Khang</span></figcaption></figure><figure class="cn5-the"><span class="cn-dip">Quà sinh nhật</span><blockquote class="cn-loi">… sản phẩm rất tinh xảo, đóng hộp cực kỳ sang. Nhân viên tư vấn cực kỳ chuyên nghiệp, hỗ trợ chọn mẫu phù hợp rất nhiệt tình.</blockquote><figcaption><span class="cn-ten">Ông Hoàng Mạnh Cường</span></figcaption></figure><figure class="cn5-the"><span class="cn-dip">Kỷ niệm ngày cưới</span><blockquote class="cn-loi">Tôi tìm được món quà ý nghĩa cho bố mẹ dịp kỷ niệm ngày cưới tại đây. Tranh rất đẹp, thể hiện sự sang trọng và giá trị.</blockquote><figcaption><span class="cn-ten">Ông Lê Quang Huy</span></figcaption></figure><figure class="cn5-the"><span class="cn-dip">Quà tân gia</span><blockquote class="cn-loi">Đã mua tranh Phúc - Lộc - Thọ làm quà tân gia cho bạn. Món quà vừa đẹp vừa có ý nghĩa phong thủy. Bạn bè mình ai cũng khen.</blockquote><figcaption><span class="cn-ten">Ông Trịnh Minh Tiến</span></figcaption></figure></div><div class="cn5-ct"><button type="button" class="cn5-nut" data-d="-1" aria-label="Lời trước">&#8249;</button><button type="button" class="cn5-nut" data-d="1" aria-label="Lời sau">&#8250;</button></div></div>
+<script>
+(function(){var s=document.querySelector('[data-cn5]');if(!s)return;var c=[].slice.call(s.querySelectorAll('.cn5-the')),n=c.length,k=0,x0=null;s.classList.add('js');
+function ve(){c.forEach(function(e,j){var p=(j-k+n)%n;e.style.setProperty('--p',p>3?3:p);e.style.zIndex=n-p;e.setAttribute('aria-hidden',p?'true':'false')})}
+function di(d){k=(k+d+n)%n;ve()}
+[].forEach.call(s.querySelectorAll('.cn5-nut'),function(b){b.addEventListener('click',function(){di(+b.getAttribute('data-d'))})});
+c.forEach(function(e){e.addEventListener('click',function(){di(1)})});
+s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+s.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)di(d<0?1:-1)});
+ve()})();
+</script></section>
+
 <section class="h-wrap h-end">
 <h2>Hãy cho VT Gold biết người nhận và dịp tặng.</h2>
 <p>VT Gold nhận cá nhân hoá: khắc tên, logo, thông điệp.</p>
