@@ -676,3 +676,14 @@ html{scroll-behavior:auto}
 .f1-bot a{color:var(--chu-mo);text-decoration:none;letter-spacing:.08em}
 .f1-bot a:hover{color:var(--gold-sang)}
 @media (max-width:900px){.f1-cots{grid-template-columns:1fr 1fr;gap:36px 28px;padding-top:48px}}
+
+.cs-than{text-align:left}
+.cs-than h2{font-size:1.3rem;margin:2.2em 0 .6em;color:var(--gold-sang)}
+.cs-than h2:first-child{margin-top:0}
+.cs-than ul{margin:0 0 1.2em;padding-left:1.2em}
+.cs-than li{margin:0 0 .6em;color:var(--chu-mo)}
+.cs-than p{color:var(--chu-mo)}
+.ch-tinh{margin-top:56px}
+.ch-tinh>h2{font-size:1.5rem;color:var(--gold-sang)}
+.ch{margin:0 0 36px}
+.ch h3{font-size:1.15rem;margin:0 0 .4em}
