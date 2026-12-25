@@ -687,3 +687,11 @@ html{scroll-behavior:auto}
 .ch-tinh>h2{font-size:1.5rem;color:var(--gold-sang)}
 .ch{margin:0 0 36px}
 .ch h3{font-size:1.15rem;margin:0 0 .4em}
+
+/* tên thương hiệu đầu trang: Quà tặng dát vàng · By VT Gold (25/12/2026) */
+.top .hd-brand,.top .hd-mini{text-transform:none;letter-spacing:.015em;padding-left:0}
+.top .hd-brand small{margin-left:0}
+.top .hd-mini{font-size:1.02rem;line-height:1.15}
+@media (min-width:1021px) and (max-width:1240px){.top .hd-mini{font-size:.9rem}}
+.hd-by{font-style:italic;font-size:.46em;letter-spacing:.03em;margin-left:.45em;color:var(--chu-mo)}
+.hd-mini .hd-by{display:block;margin:0;font-size:.68em;text-align:right}
