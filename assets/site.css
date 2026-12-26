@@ -712,3 +712,9 @@ html{scroll-behavior:auto}
 @media (min-width:1021px) and (max-width:1240px){.top .hd-mini{font-size:.9rem}}
 .hd-by{font-style:italic;font-size:.46em;letter-spacing:.03em;margin-left:.45em;color:var(--chu-mo)}
 .hd-mini .hd-by{display:block;margin:0;font-size:.68em;text-align:right}
+/* Xoay 3D */
+.viewer .frame{position:relative}
+.khung3d{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 24px);border:0;background:#e9dcc6;z-index:5}
+.ba-d{display:flex;justify-content:center;margin-top:14px}
+.xoay3d{min-height:44px;padding:10px 26px;border:1px solid var(--gold);border-radius:0;background:none;color:var(--gold-sang);font:inherit;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.xoay3d:hover,.xoay3d:focus-visible,.xoay3d[aria-pressed="true"]{background:var(--gold-sang);color:#14110b}
