@@ -692,6 +692,7 @@ html{scroll-behavior:auto}
 @media (max-width:900px){.noi{display:none}.noi-goi{right:22px;bottom:24px}}
 @media (max-width:640px){.f1-cots{grid-template-columns:1fr 1fr}.f1-bot{padding-bottom:104px}}
 @media (prefers-reduced-motion:reduce){.noi-goi{animation:none}}
+@media (max-width:759px){body:has(.sach) .noi-goi{width:38px;height:38px;right:8px;bottom:12px;animation:none}body:has(.sach) #fs-launcher{width:38px;height:38px;right:50px;bottom:12px}main .bst .bst-nut{justify-content:flex-start;gap:6px}main .bst .bst-nut button{padding:8px 9px;font-size:.82rem}main .bst .bst-nut span{min-width:5.6em;font-size:.76rem}main .bst{padding-left:14px}}
 
 .cs-than{text-align:left}
 .cs-than h2{font-size:1.3rem;margin:2.2em 0 .6em;color:var(--gold-sang)}
