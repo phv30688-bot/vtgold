@@ -101,29 +101,29 @@
     "index":"Các nhóm tác phẩm"
   };
   var ZODIAC = {
-    "ty":   {label:"Tý (Chuột)", menh:"Thủy", advice:"Tuổi Tý thường hợp sắc đen, xanh dương, bạc. Theo ngũ hành, Kim sinh Thủy, nên sắc vàng đi cùng rất thuận. Cá chép bên hoa sen gợi sự mềm mại và bền lòng.",
+    "ty":   {label:"Tý (Chuột)", hanh:"Thủy", advice:"Chuột gợi sự nhanh nhạy, chắt chiu. Cá chép bên hoa sen gợi sự mềm mại và bền lòng.",
       items:["con-giap","ca-chep-va-hoa"]},
-    "suu":  {label:"Sửu (Trâu)", menh:"Thổ", advice:"Con trâu là hình ảnh của sự cần mẫn. Người tuổi Sửu thường hợp sắc nâu, vàng đất. Một bức tranh hay một pho tượng tông ấm là đủ để nói lời trân trọng.",
+    "suu":  {label:"Sửu (Trâu)", hanh:"Thổ", advice:"Con trâu là hình ảnh của sự cần mẫn. Một bức tranh hay một pho tượng là đủ để nói lời trân trọng.",
       items:["con-giap","linh-vat-cat-tuong"]},
-    "dan":  {label:"Dần (Hổ)", menh:"Mộc", advice:"Hổ tượng trưng cho bản lĩnh và uy nghiêm. Món quà này hợp đặt nơi làm việc, ở vị trí vững chãi, không đối diện thẳng lối đi.",
+    "dan":  {label:"Dần (Hổ)", hanh:"Mộc", advice:"Hổ tượng trưng cho bản lĩnh và uy nghiêm. Món quà này hợp đặt nơi làm việc, ở vị trí vững chãi, không đối diện thẳng lối đi.",
       items:["con-giap"]},
-    "mao":  {label:"Mão (Mèo)", menh:"Mộc", advice:"Tuổi Mão thường được gắn với sự nhẹ nhàng, tinh tế. Hoa sen hay chữ An là lời chúc bình yên. Sắc vàng chỉ cần làm điểm nhấn.",
+    "mao":  {label:"Mão (Mèo)", hanh:"Mộc", advice:"Tuổi Mão thường được gắn với sự nhẹ nhàng, tinh tế. Hoa sen hay chữ An là lời chúc bình yên.",
       items:["linh-vat-cat-tuong","an-hanh-phuc"]},
-    "thin": {label:"Thìn (Rồng)", menh:"Thổ", advice:"Rồng là biểu tượng của sự cao quý và vững vàng. Một pho tượng Rồng hay Ấn Rồng là cách bày tỏ lòng kính trọng với người nhận.",
+    "thin": {label:"Thìn (Rồng)", hanh:"Thổ", advice:"Rồng là biểu tượng của sự cao quý và vững vàng. Một pho tượng Rồng hay Ấn Rồng là cách bày tỏ lòng kính trọng với người nhận.",
       items:["tuong-rong","bieu-trung-di-san"]},
-    "ty2":  {label:"Tỵ (Rắn)", menh:"Hỏa", advice:"Tuổi Tỵ thường được gắn với sự sâu sắc, chín chắn. Sắc đỏ, cam, tím hợp mệnh Hỏa. Một chữ thư pháp được chọn riêng sẽ nói đúng điều bạn muốn gửi.",
+    "ty2":  {label:"Tỵ (Rắn)", hanh:"Hỏa", advice:"Tuổi Tỵ thường được gắn với sự sâu sắc, chín chắn. Một chữ thư pháp được chọn riêng sẽ nói đúng điều bạn muốn gửi.",
       items:["con-giap","mot-chu-gui-trao"]},
-    "ngo":  {label:"Ngọ (Ngựa)", menh:"Hỏa", advice:"Ngựa tượng trưng cho ý chí và những chặng đường dài. Đây là lời chúc đẹp cho người đang bắt đầu một hành trình mới.",
+    "ngo":  {label:"Ngọ (Ngựa)", hanh:"Hỏa", advice:"Ngựa tượng trưng cho ý chí và những chặng đường dài. Đây là lời chúc đẹp cho người đang bắt đầu một hành trình mới.",
       items:["tuong-ngua","ngua-ma-dao"]},
-    "mui":  {label:"Mùi (Dê)", menh:"Thổ", advice:"Dê là hình ảnh của sự hiền hòa, sum vầy. Món quà này hợp dịp tân gia hoặc mừng thọ.",
+    "mui":  {label:"Mùi (Dê)", hanh:"Thổ", advice:"Dê là hình ảnh của sự hiền hòa, sum vầy. Món quà này hợp dịp tân gia hoặc mừng thọ.",
       items:["con-giap","linh-vat-cat-tuong"]},
-    "than": {label:"Thân (Khỉ)", menh:"Kim", advice:"Tuổi Thân thường được gắn với sự lanh lợi, hoạt bát. Mệnh Kim hợp sắc trắng, vàng ánh kim. Bạn có thể chọn theo con giáp, hoặc theo dịp tặng.",
+    "than": {label:"Thân (Khỉ)", hanh:"Kim", advice:"Tuổi Thân thường được gắn với sự lanh lợi, hoạt bát. Bạn có thể chọn theo con giáp, hoặc theo dịp tặng.",
       items:["con-giap"]},
-    "dau":  {label:"Dậu (Gà)", menh:"Kim", advice:"Gà gợi sự đúng giờ, chăm chỉ và một ngày mới. Tranh gà bên trúc là món quà thanh nhã cho dịp Tết hay tân gia.",
+    "dau":  {label:"Dậu (Gà)", hanh:"Kim", advice:"Gà gợi sự đúng giờ, chăm chỉ và một ngày mới. Tranh gà bên trúc là món quà thanh nhã cho dịp Tết hay tân gia.",
       items:["con-giap","linh-vat-cat-tuong"]},
-    "tuat": {label:"Tuất (Chó)", menh:"Thổ", advice:"Chó là hình ảnh của lòng trung thành. Món quà này nói lời gắn bó lâu dài.",
+    "tuat": {label:"Tuất (Chó)", hanh:"Thổ", advice:"Chó là hình ảnh của lòng trung thành. Món quà này nói lời gắn bó lâu dài.",
       items:["con-giap","linh-vat-cat-tuong"]},
-    "hoi":  {label:"Hợi (Lợn)", menh:"Thủy", advice:"Tuổi Hợi thường được gắn với sự đủ đầy, an nhiên. Mệnh Thủy hợp sắc đen, xanh dương, bạc. Thuyền buồm là lời chúc đi xa bình yên.",
+    "hoi":  {label:"Hợi (Lợn)", hanh:"Thủy", advice:"Tuổi Hợi thường được gắn với sự đủ đầy, an nhiên. Thuyền buồm là lời chúc đi xa bình yên.",
       items:["con-giap","thuyen-buom"]}
   };
   var MENH = {
@@ -219,7 +219,7 @@
   function answerByYear(year){
     var info = lookupByYear(year);
     var z = ZODIAC[info.zodiacKey], m = MENH[info.menhKey];
-    addBot('Sinh năm <b>' + year + '</b> (' + info.canChi + '): tuổi <b>' + z.label + '</b>, mệnh <b>' + m.label + '</b>, nạp âm ' + info.napAmTen + '.<br>' + z.advice + '<br><br>Về mệnh: ' + m.advice);
+    addBot('Sinh năm <b>' + year + '</b> (' + info.canChi + '): tuổi <b>' + z.label + '</b>, mệnh <b>' + m.label + '</b>, nạp âm ' + info.napAmTen + '.<br>' + z.advice + '<br><br>Về mệnh: ' + m.advice + '<br><br>Nếu sinh trước Tết âm lịch, bạn tính theo năm liền trước.');
     addItems(z.items);
     trackEvent('fs_widget_answer', {category:'year', key:String(year), zodiac:info.zodiacKey, menh:info.menhKey});
     afterAnswer();
@@ -330,7 +330,7 @@
   }
   function answerZodiac(k){
     var z = ZODIAC[k];
-    addBot('<b>' + z.label + '</b>, mệnh <b>' + z.menh + '</b>.<br>' + z.advice);
+    addBot('<b>' + z.label + '</b>, con giáp thuộc hành <b>' + z.hanh + '</b>.<br>' + z.advice + '<br><br>Mệnh của mỗi người tùy theo năm sinh. Bạn gõ năm sinh để xem đúng mệnh.');
     addItems(z.items);
     trackEvent('fs_widget_answer', {category:'zodiac', key:k});
     afterAnswer();
@@ -365,26 +365,54 @@
     if(HIGH_VALUE_DOITUONG[k]){ addContactCTA('doituong:' + k); }
     afterAnswer();
   }
-  var ZODIAC_WORDS = {
-    "ty":"ty","chuot":"ty",
-    "suu":"suu","trau":"suu",
-    "dan":"dan","ho":"dan",
-    "mao":"mao","meo":"mao",
-    "thin":"thin","rong":"thin",
-    "ti":"ty2","ran":"ty2",
-    "ngo":"ngo","ngua":"ngo",
-    "mui":"mui","de":"mui",
-    "than":"than","khi":"than",
-    "dau":"dau","ga":"dau",
-    "tuat":"tuat","cho":"tuat",
-    "hoi":"hoi","lon":"hoi","heo":"hoi"
-  };
+  function answerTacPham(ten, items){
+    addBot('Bạn đang tìm <b>' + ten + '</b>. Mời bạn xem tác phẩm.');
+    addItems(items);
+    trackEvent('fs_widget_answer', {category:'tacpham', key:items[0]});
+    afterAnswer();
+  }
+  var ZODIAC_DAU = {"tý":"ty","tí":"ty","chuột":"ty","sửu":"suu","trâu":"suu","dần":"dan","hổ":"dan","cọp":"dan",
+    "mão":"mao","mẹo":"mao","mèo":"mao","thìn":"thin","rồng":"thin","tỵ":"ty2","tị":"ty2","rắn":"ty2","ngọ":"ngo","ngựa":"ngo",
+    "mùi":"mui","dê":"mui","thân":"than","khỉ":"than","dậu":"dau","gà":"dau","tuất":"tuat","chó":"tuat","hợi":"hoi","lợn":"hoi","heo":"hoi"};
+  var ZODIAC_KHONG_DAU = {"chuot":"ty","suu":"suu","trau":"suu","dan":"dan","ho":"dan","mao":"mao","meo":"mao",
+    "thin":"thin","rong":"thin","ran":"ty2","ngo":"ngo","ngua":"ngo","mui":"mui","de":"mui","than":"than","khi":"than",
+    "dau":"dau","ga":"dau","tuat":"tuat","cho":"tuat","hoi":"hoi","lon":"hoi","heo":"hoi"};
+  var NGUOI_DAU = {"vợ":"vo","chồng":"chong","bố":"cha","cha":"cha","mẹ":"me","má":"me","sếp":"sep"};
+  var NGUOI_KHONG_DAU = {"vo":"vo","chong":"chong","bo":"cha","cha":"cha","me":"me","ma":"me","sep":"sep"};
   var MENH_WORDS = {"kim":"kim","moc":"moc","thuy":"thuy","hoa":"hoa","tho":"tho"};
-  var DOITUONG_WORDS = {"vo":"vo","chong":"chong","bo":"cha","cha":"cha","me":"me","ma":"me",
-    "sep":"sep","banbe":"banbe","ongba":"ongba"};
   function normalize(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d'); }
   function tokenize(s){ return normalize(s).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean); }
   function hasToken(tokens, word){ return tokens.indexOf(word) !== -1; }
+  function tuCoDau(s){ return s.toLowerCase().normalize('NFC').split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
+  function coDau(s){ return normalize(s) !== s.toLowerCase().normalize('NFD'); }
+  function timConGiap(raw){
+    var t = tuCoDau(raw), dau = coDau(raw), bang = dau ? ZODIAC_DAU : ZODIAC_KHONG_DAU;
+    var hoiTuoi = false;
+    for(var i = 0; i < t.length; i++){
+      var moc = dau ? (t[i] === 'tuổi' || t[i] === 'giáp' || t[i] === 'tinh') : (t[i] === 'tuoi' || t[i] === 'giap' || t[i] === 'tinh');
+      if(!moc) continue;
+      hoiTuoi = true;
+      var j = i + 1;
+      if(t[j] === 'con') j++;
+      if(!dau && (t[j] === 'ty' || t[j] === 'ti')) return 'ty?';
+      if(bang[t[j]]) return bang[t[j]];
+    }
+    if(hoiTuoi && dau){
+      for(var k = 0; k < t.length; k++){ if(t[k] !== 'thân' && ZODIAC_DAU[t[k]]) return ZODIAC_DAU[t[k]]; }
+    }
+    return null;
+  }
+  function timNguoiNhan(raw){
+    var t = tuCoDau(raw), dau = coDau(raw);
+    for(var i = 0; i < t.length; i++){
+      if(dau){ if(NGUOI_DAU[t[i]]) return NGUOI_DAU[t[i]]; continue; }
+      if(!NGUOI_KHONG_DAU[t[i]]) continue;
+      if(t[i] === 'sep' || t[i] === 'chong') return NGUOI_KHONG_DAU[t[i]];
+      var truoc = t[i-1], sau = t[i+1] || '';
+      if((truoc === 'tang' || truoc === 'cho') && !/^(tranh|tuong|qua|anh|dao)$/.test(sau)) return NGUOI_KHONG_DAU[t[i]];
+    }
+    return null;
+  }
   function handleFreeText(raw){
     var norm = normalize(raw);
     var tokens = tokenize(raw);
@@ -415,17 +443,24 @@
     if(hasToken(tokens,'menh')){
       for(var w2 in MENH_WORDS){ if(hasToken(tokens, w2)){ answerMenh(MENH_WORDS[w2]); return; } }
     }
-    if(hasToken(tokens,'tuoi') || norm.indexOf('con giap') !== -1 || norm.indexOf('cam tinh') !== -1){
-      for(var w in ZODIAC_WORDS){ if(hasToken(tokens, w)){ answerZodiac(ZODIAC_WORDS[w]); return; } }
+    var giap = timConGiap(raw);
+    if(giap === 'ty?'){
+      addBot('Bạn hỏi tuổi Tý hay tuổi Tỵ?');
+      addQuick([{key:'ty', label:ZODIAC.ty.label}, {key:'ty2', label:ZODIAC.ty2.label}], answerZodiac);
+      return;
     }
+    if(giap){ answerZodiac(giap); return; }
     var giftContext = hasToken(tokens,'tang') || hasToken(tokens,'qua') || hasToken(tokens,'mua');
     if(giftContext){
       if(norm.indexOf('doi tac') !== -1){ answerDoiTuong('doitac'); return; }
       if(norm.indexOf('thay co') !== -1 || norm.indexOf('giao vien') !== -1){ answerDoiTuong('thaycogiao'); return; }
       if(norm.indexOf('ong ba') !== -1){ answerDoiTuong('ongba'); return; }
       if(norm.indexOf('ban be') !== -1){ answerDoiTuong('banbe'); return; }
-      for(var w3 in DOITUONG_WORDS){ if(hasToken(tokens, w3)){ answerDoiTuong(DOITUONG_WORDS[w3]); return; } }
+      var nguoi = timNguoiNhan(raw);
+      if(nguoi){ answerDoiTuong(nguoi); return; }
     }
+    if(norm.indexOf('phuc loc tho') !== -1){ answerTacPham('Phúc Lộc Thọ', ['phuc-loc-tho']); return; }
+    if(norm.indexOf('ma dao') !== -1){ answerTacPham('Mã Đáo Thành Công', ['ngua-ma-dao','tuong-ngua']); return; }
     trackEvent('fs_widget_no_match', {raw: raw.slice(0, 120)});
     addBot('Chúng tôi chưa rõ ý bạn. Bạn chọn một mục bên dưới, hoặc gõ như: tuổi Ngọ, mệnh Hỏa, sinh năm 1995, quà tặng mẹ.');
     addQuick([
