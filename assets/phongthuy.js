@@ -1,17 +1,6 @@
 (function(){
   "use strict";
   var UP = (document.currentScript && document.currentScript.getAttribute("data-up")) || "";
-  var DICH = [
-    [/mừng thọ|thượng thọ/i,"dip-mung-tho"],[/thuyền buồm|phú quý/i,"thuyen-buom"],[/cưới|hạnh phúc|quà tặng vợ|quà tặng chồng/i,"dip-cuoi-ky-niem"],
-    [/ấn rồng/i,"bieu-trung-di-san"],[/dê|gà |trâu|mèo/i,"linh-vat-cat-tuong"],[/chữ an/i,"an-hanh-phuc"],[/chặn giấy/i,"chan-giay-pha-le"],
-    [/ngựa chiến|ngựa phi/i,"tuong-ngua"],[/mã đáo/i,"ngua-ma-dao"],[/cá chép/i,"ca-chep-va-hoa"],[/phúc lộc thọ/i,"phuc-loc-tho"],
-    [/tượng linh vật/i,"loai-tuong"],[/tranh linh vật/i,"loai-tranh"],[/phật/i,"phat-giao-bo-de"],
-    [/doanh nghiệp|hội nghị|vip|nước ngoài|giới hạn/i,"qua-doanh-nghiep"],[/thành công/i,"mot-chu-gui-trao"],
-    [/mẹ|bố|thầy cô/i,"dip-tri-an"],[/khai trương/i,"dip-khai-truong"],[/tân gia/i,"dip-tan-gia"],[/thăng chức/i,"dip-thang-chuc"]];
-  function searchLink(name){
-    for (var i = 0; i < DICH.length; i++){ if (DICH[i][0].test(name)) return UP + "nhom-thu/" + DICH[i][1] + ".html"; }
-    return UP + "nhom-thu/index.html";
-  }
   var LIENHE = {
     zaloUrl: "https://zalo.me/0904866869",
     hotlineDisplay: "0904 866 869",
@@ -93,101 +82,113 @@
     + '    <input id="fs-input" type="text" placeholder="Gõ: tuổi Mão, mệnh Hỏa, khai trương..." autocomplete="off">'
     + '    <button id="fs-send" aria-label="Gửi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 L20 4 L14 20 L11 13 L4 12 Z"/></svg></button>'
     + '  </div>'
-    + '  <div class="fs-foot">Gợi ý mang tính tham khảo văn hóa dân gian, không thay thế tư vấn chuyên sâu.</div>'
+    + '  <div class="fs-foot">Gợi ý theo quan niệm văn hóa dân gian, để bạn tham khảo.</div>'
     + '</div>';
   var mount = document.createElement('div');
   mount.id = 'fs-widget-root';
   mount.innerHTML = html;
   document.body.appendChild(mount);
+  var TEN = {
+    "ca-chep-va-hoa":"Tranh Cá Chép và Hoa", "ca-chep-vuot-vu-mon":"Tranh Cá Chép Vượt Vũ Môn", "phuc-loc-tho":"Tranh Phúc Lộc Thọ",
+    "con-giap":"Tượng Con Giáp", "tuong-rong":"Tượng Rồng", "bieu-trung-di-san":"Ấn Rồng và Trống Đồng", "tuong-ngua":"Tượng Ngựa",
+    "ngua-ma-dao":"Tranh Ngựa", "linh-vat-cat-tuong":"Tranh Dê, Trâu, Gà, Mèo, Chó", "linh-vat-chieu-tai":"Tượng Tỳ Hưu và Linh Vật",
+    "hoa-sen":"Tranh Hoa Sen", "an-hanh-phuc":"Tranh Chữ An, Hạnh Phúc", "chu-tam":"Tranh Chữ Tâm", "chu-tho":"Tranh Chữ Thọ",
+    "mot-chu-gui-trao":"Tranh Một Chữ Gửi Trao", "phuc-loc-phat":"Tranh Chữ Phúc, Lộc, Phát", "phat-giao-bo-de":"Tranh Phật, Bồ Tát, Bồ Đề",
+    "tung-hac":"Tranh Tùng Hạc", "thuyen-buom":"Tranh Thuyền Buồm", "tuong-ca":"Tượng Cá Chép, Cá Rồng", "tinh-than":"Tranh Cưới và Gia Đình",
+    "doi-chim-sum-vay":"Tranh Đôi Thiên Nga, Họa Mi", "cha-me-tri-an":"Tranh Chữ Cha Mẹ, Tri Ân", "chan-giay-pha-le":"Chặn Giấy Pha Lê",
+    "dip-khai-truong":"Quà khai trương", "dip-tan-gia":"Quà tân gia", "dip-thang-chuc":"Quà thăng chức", "dip-mung-tho":"Quà mừng thọ",
+    "dip-cuoi-ky-niem":"Quà cưới và kỷ niệm", "dip-tri-an":"Quà tri ân cha mẹ, thầy cô", "qua-doanh-nghiep":"Quà doanh nghiệp",
+    "index":"Các nhóm tác phẩm"
+  };
   var ZODIAC = {
-    "ty":   {label:"Tý (Chuột)", menh:"Thủy", advice:"Tuổi Tý mệnh Thủy, hợp các gam màu đen, xanh dương, bạc và những món mang tính “nước” như cá chép, thuyền buồm. Vàng (Kim) sinh Thủy nên quà dát vàng 24K rất hợp mang lại may mắn, đặc biệt là dòng cá chép – hoa sen.",
-      items:[{name:"Bộ sưu tập Cá chép – Hoa sen dát vàng", price:null, link:null}]},
-    "suu":  {label:"Sửu (Trâu)", menh:"Thổ", advice:"Tuổi Sửu mệnh Thổ, hợp màu vàng đất, nâu, cam đất. Nên chọn quà mang ý nghĩa an vững, tích lũy như tranh chữ Phúc – Lộc – Thọ, ưu tiên tông ấm, đế chắc chắn.",
-      items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null}]},
-    "dan":  {label:"Dần (Hổ)", menh:"Mộc", advice:"Tuổi Dần mệnh Mộc, chính là “bản mệnh” của Hổ — tượng Hổ Phú Quý dát vàng là món quà rất được ưa chuộng để tặng người tuổi Dần, tượng trưng cho uy quyền và bản lĩnh. Nên đặt tượng ở phòng làm việc, hướng ra cửa nhưng không đối diện trực diện lối đi.",
-      items:[{name:"Bộ sưu tập Tượng linh vật (Tượng Hổ, Tượng Rồng...)", price:null, link:null}]},
-    "mao":  {label:"Mão (Mèo)", menh:"Mộc", advice:"Tuổi Mão mệnh Mộc, hợp màu xanh lá, xanh dương, nâu gỗ. Shop hiện chưa có tượng mèo riêng, nên gợi ý tranh Hoa Sen hoặc tranh chữ “An” — mang ý nghĩa nhẹ nhàng, thanh khiết, rất hợp tính cách tuổi Mão. Nên chọn mẫu có tông vàng làm điểm nhấn thay vì phủ vàng dày đặc.",
-      items:[{name:"Tranh Chữ An Lá Bồ Đề Dát Vàng 24K", price:null, link:null},{name:"Bộ sưu tập Phật giáo", price:null, link:null}]},
-    "thin": {label:"Thìn (Rồng)", menh:"Thổ", advice:"Tuổi Thìn mệnh Thổ, là tuổi có “linh vật riêng” đẹp nhất trong 12 con giáp. Ấn Rồng hoặc tượng Rồng dát vàng vừa đúng bản mệnh, vừa mang ý nghĩa quyền lực, thăng tiến — rất hợp tặng sếp, đối tác tuổi Thìn.",
-      items:[{name:"Ấn Rồng dát vàng 24k", price:null, link:null},{name:"Ấn Rồng dát vàng 24k (bản lớn)", price:null, link:null}]},
-    "ty2":  {label:"Tỵ (Rắn)", menh:"Hỏa", advice:"Tuổi Tỵ mệnh Hỏa, hợp màu đỏ, cam, hồng, tím. Shop chưa có tượng rắn, nên ưu tiên tranh chữ thư pháp nền đỏ/cam như chữ Phát, chữ Thành Công — vừa hợp mệnh Hỏa vừa mang ý nghĩa thăng tiến.",
-      items:[{name:"Tranh Chữ Phát dát vàng 24k", price:null, link:null}]},
-    "ngo":  {label:"Ngọ (Ngựa)", menh:"Hỏa", advice:"Tuổi Ngọ mệnh Hỏa — đúng bản mệnh của dòng tranh “Mã Đáo Thành Công” rất nổi tiếng của shop. Ngựa tượng trưng cho sự nghiệp hanh thông, phù hợp tặng dịp thăng chức, khai trương, hoặc mừng sinh nhật người tuổi Ngọ.",
-      items:[{name:"Ngựa Chiến Thắng dát vàng 24k (Mẫu 2)", price:null, link:null},{name:"Ngựa Phi Nước Đại dát vàng 24k", price:null, link:null}]},
-    "mui":  {label:"Mùi (Dê)", menh:"Thổ", advice:"Tuổi Mùi mệnh Thổ, hợp màu vàng đất, nâu. Tượng Dê Cát Tường dát vàng là lựa chọn trực tiếp và ý nghĩa nhất — biểu tượng của sự an lành, sung túc, rất hợp làm quà tân gia hoặc mừng thọ người tuổi Mùi.",
-      items:[{name:"Tượng Dê Cát Tường dát vàng 24k", price:null, link:null}]},
-    "than": {label:"Thân (Khỉ)", menh:"Kim", advice:"Tuổi Thân mệnh Kim, hợp màu trắng, vàng ánh kim, ghi bạc — vì vậy hầu hết dòng quà dát vàng 24K của shop đều rất hợp mệnh Kim. Có thể chọn theo dịp tặng (sinh nhật, thăng chức...) thay vì theo linh vật, vì shop chưa có tượng khỉ riêng.",
-      items:[{name:"Bộ sưu tập Phú quý (Mã đáo, Hạnh phúc dát vàng...)", price:null, link:null}]},
-    "dau":  {label:"Dậu (Gà)", menh:"Kim", advice:"Tuổi Dậu mệnh Kim, hợp màu trắng, vàng, bạc. Tranh Đôi Gà dát vàng là món quà đúng linh vật, tượng trưng cho sự sum vầy, cát tường — thường được chọn làm quà Tết hoặc tân gia cho người tuổi Dậu.",
-      items:[{name:"Quà tặng Tranh Đôi Gà dát vàng 24k", price:null, link:null}]},
-    "tuat": {label:"Tuất (Chó)", menh:"Thổ", advice:"Tuổi Tuất mệnh Thổ, hợp màu vàng đất, nâu đỏ. Shop chưa có tượng chó, nên ưu tiên dòng tranh Phúc Lộc Thọ hoặc tranh phong cảnh — mang ý nghĩa trung thành, an ổn, gắn bó lâu dài, đúng tinh thần tuổi Tuất.",
-      items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null}]},
-    "hoi":  {label:"Hợi (Lợn)", menh:"Thủy", advice:"Tuổi Hợi mệnh Thủy, hợp màu đen, xanh dương, bạc. Shop chưa có tượng lợn, nên chọn theo mệnh Thủy: dòng Cá chép – Hoa sen hoặc Thuyền buồm dát vàng — đều mang ý nghĩa tài lộc, thuận lợi rất hợp tuổi Hợi.",
-      items:[{name:"Bộ sưu tập Cá chép – Hoa sen dát vàng", price:null, link:null}]}
+    "ty":   {label:"Tý (Chuột)", menh:"Thủy", advice:"Tuổi Tý thường hợp sắc đen, xanh dương, bạc. Theo ngũ hành, Kim sinh Thủy, nên sắc vàng đi cùng rất thuận. Cá chép bên hoa sen gợi sự mềm mại và bền lòng.",
+      items:["con-giap","ca-chep-va-hoa"]},
+    "suu":  {label:"Sửu (Trâu)", menh:"Thổ", advice:"Con trâu là hình ảnh của sự cần mẫn. Người tuổi Sửu thường hợp sắc nâu, vàng đất. Một bức tranh hay một pho tượng tông ấm là đủ để nói lời trân trọng.",
+      items:["con-giap","linh-vat-cat-tuong"]},
+    "dan":  {label:"Dần (Hổ)", menh:"Mộc", advice:"Hổ tượng trưng cho bản lĩnh và uy nghiêm. Món quà này hợp đặt nơi làm việc, ở vị trí vững chãi, không đối diện thẳng lối đi.",
+      items:["con-giap"]},
+    "mao":  {label:"Mão (Mèo)", menh:"Mộc", advice:"Tuổi Mão thường được gắn với sự nhẹ nhàng, tinh tế. Hoa sen hay chữ An là lời chúc bình yên. Sắc vàng chỉ cần làm điểm nhấn.",
+      items:["linh-vat-cat-tuong","an-hanh-phuc"]},
+    "thin": {label:"Thìn (Rồng)", menh:"Thổ", advice:"Rồng là biểu tượng của sự cao quý và vững vàng. Một pho tượng Rồng hay Ấn Rồng là cách bày tỏ lòng kính trọng với người nhận.",
+      items:["tuong-rong","bieu-trung-di-san"]},
+    "ty2":  {label:"Tỵ (Rắn)", menh:"Hỏa", advice:"Tuổi Tỵ thường được gắn với sự sâu sắc, chín chắn. Sắc đỏ, cam, tím hợp mệnh Hỏa. Một chữ thư pháp được chọn riêng sẽ nói đúng điều bạn muốn gửi.",
+      items:["con-giap","mot-chu-gui-trao"]},
+    "ngo":  {label:"Ngọ (Ngựa)", menh:"Hỏa", advice:"Ngựa tượng trưng cho ý chí và những chặng đường dài. Đây là lời chúc đẹp cho người đang bắt đầu một hành trình mới.",
+      items:["tuong-ngua","ngua-ma-dao"]},
+    "mui":  {label:"Mùi (Dê)", menh:"Thổ", advice:"Dê là hình ảnh của sự hiền hòa, sum vầy. Món quà này hợp dịp tân gia hoặc mừng thọ.",
+      items:["con-giap","linh-vat-cat-tuong"]},
+    "than": {label:"Thân (Khỉ)", menh:"Kim", advice:"Tuổi Thân thường được gắn với sự lanh lợi, hoạt bát. Mệnh Kim hợp sắc trắng, vàng ánh kim. Bạn có thể chọn theo con giáp, hoặc theo dịp tặng.",
+      items:["con-giap"]},
+    "dau":  {label:"Dậu (Gà)", menh:"Kim", advice:"Gà gợi sự đúng giờ, chăm chỉ và một ngày mới. Tranh gà bên trúc là món quà thanh nhã cho dịp Tết hay tân gia.",
+      items:["con-giap","linh-vat-cat-tuong"]},
+    "tuat": {label:"Tuất (Chó)", menh:"Thổ", advice:"Chó là hình ảnh của lòng trung thành. Món quà này nói lời gắn bó lâu dài.",
+      items:["con-giap","linh-vat-cat-tuong"]},
+    "hoi":  {label:"Hợi (Lợn)", menh:"Thủy", advice:"Tuổi Hợi thường được gắn với sự đủ đầy, an nhiên. Mệnh Thủy hợp sắc đen, xanh dương, bạc. Thuyền buồm là lời chúc đi xa bình yên.",
+      items:["con-giap","thuyen-buom"]}
   };
   var MENH = {
-        "kim": {label:"Kim", color:"trắng, vàng ánh kim, ghi bạc", hop:"Thổ sinh Kim, Kim hợp Kim", ky:"Hỏa khắc Kim", advice:"Mệnh Kim gần như là mệnh “thuận” nhất với dòng sản phẩm dát vàng 24K, vì vàng thuộc hành Kim — mang ý nghĩa tương hợp, tăng vượng khí. Ưu tiên các mẫu tượng, tranh có diện tích dát vàng lớn, ánh kim rõ.",
-                     items:[{name:"Bộ sưu tập Tượng linh vật dát vàng 24K", price:null, link:null},{name:"Bộ sưu tập Phú quý (Thuyền buồm, Hạnh phúc dát vàng...)", price:null, link:null}]},
-        "moc": {label:"Mộc", color:"xanh lá, xanh dương (Thủy sinh Mộc)", hop:"Thủy sinh Mộc, Mộc hợp Mộc", ky:"Kim khắc Mộc", advice:"Mệnh Mộc bị Kim khắc theo ngũ hành, nên khi chọn quà dát vàng cho người mệnh Mộc, nên ưu tiên mẫu có khung gỗ tự nhiên, tông xanh lá/xanh dương làm chủ đạo, dùng vàng như điểm nhấn thay vì phủ vàng toàn bộ. Dòng tranh Hoa Sen, Tùng Hạc khung gỗ là lựa chọn hài hòa.",
-                     items:[{name:"Bộ sưu tập Cá chép – Hoa sen dát vàng", price:null, link:null},{name:"Bộ sưu tập Phật giáo (Hoa Sen)", price:null, link:null}]},
-        "thuy":{label:"Thủy", color:"đen, xanh dương, xám", hop:"Kim sinh Thủy, Thủy hợp Thủy", ky:"Thổ khắc Thủy", advice:"Mệnh Thủy được Kim sinh (Kim sinh Thủy), nên quà dát vàng rất hợp về mặt ngũ hành. Ưu tiên các sản phẩm mang hình tượng nước như cá chép vượt vũ môn, thuyền buồm — vừa hợp mệnh vừa mang ý nghĩa thuận lợi, hanh thông.",
-                     items:[{name:"Bộ sưu tập Cá chép – Hoa sen dát vàng", price:null, link:null},{name:"Bộ sưu tập Phú quý (Thuyền buồm dát vàng...)", price:null, link:null}]},
-        "hoa": {label:"Hỏa", color:"đỏ, cam, hồng, tím", hop:"Mộc sinh Hỏa, Hỏa hợp Hỏa", ky:"Thủy khắc Hỏa", advice:"Mệnh Hỏa hợp với Mộc sinh Hỏa và bản thân sắc đỏ/cam. Nên chọn các mẫu tranh chữ thư pháp nền đỏ, tranh ngựa (Mã Đáo Thành Công) — ngựa vốn thuộc hành Hỏa, rất hợp mệnh.",
-                     items:[{name:"Bộ sưu tập Mã Đáo Thành Công", price:null, link:null},{name:"Bộ sưu tập Phúc Lộc Thọ (tranh chữ thư pháp)", price:null, link:null}]},
-        "tho": {label:"Thổ", color:"vàng đất, nâu, cam đất", hop:"Hỏa sinh Thổ, Thổ hợp Thổ", ky:"Mộc khắc Thổ", advice:"Mệnh Thổ được Hỏa sinh và bản thân là mệnh “đất”, khá dễ chọn quà dát vàng vì tông vàng ấm hài hòa với Thổ. Ưu tiên nhóm Phúc Lộc Thọ, tượng linh vật đế đá/gỗ chắc chắn — mang ý nghĩa vững bền.",
-                     items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null},{name:"Bộ sưu tập Tượng linh vật", price:null, link:null}]}
+    "kim": {label:"Kim", color:"trắng, vàng ánh kim, ghi bạc", hop:"Thổ sinh Kim, Kim hợp Kim", ky:"Hỏa khắc Kim", advice:"Vàng thuộc hành Kim, nên quà dát vàng rất tương hợp. Bạn có thể chọn mẫu có nhiều sắc vàng, ánh trầm.",
+      items:["con-giap","thuyen-buom"]},
+    "moc": {label:"Mộc", color:"xanh lá, xanh dương (Thủy sinh Mộc)", hop:"Thủy sinh Mộc, Mộc hợp Mộc", ky:"Kim khắc Mộc", advice:"Theo ngũ hành, Kim khắc Mộc. Vì vậy, nên chọn mẫu có gỗ hoặc sắc xanh làm nền, vàng chỉ làm điểm nhấn.",
+      items:["hoa-sen","tung-hac"]},
+    "thuy":{label:"Thủy", color:"đen, xanh dương, xám", hop:"Kim sinh Thủy, Thủy hợp Thủy", ky:"Thổ khắc Thủy", advice:"Kim sinh Thủy, nên sắc vàng đi cùng rất thuận. Hình tượng gắn với nước là lựa chọn hài hòa.",
+      items:["ca-chep-va-hoa","thuyen-buom"]},
+    "hoa": {label:"Hỏa", color:"đỏ, cam, hồng, tím", hop:"Mộc sinh Hỏa, Hỏa hợp Hỏa", ky:"Thủy khắc Hỏa", advice:"Sắc đỏ, cam làm nền giúp mệnh Hỏa thêm ấm. Hình tượng ngựa hay chữ thư pháp đều hợp.",
+      items:["ngua-ma-dao","mot-chu-gui-trao"]},
+    "tho": {label:"Thổ", color:"vàng đất, nâu, cam đất", hop:"Hỏa sinh Thổ, Thổ hợp Thổ", ky:"Mộc khắc Thổ", advice:"Sắc vàng ấm hòa cùng mệnh Thổ. Những mẫu đế gỗ, dáng vững là lựa chọn yên tâm.",
+      items:["phuc-loc-tho","con-giap"]}
   };
   var HUONG = {
-    "ma-dao": {label:"Tranh/Tượng Mã Đáo Thành Công", advice:"Nên treo tại phòng khách hoặc phòng làm việc, hướng Nam hoặc Đông Nam (vượng Hỏa, hợp mệnh ngựa), tránh treo trong phòng ngủ, phòng bếp hoặc nhà vệ sinh. Có hai cách đặt phổ biến: đầu ngựa hướng ra cửa chính nếu muốn xông pha, mở rộng sự nghiệp; hoặc đầu ngựa hướng vào trong nhà nếu muốn “rước” tài lộc, khách hàng vào. Nên treo/đặt ở độ cao ngang tầm mắt, nơi trang trọng, dễ nhìn thấy khi khách bước vào.",
-      items:[{name:"Bộ sưu tập Mã Đáo Thành Công", price:null, link:null}]},
-    "ca-chep": {label:"Tranh Cá Chép vượt Vũ Môn", advice:"Hợp treo ở phòng khách hoặc phòng làm việc, hướng Bắc (Thủy) hoặc Đông (Mộc, Thủy sinh Mộc). Nên treo với đầu cá hướng lên trên, thể hiện ý chí “vượt vũ môn hóa rồng”. Tránh treo đối diện trực tiếp bàn thờ hoặc cửa nhà vệ sinh.",
-      items:[{name:"Bộ sưu tập Cá chép – Hoa sen dát vàng", price:null, link:null},{name:"Tranh linh vật (Bát Mã, Cá chép hoa sen...)", price:null, link:null}]},
-    "hoa-sen": {label:"Tranh Hoa Sen", advice:"Hoa sen mang ý nghĩa thanh tịnh, an nhiên nên hợp với hầu hết mọi hướng và không gian — phù hợp nhất là phòng thờ, phòng khách hoặc phòng làm việc cần sự tĩnh tâm. Với gia đình theo đạo Phật, có thể treo gần bàn thờ (không đặt cao hơn tượng thờ).",
-      items:[{name:"Bộ sưu tập Phật giáo", price:null, link:null}]},
-    "chu-thu-phap": {label:"Tranh chữ thư pháp (Phúc/Lộc/Thọ/Tâm/An/Đức)", advice:"Nên treo ở phòng khách hoặc phòng thờ, vị trí trang trọng, ngang tầm mắt để thể hiện rõ thông điệp. Chữ Phúc – Lộc – Thọ hợp treo chung ba bức; chữ Tâm – An hợp phòng làm việc, phòng đọc sách để giữ sự tĩnh tại.",
-      items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null}]},
-    "tuong-linh-vat": {label:"Tượng linh vật (Hổ, Rồng, Dê...)", advice:"Đặt ở phòng khách hoặc phòng làm việc, tại vị trí vững chãi, tránh đặt trong phòng ngủ. Tượng Hổ nên đặt hướng ra ngoài nhưng không đối diện trực diện cửa chính hoặc giường ngủ. Tượng Rồng nên đặt ở vị trí cao, trang trọng, thể hiện sự tôn kính.",
-      items:[{name:"Bộ sưu tập Tượng linh vật", price:null, link:null}]},
-    "thuyen-buom": {label:"Thuyền buồm dát vàng", advice:"Thường đặt tại quầy lễ tân, phòng làm việc hoặc phòng khách của doanh nghiệp — biểu tượng “thuận buồm xuôi gió”. Nên đặt mũi thuyền hướng vào trong nhà/phòng để đón tài lộc vào, tránh hướng thẳng ra cửa chính khiến tài lộc “trôi ra ngoài”.",
-      items:[{name:"Bộ sưu tập Phú quý (Hạnh phúc dát vàng, Pha lê đúc vàng...)", price:null, link:null}]}
+    "ma-dao": {label:"Tranh, tượng Mã Đáo Thành Công", advice:"Theo quan niệm dân gian, tranh ngựa hợp phòng khách hoặc phòng làm việc, thường chọn hướng Nam hoặc Đông Nam. Đầu ngựa hướng ra cửa gợi ý nghĩa lên đường. Hướng vào trong gợi ý nghĩa trở về. Nên treo ngang tầm mắt, tránh phòng ngủ, bếp và nhà vệ sinh.",
+      items:["ngua-ma-dao","tuong-ngua"]},
+    "ca-chep": {label:"Tranh Cá Chép vượt Vũ Môn", advice:"Hợp phòng khách hoặc phòng làm việc, hướng Bắc hoặc Đông. Đầu cá hướng lên, nhắc về sự kiên trì. Tránh treo đối diện bàn thờ hoặc cửa nhà vệ sinh.",
+      items:["ca-chep-vuot-vu-mon","ca-chep-va-hoa"]},
+    "hoa-sen": {label:"Tranh Hoa Sen", advice:"Hoa sen gợi sự thanh tịnh, hợp nhiều không gian: phòng khách, phòng làm việc, phòng thờ. Nếu treo gần bàn thờ Phật, không đặt cao hơn tượng thờ.",
+      items:["hoa-sen","phat-giao-bo-de"]},
+    "chu-thu-phap": {label:"Tranh chữ thư pháp (Phúc, Lộc, Thọ, Tâm, An)", advice:"Chữ là lời nhắn, nên treo nơi trang trọng, ngang tầm mắt. Bộ Phúc, Lộc, Thọ hợp treo cùng nhau. Chữ Tâm, chữ An hợp phòng đọc và phòng làm việc.",
+      items:["phuc-loc-tho","chu-tam","an-hanh-phuc"]},
+    "tuong-linh-vat": {label:"Tượng linh vật (Hổ, Rồng, Dê...)", advice:"Đặt ở phòng khách hoặc phòng làm việc, nơi vững chãi, không đặt trong phòng ngủ. Tượng Hổ không đối diện thẳng cửa chính. Tượng Rồng nên ở vị trí cao, trang trọng.",
+      items:["con-giap","tuong-rong"]},
+    "thuyen-buom": {label:"Thuyền buồm dát vàng", advice:"Thuyền buồm là hình ảnh của chuyến đi thuận lòng. Thường đặt ở sảnh, quầy lễ tân hoặc phòng làm việc. Nhiều gia đình quay mũi thuyền vào trong, như thuyền về bến.",
+      items:["thuyen-buom"]}
   };
   var DIP = {
-    "khai-truong": {label:"Khai trương / mở văn phòng", advice:"Ưu tiên các món mang ý nghĩa thuận lợi, hanh thông: thuyền buồm, tranh Mã Đáo Thành Công, hoặc tượng linh vật cỡ lớn đặt tại sảnh. Đây cũng là dịp phù hợp để in logo doanh nghiệp lên hộp quà.",
-      items:[{name:"Bộ sưu tập Mã Đáo Thành Công", price:null, link:null},{name:"Quà tặng doanh nghiệp", price:null, link:null}]},
-    "tan-gia": {label:"Tân gia", advice:"Hợp nhất là tranh Phúc Lộc Thọ, tranh Hoa Sen hoặc bộ Cá chép – Hoa sen — mang ý nghĩa an cư, sung túc cho tổ ấm mới.",
-      items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null}]},
-    "thang-chuc": {label:"Thăng chức / kỷ niệm sự nghiệp", advice:"Tranh chữ “Thành Công”, tranh Mã Đáo Thành Công hoặc Ấn Rồng là những lựa chọn được khách hàng chọn nhiều nhất cho dịp này — vừa sang trọng vừa đúng thông điệp.",
-      items:[{name:"Quà tặng Tranh Chữ Thư Pháp Thành Công dát vàng 24k", price:null, link:null},{name:"Bộ sưu tập Mã Đáo Thành Công", price:null, link:null}]},
-    "sinh-nhat": {label:"Sinh nhật", advice:"Nên chọn theo tuổi/mệnh của người nhận để món quà thêm ý nghĩa cá nhân hóa — có thể hỏi trợ lý mục “Theo tuổi” hoặc “Theo mệnh” để ra gợi ý chính xác hơn.",
-      items:[{name:"Quà tặng sinh nhật", price:null, link:null}]},
-    "mung-tho": {label:"Mừng thọ ông bà, cha mẹ", advice:"Dòng tranh Tùng Hạc Diên Niên, chữ Thọ, hoặc tranh Mừng Thọ dát vàng là lựa chọn kinh điển — biểu tượng trường thọ, phúc lộc dồi dào.",
-      items:[{name:"Quà tặng Tranh Mừng Thọ dát vàng 24k", price:null, link:null},{name:"Quà tặng Tranh Chữ Đại Thượng Thọ Hoa Sen dát vàng 24k", price:null, link:null}]},
-    "cuoi": {label:"Cưới hỏi / kỷ niệm ngày cưới", advice:"Ưu tiên các sản phẩm mang ý nghĩa hạnh phúc, viên mãn — bộ sưu tập Hạnh Phúc dát vàng hoặc tranh đôi (đôi chim, đôi cá) là lựa chọn phù hợp.",
-      items:[{name:"Quà cưới, kỷ niệm ngày cưới", price:null, link:null},{name:"Bộ sưu tập Hạnh phúc dát vàng", price:null, link:null}]},
-    "doanh-nghiep": {label:"Hội nghị khách hàng / đối tác", advice:"Nên chọn các sản phẩm có thể in logo, số lượng đồng bộ — chặn giấy pha lê dát vàng, tranh chữ khổ vừa là lựa chọn phổ biến cho quà tặng số lượng lớn.",
-      items:[{name:"Quà tặng hội nghị khách hàng", price:null, link:null},{name:"Chặn Giấy Ngựa Pha Lê Vàng Lá 24k", price:null, link:null}]},
-    "vip": {label:"Khách VIP / đối tác nước ngoài", advice:"Nên chọn các mẫu cao cấp, kích thước lớn, có câu chuyện văn hóa Việt rõ ràng để giới thiệu — tượng linh vật cỡ đại hoặc tranh phiên bản giới hạn là phù hợp nhất.",
-      items:[{name:"Quà tặng khách hàng VIP", price:null, link:null},{name:"Quà tặng khách nước ngoài", price:null, link:null},{name:"Phiên bản giới hạn", price:null, link:null}]}
+    "khai-truong": {label:"Khai trương, mở văn phòng", advice:"Một lời mừng cho chặng đường mới. Thuyền buồm, ngựa hay linh vật đặt tại sảnh đều trang trọng. Có thể khắc tên, logo và lời chúc.",
+      items:["dip-khai-truong","thuyen-buom"]},
+    "tan-gia": {label:"Tân gia", advice:"Lời chúc cho một mái nhà yên ấm. Phúc Lộc Thọ, hoa sen hay cá chép đều là những hình ảnh quen thuộc.",
+      items:["dip-tan-gia","phuc-loc-tho"]},
+    "thang-chuc": {label:"Thăng chức, kỷ niệm sự nghiệp", advice:"Dấu mốc cho một chặng đường đã đi. Chữ Thành Công, tranh ngựa hay Ấn Rồng đều nói được sự ghi nhận.",
+      items:["dip-thang-chuc","bieu-trung-di-san"]},
+    "sinh-nhat": {label:"Sinh nhật", advice:"Món quà sẽ riêng hơn khi gắn với tuổi hoặc mệnh người nhận. Bạn có thể chọn mục “Theo tuổi” hoặc “Theo mệnh”.",
+      items:["con-giap","index"]},
+    "mung-tho": {label:"Mừng thọ ông bà, cha mẹ", advice:"Tùng hạc và chữ Thọ là lời chúc sống lâu, mạnh khỏe. Một món quà để cả nhà cùng nhớ về ngày ấy.",
+      items:["dip-mung-tho","tung-hac","chu-tho"]},
+    "cuoi": {label:"Cưới hỏi, kỷ niệm ngày cưới", advice:"Lời chúc cho hai người đi cùng nhau thật lâu. Tranh đôi chim, tranh gia đình hay chữ Hạnh Phúc đều hợp.",
+      items:["dip-cuoi-ky-niem","doi-chim-sum-vay","tinh-than"]},
+    "doanh-nghiep": {label:"Hội nghị khách hàng, đối tác", advice:"Một món quà đồng bộ, khắc tên đơn vị và lời tri ân. Chặn giấy pha lê và tranh chữ gọn gàng, dễ trao tay.",
+      items:["qua-doanh-nghiep","chan-giay-pha-le"]},
+    "vip": {label:"Khách quý, đối tác nước ngoài", advice:"Nên chọn hình ảnh mang câu chuyện Việt Nam, để người nhận có điều để kể lại. Trống đồng, hoa sen là những gợi ý trang trọng.",
+      items:["bieu-trung-di-san","hoa-sen","qua-doanh-nghiep"]}
   };
   var DOITUONG = {
-    "vo": {label:"Vợ", advice:"Ưu tiên các sản phẩm mang ý nghĩa hạnh phúc, dịu dàng, sang trọng — tranh Hoa Sen, tranh đôi chim, hoặc bộ sưu tập Hạnh phúc dát vàng đều là lựa chọn được nhiều người chọn.",
-      items:[{name:"Quà tặng vợ", price:null, link:null}]},
-    "chong": {label:"Chồng", advice:"Ưu tiên các sản phẩm mang ý nghĩa bản lĩnh, thành đạt — tượng linh vật (Hổ, Rồng, Ngựa), tranh chữ Thành Công, hoặc thuyền buồm đều phù hợp.",
-      items:[{name:"Quà tặng chồng", price:null, link:null}]},
-    "cha": {label:"Bố / Cha", advice:"Ưu tiên các sản phẩm mang ý nghĩa vững chãi, trường thọ — tranh chữ Thọ, tranh Tùng Hạc, hoặc tượng linh vật theo đúng tuổi của bố là lựa chọn được đánh giá cao.",
-      items:[{name:"Quà tặng bố", price:null, link:null}]},
-    "me": {label:"Mẹ", advice:"Ưu tiên các sản phẩm nhẹ nhàng, tinh tế — tranh Hoa Sen, tranh chữ An/Tâm, hoặc tranh chữ Thọ Hoa Sen đều rất được ưa chuộng làm quà tặng mẹ.",
-      items:[{name:"Quà tặng mẹ", price:null, link:null}]},
-    "thaycogiao": {label:"Thầy cô giáo", advice:"Ưu tiên các sản phẩm trang nhã, ý nghĩa tri ân — tranh chữ Tâm/Đức, hoặc tranh Hoa Sen là lựa chọn phù hợp và không quá phô trương.",
-      items:[{name:"Quà tặng thầy cô giáo", price:null, link:null}]},
-    "sep": {label:"Sếp", advice:"Ưu tiên các sản phẩm sang trọng, thể hiện sự trân trọng nhưng không phô trương — tranh Mã Đáo Thành Công, tranh chữ Thành Công, hoặc tượng linh vật theo tuổi của sếp đều là lựa chọn được đánh giá cao.",
-      items:[{name:"Quà tặng khách hàng VIP", price:null, link:null},{name:"Bộ sưu tập Mã Đáo Thành Công", price:null, link:null}]},
-    "doitac": {label:"Đối tác", advice:"Ưu tiên các sản phẩm có thể in logo, thể hiện sự chuyên nghiệp — thuyền buồm, tranh Mã Đáo Thành Công, hoặc chặn giấy pha lê dát vàng đều phù hợp cho quà tặng đối tác.",
-      items:[{name:"Quà tặng doanh nghiệp", price:null, link:null},{name:"Quà tặng khách nước ngoài", price:null, link:null}]},
-    "banbe": {label:"Bạn bè", advice:"Ưu tiên các sản phẩm vừa túi tiền, ý nghĩa nhẹ nhàng — tranh chữ thư pháp khổ nhỏ hoặc tranh Hoa Sen là lựa chọn phổ biến để tặng bạn bè.",
-      items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null}]},
-    "ongba": {label:"Ông bà", advice:"Ưu tiên dòng tranh Tùng Hạc Diên Niên, chữ Thọ, hoặc tranh Mừng Thọ dát vàng — biểu tượng trường thọ, phúc lộc dồi dào, rất phù hợp làm quà tặng ông bà.",
-      items:[{name:"Bộ sưu tập Phúc Lộc Thọ", price:null, link:null}]}
+    "vo": {label:"Vợ", advice:"Một lời thương được giữ lại. Hoa sen, đôi chim hay chữ Hạnh Phúc đều dịu dàng.",
+      items:["hoa-sen","doi-chim-sum-vay"]},
+    "chong": {label:"Chồng", advice:"Lời ghi nhận và đồng hành. Ngựa, thuyền buồm hay một chữ Thành Công đều hợp.",
+      items:["tuong-ngua","thuyen-buom","mot-chu-gui-trao"]},
+    "cha": {label:"Bố, cha", advice:"Lời biết ơn thường khó nói thành tiếng. Tranh tri ân, chữ Thọ hay tùng hạc sẽ nói giúp.",
+      items:["cha-me-tri-an","chu-tho","tung-hac"]},
+    "me": {label:"Mẹ", advice:"Một món quà nhẹ nhàng, ấm áp. Hoa sen, chữ An hay tranh tri ân mẹ đều hợp.",
+      items:["cha-me-tri-an","hoa-sen","an-hanh-phuc"]},
+    "thaycogiao": {label:"Thầy cô giáo", advice:"Lời tri ân nên giản dị và trang nhã. Tranh Ơn Thầy hay chữ Tâm là lựa chọn vừa vặn.",
+      items:["dip-tri-an","chu-tam"]},
+    "sep": {label:"Cấp trên", advice:"Trân trọng mà không phô trương. Một chữ thư pháp, một bức tranh ngựa hay tượng theo tuổi người nhận.",
+      items:["mot-chu-gui-trao","ngua-ma-dao","con-giap"]},
+    "doitac": {label:"Đối tác", advice:"Món quà thay lời cảm ơn đã đi cùng nhau. Có thể khắc tên, logo và thông điệp.",
+      items:["qua-doanh-nghiep","thuyen-buom"]},
+    "banbe": {label:"Bạn bè", advice:"Một lời chúc gọn gàng, chân thành. Một chữ bạn muốn gửi, hay một nhành sen.",
+      items:["mot-chu-gui-trao","hoa-sen"]},
+    "ongba": {label:"Ông bà", advice:"Lời chúc trường thọ, an khang. Tùng hạc và chữ Thọ là những hình ảnh đã quen từ lâu.",
+      items:["tung-hac","chu-tho"]}
   };
   var CAN_NAMES = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
   var CHI_NAMES = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
@@ -218,7 +219,7 @@
   function answerByYear(year){
     var info = lookupByYear(year);
     var z = ZODIAC[info.zodiacKey], m = MENH[info.menhKey];
-    addBot('Sinh năm <b>' + year + '</b> ( ' + info.canChi + ' ) — tuổi <b>' + z.label + '</b>, mệnh <b>' + m.label + '</b> ( nạp âm: ' + info.napAmTen + ' ).<br>' + z.advice + '<br><br>Về mệnh: ' + m.advice);
+    addBot('Sinh năm <b>' + year + '</b> (' + info.canChi + '): tuổi <b>' + z.label + '</b>, mệnh <b>' + m.label + '</b>, nạp âm ' + info.napAmTen + '.<br>' + z.advice + '<br><br>Về mệnh: ' + m.advice);
     addItems(z.items);
     trackEvent('fs_widget_answer', {category:'year', key:String(year), zodiac:info.zodiacKey, menh:info.menhKey});
     afterAnswer();
@@ -247,17 +248,14 @@
     scrollDown();
   }
   function addItems(items){
-    items.forEach(function(it){
+    items.forEach(function(slug){
       var wrap = document.createElement('div');
       wrap.className = 'fs-card';
-      var effectiveLink = it.link || searchLink(it.name);
-      var linkHtml = '<a class="fs-go" href="' + effectiveLink + '" >Xem tác phẩm →</a>';
-            wrap.innerHTML = '<div class="fs-name"></div>' + linkHtml;
-      wrap.querySelector('.fs-name').textContent = it.name;
+      wrap.innerHTML = '<div class="fs-name"></div><a class="fs-go">Xem tác phẩm →</a>';
+      wrap.querySelector('.fs-name').textContent = TEN[slug];
       var goLink = wrap.querySelector('a.fs-go');
-      goLink.addEventListener('click', function(){
-        trackEvent('fs_widget_product_click', {product: it.name, hasDirectLink: !!it.link});
-      });
+      goLink.href = UP + "nhom-thu/" + slug + ".html";
+      goLink.addEventListener('click', function(){ trackEvent('fs_widget_product_click', {product: TEN[slug]}); });
       body.appendChild(wrap);
     });
     scrollDown();
@@ -265,10 +263,10 @@
   function addContactCTA(context){
     var wrap = document.createElement('div');
     wrap.className = 'fs-contact';
-    wrap.innerHTML = '<div class="fs-contact-title">Với quà tặng số lượng lớn / giá trị cao, bạn nên trao đổi trực tiếp với tư vấn viên để được báo giá và tư vấn khắc logo chính xác nhất:</div>'
+    wrap.innerHTML = '<div class="fs-contact-title">Với quà cho đối tác hay tập thể, tư vấn viên sẽ cùng bạn chọn mẫu và nội dung khắc.</div>'
       + '<div class="fs-contact-row">'
-      + '<a class="fs-zalo" href="' + LIENHE.zaloUrl + '" target="_blank" rel="noopener">💬 Chat Zalo</a>'
-      + '<a class="fs-hotline" href="' + LIENHE.hotlineTel + '">📞 ' + LIENHE.hotlineDisplay + '</a>'
+      + '<a class="fs-zalo" href="' + LIENHE.zaloUrl + '" target="_blank" rel="noopener">Nhắn Zalo</a>'
+      + '<a class="fs-hotline" href="' + LIENHE.hotlineTel + '">Gọi ' + LIENHE.hotlineDisplay + '</a>'
       + '</div>';
     wrap.querySelector('.fs-zalo').addEventListener('click', function(){
       trackEvent('fs_widget_contact_click', {channel:'zalo', context: context});
@@ -297,49 +295,49 @@
     scrollDown();
   }
   function showMainMenu(){
-    addBot('Chào bạn 👋 Mình là trợ lý phong thủy của Quà tặng dát vàng VT Gold. Bạn muốn mình tư vấn theo hướng nào? (Bạn cũng có thể gõ thẳng năm sinh, ví dụ "sinh năm 1995 hợp quà gì")');
+    addBot('Chào bạn. Đây là trợ lý phong thủy của Quà tặng dát vàng by VT Gold. Bạn muốn bắt đầu từ đâu? Bạn cũng có thể gõ năm sinh, ví dụ: sinh năm 1995.');
     addQuick([
-      {key:'zodiac', label:'🐉 Theo tuổi / con giáp'},
-      {key:'menh', label:'🌙 Theo mệnh ngũ hành'},
-      {key:'huong', label:'🖼️ Hướng treo tranh/vật phẩm'},
-      {key:'dip', label:'🎁 Theo dịp tặng quà'},
-      {key:'doituong', label:'👪 Theo người nhận quà'}
+      {key:'zodiac', label:'Theo tuổi, con giáp'},
+      {key:'menh', label:'Theo mệnh ngũ hành'},
+      {key:'huong', label:'Hướng treo, hướng đặt'},
+      {key:'dip', label:'Theo dịp tặng quà'},
+      {key:'doituong', label:'Theo người nhận quà'}
     ], routeMain);
   }
   function routeMain(key){
     if(key === 'zodiac'){
-      addBot('Bạn (hoặc người nhận quà) tuổi con gì?');
+      addBot('Người nhận tuổi gì?');
       addQuick(Object.keys(ZODIAC).map(function(k){return {key:k, label:ZODIAC[k].label};}), function(k){ answerZodiac(k); });
     } else if(key === 'menh'){
-      addBot('Người nhận quà mệnh gì?');
+      addBot('Người nhận mệnh gì?');
       addQuick(Object.keys(MENH).map(function(k){return {key:k, label:'Mệnh ' + MENH[k].label};}), function(k){ answerMenh(k); });
     } else if(key === 'huong'){
-      addBot('Bạn đang phân vân loại tranh/vật phẩm nào?');
+      addBot('Bạn đang chọn tranh hay tượng nào?');
       addQuick(Object.keys(HUONG).map(function(k){return {key:k, label:HUONG[k].label};}), function(k){ answerHuong(k); });
     } else if(key === 'dip'){
-      addBot('Đây là quà tặng cho dịp nào?');
+      addBot('Món quà dành cho dịp nào?');
       addQuick(Object.keys(DIP).map(function(k){return {key:k, label:DIP[k].label};}), function(k){ answerDip(k); });
     } else if(key === 'doituong'){
-      addBot('Bạn muốn mua quà tặng cho ai?');
+      addBot('Món quà dành cho ai?');
       addQuick(Object.keys(DOITUONG).map(function(k){return {key:k, label:DOITUONG[k].label};}), function(k){ answerDoiTuong(k); });
     }
   }
   function afterAnswer(){
     setTimeout(function(){
-      addBot('Bạn muốn hỏi thêm điều gì khác không?');
-      addQuick([{key:'menu', label:'⤴️ Về menu chính'}], function(){ showMainMenu(); });
+      addBot('Bạn muốn hỏi thêm điều gì?');
+      addQuick([{key:'menu', label:'Về mục chính'}], function(){ showMainMenu(); });
     }, 350);
   }
   function answerZodiac(k){
     var z = ZODIAC[k];
-    addBot('<b>' + z.label + '</b> — mệnh <b>' + z.menh + '</b>.<br>' + z.advice);
+    addBot('<b>' + z.label + '</b>, mệnh <b>' + z.menh + '</b>.<br>' + z.advice);
     addItems(z.items);
     trackEvent('fs_widget_answer', {category:'zodiac', key:k});
     afterAnswer();
   }
   function answerMenh(k){
     var m = MENH[k];
-          addBot('<b>Mệnh ' + m.label + '</b> — hợp màu: ' + m.color + '.<br>Ngũ hành tương sinh: ' + m.hop + ' &nbsp;|&nbsp; Tương khắc: ' + m.ky + '.<br>' + m.advice);
+          addBot('<b>Mệnh ' + m.label + '</b> : hợp màu ' + m.color + '.<br>Ngũ hành tương sinh: ' + m.hop + ' &nbsp;|&nbsp; Tương khắc: ' + m.ky + '.<br>' + m.advice);
           addItems(m.items);
     trackEvent('fs_widget_answer', {category:'menh', key:k});
     afterAnswer();
@@ -387,10 +385,6 @@
   function normalize(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d'); }
   function tokenize(s){ return normalize(s).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean); }
   function hasToken(tokens, word){ return tokens.indexOf(word) !== -1; }
-  var OPENERS=['Da de minh xem thu nhe','Theo phong thuy dan gian thi','Minh goi y cho ban the nay','Duoc roi day la goi y phu hop','Minh tra cuu thu nhe cho minh chut'];
-  var FOLLOWUPS=['Ban muon hoi them dieu gi khac khong','Minh co the giup gi them cho ban khong','Ban can tu van them muc nao nua khong','Con dieu gi ban muon hoi them khong','Ban co muon xem them goi y khac khong'];
-  function pickRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
-  function typingDelay(text){ var len=(text||'').length; return Math.min(1400, Math.max(350, len*8)); }
   function handleFreeText(raw){
     var norm = normalize(raw);
     var tokens = tokenize(raw);
@@ -414,7 +408,7 @@
       if(norm.indexOf('thu phap') !== -1 || (hasToken(tokens,'chu') && norm.indexOf('huong') !== -1)){ answerHuong('chu-thu-phap'); return; }
       if(norm.indexOf('tuong') !== -1){ answerHuong('tuong-linh-vat'); return; }
       if(norm.indexOf('thuyen') !== -1){ answerHuong('thuyen-buom'); return; }
-      addBot('Bạn đang hỏi hướng treo cho loại tranh/vật phẩm nào?');
+      addBot('Bạn muốn hỏi hướng treo cho tranh, tượng nào?');
       addQuick(Object.keys(HUONG).map(function(k){return {key:k, label:HUONG[k].label};}), answerHuong);
       return;
     }
@@ -433,7 +427,7 @@
       for(var w3 in DOITUONG_WORDS){ if(hasToken(tokens, w3)){ answerDoiTuong(DOITUONG_WORDS[w3]); return; } }
     }
     trackEvent('fs_widget_no_match', {raw: raw.slice(0, 120)});
-    addBot('Mình chưa bắt được đúng ý bạn 🙏 Bạn thử chọn nhanh một trong các mục dưới đây, hoặc gõ rõ hơn kiểu "tuổi Ngọ", "mệnh Hỏa", "sinh năm 1995", "quà tặng vợ", "hướng treo tranh cá chép"...');
+    addBot('Chúng tôi chưa rõ ý bạn. Bạn chọn một mục bên dưới, hoặc gõ như: tuổi Ngọ, mệnh Hỏa, sinh năm 1995, quà tặng mẹ.');
     addQuick([
       {key:'zodiac', label:'Theo tuổi'},
       {key:'menh', label:'Theo mệnh'},
