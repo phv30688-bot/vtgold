@@ -30,6 +30,7 @@
     "background:#1c1712;color:#f6f0e2;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);display:none;flex-direction:column;",
     "overflow:hidden;z-index:40;border:1px solid rgba(184,145,47,.28);font-family:'Be Vietnam Pro','Segoe UI',sans-serif;}",
     "#fs-panel.open{display:flex;}",
+    "@media (max-height:760px){#fs-panel{bottom:12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:600px;}}",
     "#fs-head{padding:18px 18px 16px;background:linear-gradient(160deg,#2a2219,#1c1712);border-bottom:1px solid rgba(184,145,47,.28);display:flex;align-items:center;gap:12px;}",
     "#fs-head .fs-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#e4c766,#b8912f);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;color:#1c1712;font-size:13px;letter-spacing:.3px;}",
     "#fs-head .fs-title{font-weight:700;font-size:17px;color:#f6f0e2;line-height:1.2;}",
@@ -98,7 +99,7 @@
     "doi-chim-sum-vay":"Tranh Đôi Thiên Nga, Họa Mi", "cha-me-tri-an":"Tranh Chữ Cha Mẹ, Tri Ân", "chan-giay-pha-le":"Chặn Giấy Pha Lê",
     "dip-khai-truong":"Quà khai trương", "dip-tan-gia":"Quà tân gia", "dip-thang-chuc":"Quà thăng chức", "dip-mung-tho":"Quà mừng thọ",
     "dip-cuoi-ky-niem":"Quà cưới và kỷ niệm", "dip-tri-an":"Quà tri ân cha mẹ, thầy cô", "qua-doanh-nghiep":"Quà doanh nghiệp",
-    "index":"Các nhóm tác phẩm"
+    "qua-tet-2027":"Quà Tết 2027", "index":"Các nhóm tác phẩm"
   };
   var ZODIAC = {
     "ty":   {label:"Tý (Chuột)", hanh:"Thủy", advice:"Chuột gợi sự nhanh nhạy, chắt chiu. Cá chép bên hoa sen gợi sự mềm mại và bền lòng.",
@@ -413,23 +414,33 @@
     }
     return null;
   }
+  function laNamSinh(raw){
+    var t = tuCoDau(raw), dau = coDau(raw), n = normalize(raw);
+    if(/\bsinh\b(?! nhat)|\bsn\b|\btuoi\b|\bmenh\b/.test(n)) return true;
+    if(t.indexOf(dau ? 'hợp' : 'hop') !== -1) return true;
+    return n.replace(/\d+|[^a-z]+/g, ' ').replace(/\b(nam|nu)\b/g, '').trim() === '';
+  }
   function handleFreeText(raw){
     var norm = normalize(raw);
     var tokens = tokenize(raw);
     var yearMatch = raw.match(/\b(18|19|20)\d{2}\b/);
     if(yearMatch){
       var year = parseInt(yearMatch[0], 10);
-      if(year >= 1930 && year <= 2027){ answerByYear(year); return; }
+      if(year >= 1930 && year <= 2027 && laNamSinh(raw)){ answerByYear(year); return; }
     }
+    var td = tuCoDau(raw), dau = coDau(raw);
+    if(td.indexOf(dau ? 'tết' : 'tet') !== -1){ answerTacPham('Quà Tết 2027', ['qua-tet-2027']); return; }
     if(norm.indexOf('khai truong') !== -1){ answerDip('khai-truong'); return; }
     if(norm.indexOf('tan gia') !== -1){ answerDip('tan-gia'); return; }
     if(norm.indexOf('thang chuc') !== -1 || norm.indexOf('len chuc') !== -1){ answerDip('thang-chuc'); return; }
     if(norm.indexOf('sinh nhat') !== -1){ answerDip('sinh-nhat'); return; }
     if(norm.indexOf('mung tho') !== -1 || norm.indexOf('len lao') !== -1){ answerDip('mung-tho'); return; }
-    if(norm.indexOf('cuoi') !== -1 && (norm.indexOf('dam cuoi') !== -1 || norm.indexOf('ky niem') !== -1 || norm.indexOf('qua cuoi') !== -1 || norm.indexOf('dam') !== -1)){ answerDip('cuoi'); return; }
+    if(dau ? td.indexOf('cưới') !== -1 : /\b(dam|qua|mung|ngay|niem|tang) cuoi\b(?! (nam|thang|tuan))/.test(norm)){ answerDip('cuoi'); return; }
     if(norm.indexOf('hoi nghi') !== -1 || norm.indexOf('doanh nghiep') !== -1){ answerDip('doanh-nghiep'); return; }
     if(norm.indexOf('khach vip') !== -1 || norm.indexOf(' vip') !== -1 || norm.indexOf('nuoc ngoai') !== -1){ answerDip('vip'); return; }
-    if(norm.indexOf('huong') !== -1 || norm.indexOf('treo') !== -1){
+    var hoiHuong = dau ? (td.indexOf('hướng') !== -1 || td.indexOf('treo') !== -1)
+      : /\btreo\b|\bhuong (nao|gi|dat|nha|dong|tay|nam|bac|tranh|tuong|thuyen)\b|\b(theo|quay|chon|xem) huong\b/.test(norm);
+    if(hoiHuong){
       if(norm.indexOf('ma dao') !== -1 || norm.indexOf('ngua') !== -1){ answerHuong('ma-dao'); return; }
       if(norm.indexOf('ca chep') !== -1){ answerHuong('ca-chep'); return; }
       if(norm.indexOf('hoa sen') !== -1){ answerHuong('hoa-sen'); return; }
