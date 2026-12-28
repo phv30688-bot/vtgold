@@ -512,6 +512,12 @@
       var loaiSelect = document.getElementById("f-loai");
       var tacPhamSelect = document.getElementById("f-tac-pham");
       var loiNhan = document.getElementById("f-loi-nhan").value.trim();
+      var gia = function (id) { var o = document.getElementById(id); return o ? o.value.trim() : ""; };
+      var them = [];
+      if (gia("f-don-vi")) them.push("Đơn vị: " + gia("f-don-vi"));
+      if (gia("f-so-luong")) them.push("Số lượng: " + gia("f-so-luong"));
+      if (gia("f-ngay")) them.push("Cần trước: " + gia("f-ngay").split("-").reverse().join("/"));
+      if (them.length) loiNhan = them.join(" · ") + (loiNhan ? "\n" + loiNhan : "");
       var tacPhamText = tacPhamSelect.value ? tacPhamSelect.options[tacPhamSelect.selectedIndex].text : "";
       var interest = loaiSelect.options[loaiSelect.selectedIndex].text + (tacPhamText ? " · " + tacPhamText : "");
 
@@ -571,8 +577,8 @@
     kq.textContent = "";
     at = -1;
     if (!tu.length) { kq.hidden = true; return; }
-    var ds = (window.VTG_TIM || []).filter(function (m) { return co(bo(m.n + " " + m.v + " " + m.g), tu); });
-    ds.sort(function (a, b) { return (co(bo(b.n), tu) - co(bo(a.n), tu)) || (!!b.i - !!a.i); });
+    var ds = (window.VTG_TIM || []).filter(function (m) { return co(bo(m.n + " " + m.v + " " + m.g + " " + (m.k || "")), tu); });
+    ds.sort(function (a, b) { return (!!b.k - !!a.k) || (co(bo(b.n), tu) - co(bo(a.n), tu)) || (!!b.i - !!a.i); });
     ds.slice(0, 8).forEach(function (m) {
       var a = document.createElement("a");
       a.href = up + m.h;
