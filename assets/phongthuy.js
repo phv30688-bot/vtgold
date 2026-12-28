@@ -255,7 +255,7 @@
       wrap.innerHTML = '<div class="fs-name"></div><a class="fs-go">Xem tác phẩm →</a>';
       wrap.querySelector('.fs-name').textContent = TEN[slug];
       var goLink = wrap.querySelector('a.fs-go');
-      goLink.href = UP + "nhom-thu/" + slug + ".html";
+      goLink.href = UP + slug;
       goLink.addEventListener('click', function(){ trackEvent('fs_widget_product_click', {product: TEN[slug]}); });
       body.appendChild(wrap);
     });
