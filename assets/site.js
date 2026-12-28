@@ -516,6 +516,7 @@
       var them = [];
       if (gia("f-don-vi")) them.push("Đơn vị: " + gia("f-don-vi"));
       if (gia("f-so-luong")) them.push("Số lượng: " + gia("f-so-luong"));
+      if (gia("f-ngan-sach")) them.push("Ngân sách mỗi món: " + gia("f-ngan-sach"));
       if (gia("f-ngay")) them.push("Cần trước: " + gia("f-ngay").split("-").reverse().join("/"));
       if (them.length) loiNhan = them.join(" · ") + (loiNhan ? "\n" + loiNhan : "");
       var tacPhamText = tacPhamSelect.value ? tacPhamSelect.options[tacPhamSelect.selectedIndex].text : "";
