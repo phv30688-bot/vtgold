@@ -380,6 +380,7 @@
 .cd-canh.hien{opacity:1;visibility:visible}
 .cd-canh p,.cd-canh h2{margin:0}
 .cd-canh h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.15;color:var(--gold-sang)}
+.cd-chu~h2+h2{margin-top:calc(clamp(14px,3vh,26px) * -.6);color:var(--chu)}
 .cd-nho{font-size:.76rem;letter-spacing:.32em;text-transform:uppercase;color:var(--chu-mo)}
 .cd-loi{font-family:var(--serif);font-size:clamp(1.08rem,2vw,1.4rem);line-height:1.7;max-width:27em;text-wrap:balance}
 .cd-canh.hien .ra{animation:cd-len 1.2s cubic-bezier(.2,.7,.2,1) var(--tre,0s) both}
@@ -390,16 +391,12 @@
 .cd-canh.hien .cd-hao.duong::after{animation:cd-hao 1.3s cubic-bezier(.2,.7,.2,1) var(--tre) both}
 .cd-hao span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;letter-spacing:.08em;color:var(--gold);opacity:0}
 .cd-canh.hien .cd-hao span{animation:cd-mo 1s ease var(--tre) both}
-.cd-lan{display:grid;justify-items:center;min-height:4.2em}
-.cd-lan p{grid-area:1/1;opacity:0}
-.cd-canh.hien .cd-lan p{animation:cd-luot 2.3s ease var(--tre) both}
-.cd-canh.hien .cd-lan p:last-child{animation:cd-mo 1s ease var(--tre) both}
 /* cảnh 2: chữ dương hóa thành chữ dê */
 .cd-chu{display:grid;font-family:"Noto Serif TC","Songti TC","PMingLiU","SimSun",serif;font-size:clamp(7rem,26vh,13rem);line-height:1.1;color:var(--gold-sang);text-shadow:0 0 60px rgba(217,195,146,.35)}
 .cd-chu span{grid-area:1/1}
 .cd-chu span:last-child{opacity:0}
-.cd-canh.hien .cd-chu span:first-child{animation:cd-tan 1.6s ease 1.8s both}
-.cd-canh.hien .cd-chu span:last-child{animation:cd-hien 1.8s ease 2.4s both}
+.cd-canh.hien .cd-chu span:first-child{animation:cd-tan 1.1s ease 1.1s both}
+.cd-canh.hien .cd-chu span:last-child{animation:cd-hien 1.2s ease 1.5s both}
 /* cảnh có ảnh */
 .cd-doi{flex-direction:row;gap:clamp(24px,5vw,72px)}
 .cd-anh{flex:none;width:min(44vw,62vh,470px);aspect-ratio:1;box-sizing:border-box;border:1px solid var(--gold);padding:6px;background:#121319;box-shadow:0 36px 60px -30px #000,0 0 90px -20px rgba(217,195,146,.4)}
@@ -419,43 +416,39 @@
 @keyframes cd-day{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes cd-len{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes cd-mo{from{opacity:0}to{opacity:1}}
-@keyframes cd-luot{0%{opacity:0;transform:translateY(8px)}18%,82%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes cd-hao{from{opacity:0;transform:scaleX(.1)}to{opacity:1;transform:scaleX(1)}}
 @keyframes cd-tan{to{opacity:0;filter:blur(14px);transform:scale(1.15)}}
 @keyframes cd-hien{from{opacity:0;filter:blur(14px);transform:scale(.88)}to{opacity:1;filter:none;transform:none}}
 @media (max-width:759px){.cd-doi{flex-direction:column;gap:18px}.cd-anh{width:min(78vw,40vh)}.cd-que{width:min(190px,48vw)}}
 @media (prefers-reduced-motion:reduce){.cd,.cd-canh,.cd-nen{transition:none}.cd-canh.hien *,.cd-canh.hien .cd-hao::after,.cd-vach i.chay::after{animation:none!important}
-.cd-hao.duong::after{opacity:1!important;transform:none!important}.cd-hao span,.cd-lan p:last-child,.cd-chu span:last-child{opacity:1!important}.cd-chu span:first-child{opacity:0}}
+.cd-hao.duong::after{opacity:1!important;transform:none!important}.cd-hao span,.cd-chu span:last-child{opacity:1!important}.cd-chu span:first-child{opacity:0}}
 </style>
 <dialog class="cd" data-chuyen aria-label="Chuyện năm Dê">
 <div class="cd-san" tabindex="-1" autofocus>
 <div class="cd-nen"></div>
-<div class="cd-tren"><div class="cd-vach" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="cd-bo" data-bo>Bỏ qua ›</button></div>
+<div class="cd-tren"><div class="cd-vach" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button type="button" class="cd-bo" data-bo>Bỏ qua ›</button></div>
 <div class="cd-khung" aria-live="polite">
-<section class="cd-canh" data-ms="8600">
-<p class="cd-nho ra">Chuyện năm Dê</p>
+<section class="cd-canh" data-ms="5600">
+<h2 class="ra">Đêm dài nhất<br>đã qua.</h2>
 <div class="cd-que" role="img" aria-label="Quẻ Thái: ba hào âm ở trên, ba hào dương ở dưới"><i class="cd-hao"></i><i class="cd-hao"></i><i class="cd-hao"></i>
-<i class="cd-hao duong" style="--tre:5s"><span style="--tre:5.4s">Giêng</span></i><i class="cd-hao duong" style="--tre:2.8s"><span style="--tre:3.2s">Chạp</span></i><i class="cd-hao duong" style="--tre:.6s"><span style="--tre:1s">Mười Một</span></i></div>
-<div class="cd-lan cd-loi"><p style="--tre:.6s">Đông chí đi qua.<br>Một hào dương trở lại.</p><p style="--tre:2.8s">Sang tháng Chạp,<br>thêm một.</p><p style="--tre:5s">Tháng Giêng đủ ba. Đó là quẻ Thái:<br>trời đất giao hòa, mùa xuân bắt đầu.</p></div>
+<i class="cd-hao duong" style="--tre:2.5s"><span style="--tre:2.8s">Giêng</span></i><i class="cd-hao duong" style="--tre:1.7s"><span style="--tre:2s">Chạp</span></i><i class="cd-hao duong" style="--tre:.9s"><span style="--tre:1.2s">Mười Một</span></i></div>
+<p class="cd-loi ra" style="--tre:3.2s">Nắng trở về, đủ ba vạch là sang xuân.</p>
 </section>
-<section class="cd-canh" data-ms="6200">
-<div class="cd-chu" lang="zh-Hant" role="img" aria-label="Chữ dương của khí dương đổi thành chữ dương là con dê"><span>陽</span><span>羊</span></div>
-<p class="cd-loi ra" style="--tre:.3s">Chữ “dương” của khí dương,<br>đọc lên giống chữ “dương” là con dê.</p>
+<section class="cd-canh" data-ms="4600">
+<div class="cd-chu" lang="zh-Hant" role="img" aria-label="Chữ dương là nắng đổi thành chữ dương là con dê"><span>陽</span><span>羊</span></div>
+<h2 class="ra" style="--tre:.2s">Dương là nắng.</h2>
+<h2 class="ra" style="--tre:2s">Dương cũng là dê.</h2>
 </section>
-<section class="cd-canh cd-doi" data-ms="6000">
-<div class="cd-anh ra"><img src="https://cdn.hstatic.net/products/200000711415/01_act-3030-0109_chinh-dien_93556e6fc4be4b2ba81a7c12ede62606.jpg" alt="Tranh Tam Dương Khai Thái, ba con dê" width="1000" height="1000"></div>
-<div class="cd-ke"><h2 class="ra" style="--tre:.4s">Tam Dương<br>Khai Thái</h2><p class="cd-loi ra" style="--tre:1s">Ba dương khí hóa thành ba con dê. Một lời chúc mở năm hanh thông, an hòa.</p></div>
-</section>
-<section class="cd-canh cd-doi" data-ms="8000">
+<section class="cd-canh cd-doi" data-ms="5200">
 <div class="cd-anh ra"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0056_199478a724_01_f7ff4bccafc2480c89f115b61585658f.jpg" alt="Tượng đàn dê quây quần" width="1000" height="1000"></div>
-<div class="cd-ke"><h2 class="ra" style="--tre:.4s">Hiền mà bền</h2><p class="cd-loi ra" style="--tre:1s">Dê con quỳ xuống khi bú mẹ. Người xưa lấy đó nhắc nhau về lòng biết ơn.</p><p class="cd-loi ra" style="--tre:3.2s">Còn trên vách đá, dê đi chậm mà chắc.</p></div>
+<div class="cd-ke"><h2 class="ra" style="--tre:.3s">Dê con quỳ<br>khi bú mẹ.</h2><p class="cd-loi ra" style="--tre:1.7s">Có lời biết ơn không cần nói thành tiếng.</p></div>
 </section>
-<section class="cd-canh" data-ms="8000">
-<p class="cd-nho ra">Tết Đinh Mùi 2027</p>
-<p class="to ra" style="--tre:.3s">Năm của Dê</p>
-<div class="cd-ba ra" style="--tre:.9s"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0069_489297b499_01_51916e7cf0314ca5b7350ddc59719a2c.jpg" alt="" width="1000" height="1000"><img src="https://cdn.hstatic.net/products/200000711415/01_act-bt-0070_chinh-dien_70eb2f1c1ad44aa18e18f8d990bd2453.jpg" alt="" width="1000" height="1000"><img src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0265_178c47583b_02_be720cf797914400a070cd3d28a8e2fe.jpg" alt="" width="1000" height="1000"></div>
-<p class="cd-loi ra" style="--tre:1.5s">Một lời chúc, một lòng biết ơn, hay sự bền chí.<br>Bạn muốn gửi điều gì?</p>
-<button type="button" class="cd-mo ra" style="--tre:2.1s" data-bo>Mở bộ sưu tập Dê</button>
+<section class="cd-canh" data-ms="6500">
+<p class="cd-nho ra">Đinh Mùi 2027</p>
+<p class="to ra" style="--tre:.2s">Năm của Dê</p>
+<div class="cd-ba"><img class="ra" style="--tre:.7s" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0069_489297b499_01_51916e7cf0314ca5b7350ddc59719a2c.jpg" alt="" width="1000" height="1000"><img class="ra" style="--tre:.95s" src="https://cdn.hstatic.net/products/200000711415/01_act-3030-0109_chinh-dien_93556e6fc4be4b2ba81a7c12ede62606.jpg" alt="" width="1000" height="1000"><img class="ra" style="--tre:1.2s" src="https://cdn.hstatic.net/products/200000711415/qtdv_act-bt-0265_178c47583b_02_be720cf797914400a070cd3d28a8e2fe.jpg" alt="" width="1000" height="1000"></div>
+<p class="cd-loi ra" style="--tre:1.7s">Tam Dương Khai Thái.<br>Bạn muốn chúc ai?</p>
+<button type="button" class="cd-mo ra" style="--tre:2.2s" data-bo>Mở bộ sưu tập Dê</button>
 </section>
 </div>
 <div class="cd-duoi"><button type="button" class="cd-tiep" data-tiep>Tiếp ›</button></div>
@@ -470,7 +463,7 @@ function den(k){clearTimeout(hen);if(k>cuoi)return dong();i=Math.max(0,k);var ms
 canh.forEach(function(c,j){c.classList.toggle('hien',j===i)});
 vach.forEach(function(v,j){v.classList.remove('chay');v.classList.toggle('xong',j<i||(calm&&j===i))});
 if(!calm){void vach[i].offsetWidth;vach[i].style.setProperty('--ms',ms+'ms');vach[i].classList.add('chay');if(!document.hidden)hen=setTimeout(function(){den(i+1)},ms)}
-nen.style.opacity=[.3,.55,.7,.85,1][i];tiep.hidden=i===cuoi}
+nen.style.opacity=[.35,.6,.8,1][i];tiep.hidden=i===cuoi}
 function dong(){if(tan)return;clearTimeout(hen);tan=true;hop.classList.add('tan');setTimeout(function(){hop.close()},calm?0:700)}
 function mo(){tan=false;hop.classList.remove('tan');hop.showModal();den(0)}
 hop.addEventListener('close',function(){clearTimeout(hen);hop.classList.remove('tan');canh.forEach(function(c){c.classList.remove('hien')});
