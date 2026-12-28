@@ -611,3 +611,5 @@
   });
   document.addEventListener("click", function (e) { if (!box.contains(e.target)) dong(); });
 })();
+
+;(function(){var n=document.querySelector(".noi");if(!n)return;function x(){n.classList.toggle("xa",window.scrollY>500)}addEventListener("scroll",x,{passive:true});x()})();
