@@ -726,4 +726,4 @@ html{scroll-behavior:auto}
 
 /* dễ bấm, dễ đọc (28/12/2026) */
 .foot .f1-cot ul{gap:0}.foot .f1-cot li a{display:inline-block;padding:7px 0}.foot .f1-bot a{display:inline-block;padding:6px 0}.top .hd-menu a{padding-top:9px;padding-bottom:9px}header .hd-by{font-size:.7rem}
-.noi:not(.mo) .noi-an{display:none}.noi .noi-them{font-size:1.3rem;line-height:1}.noi button[aria-label="Lên đầu trang"]{transition:opacity .4s}.noi:not(.xa) button[aria-label="Lên đầu trang"]{opacity:0;pointer-events:none}@media (max-width:900px){.noi{display:none}}
+.noi button[aria-label="Lên đầu trang"]{transition:opacity .4s}.noi:not(.xa) button[aria-label="Lên đầu trang"]{opacity:0;pointer-events:none}@media (max-width:900px){.noi{display:none}}
