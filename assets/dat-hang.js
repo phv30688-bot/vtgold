@@ -28,6 +28,27 @@
   }
   function id(x) { return document.getElementById(x); }
 
+  /* đường dự phòng khi CRM không nhận: chép nội dung rồi mở Zalo để khách dán gửi */
+  function quaZalo(sau, noiDung) {
+    boZalo();
+    var h = the("div", "dc-zalo"), o = the("textarea"), a = the("a", "button", "Chép nội dung và mở Zalo"), b = the("p", "dc-zalo-bao");
+    h.appendChild(the("p", "", "Bạn có thể gửi ngay qua Zalo 0904 866 869. Nội dung đã soạn sẵn, bạn chỉ cần dán vào khung chat và gửi."));
+    o.readOnly = true; o.value = noiDung; o.rows = Math.min(10, noiDung.split("\n").length + 1);
+    o.setAttribute("aria-label", "Nội dung gửi qua Zalo");
+    a.href = "https://zalo.me/0904866869"; a.target = "_blank"; a.rel = "noopener";
+    b.setAttribute("role", "status");
+    a.addEventListener("click", function () {
+      var duoc = false;
+      o.focus(); o.select(); o.setSelectionRange(0, noiDung.length);
+      try { duoc = document.execCommand("copy"); } catch (e) {}
+      b.textContent = duoc ? "Đã chép. Trong Zalo, bạn bấm giữ khung chat, chọn Dán rồi gửi." : "Máy chưa cho chép tự động. Bạn bấm giữ khung nội dung ở trên để chép, rồi dán vào Zalo.";
+    });
+    [o, a, b].forEach(function (e) { h.appendChild(e); });
+    sau.parentNode.insertBefore(h, sau.nextSibling);
+  }
+  function boZalo() { var cu = document.querySelector(".dc-zalo"); if (cu) cu.parentNode.removeChild(cu); }
+  window.VTG_ZALO = { mo: quaZalo, bo: boZalo };
+
   /* nút nổi, chỉ hiện khi đã chọn */
   var trangDat = id("dat-hang"), noi = null;
   function veNut() {
@@ -193,10 +214,11 @@
     var tin = dong.join("\n");
     if (tin.length > 1950) return loi("Nội dung đơn hơi dài. Bạn rút ngắn ghi chú hoặc lời đề, phần còn lại VT Gold sẽ ghi khi gọi.", "dh-ghi");
 
+    boZalo();
     gui.disabled = true; kq.className = "result"; kq.textContent = "Đang gửi đơn...";
     var hen = window.AbortController ? new AbortController() : null;
     var gio = hen && setTimeout(function () { hen.abort(); }, 20000);
-    (THU ? Promise.resolve({ ok: true }) : fetch(CONG, {
+    (THU ? Promise.resolve({ ok: !/[?&]loi=1/.test(location.search) }) : fetch(CONG, {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: hen ? hen.signal : undefined,
       body: JSON.stringify({ name: gt("dh-ten"), phone: so, interest: "Đơn đặt hàng " + ma + " · " + tong(ds) + " món · " + sotien, message: tin, hp: id("dh-hp").value })
     })).then(function (r) {
@@ -209,7 +231,8 @@
       ghi([]); ma = "";
       xong.focus(); window.scrollTo(0, 0);
     }).catch(function () {
-      loi("Đơn chưa gửi được. Danh sách của bạn vẫn còn đây. Bạn thử lại, hoặc gọi 0904 866 869 và đọc mã " + ma + ".");
+      loi("Đơn chưa gửi được. Danh sách của bạn vẫn còn đây.");
+      quaZalo(kq, dong[0] + "\nTên: " + gt("dh-ten") + "\nĐiện thoại: " + so + "\n" + dong.slice(1).join("\n"));
     }).then(function () { clearTimeout(gio); gui.disabled = false; });
   });
 })();

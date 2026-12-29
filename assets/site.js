@@ -523,6 +523,7 @@
       var tacPhamText = tacPhamSelect.value ? tacPhamSelect.options[tacPhamSelect.selectedIndex].text : "";
       var interest = loaiSelect.options[loaiSelect.selectedIndex].text + (tacPhamText ? " · " + tacPhamText : "");
 
+      if (window.VTG_ZALO) VTG_ZALO.bo();
       nutGui.disabled = true;
       ketQua.className = "result";
       ketQua.textContent = "Đang gửi...";
@@ -547,6 +548,7 @@
         .catch(function () {
           ketQua.className = "result is-error";
           ketQua.textContent = "Gửi chưa thành công, vui lòng gọi trực tiếp 0904 866 869.";
+          if (window.VTG_ZALO) VTG_ZALO.mo(ketQua, "Yêu cầu tư vấn quà tặng\nTên: " + ten + "\nLiên hệ: " + lienHe + "\nQuan tâm: " + interest + (loiNhan ? "\n" + loiNhan : ""));
         })
         .finally(function () {
           nutGui.disabled = false;
