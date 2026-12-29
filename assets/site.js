@@ -514,6 +514,7 @@
       var loiNhan = document.getElementById("f-loi-nhan").value.trim();
       var gia = function (id) { var o = document.getElementById(id); return o ? o.value.trim() : ""; };
       var them = [];
+      if (lienHe.length > 30) them.push("Liên hệ: " + lienHe);
       if (gia("f-don-vi")) them.push("Đơn vị: " + gia("f-don-vi"));
       if (gia("f-so-luong")) them.push("Số lượng: " + gia("f-so-luong"));
       if (gia("f-ngan-sach")) them.push("Ngân sách mỗi món: " + gia("f-ngan-sach"));
