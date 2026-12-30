@@ -92,7 +92,7 @@
   var TEN = {
     "ca-chep-va-hoa":"Tranh Cá Chép và Hoa", "ca-chep-vuot-vu-mon":"Tranh Cá Chép Vượt Vũ Môn", "phuc-loc-tho":"Tranh Phúc Lộc Thọ",
     "con-giap":"Tượng Con Giáp", "tuong-rong":"Tượng Rồng", "bieu-trung-di-san":"Ấn Rồng và Trống Đồng", "tuong-ngua":"Tượng Ngựa",
-    "ngua-ma-dao":"Tranh Ngựa", "linh-vat-cat-tuong":"Tranh Dê, Trâu, Gà, Mèo, Chó", "linh-vat-chieu-tai":"Tượng Tỳ Hưu và Linh Vật",
+    "ngua-ma-dao":"Tranh Ngựa", "linh-vat-cat-tuong":"Tranh Linh Vật Cát Tường", "linh-vat-chieu-tai":"Tượng Tỳ Hưu và Linh Vật",
     "hoa-sen":"Tranh Hoa Sen", "an-hanh-phuc":"Tranh Chữ An, Hạnh Phúc", "chu-tam":"Tranh Chữ Tâm", "chu-tho":"Tranh Chữ Thọ",
     "mot-chu-gui-trao":"Tranh Một Chữ Gửi Trao", "phuc-loc-phat":"Tranh Chữ Phúc, Lộc, Phát", "phat-giao-bo-de":"Tranh Phật, Bồ Tát, Bồ Đề",
     "tung-hac":"Tranh Tùng Hạc", "thuyen-buom":"Tranh Thuyền Buồm", "tuong-ca":"Tượng Cá Chép, Cá Rồng", "tinh-than":"Tranh Cưới và Gia Đình",
