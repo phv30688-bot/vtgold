@@ -727,3 +727,16 @@ html{scroll-behavior:auto}
 /* dễ bấm, dễ đọc (28/12/2026) */
 .foot .f1-cot ul{gap:0}.foot .f1-cot li a{display:inline-block;padding:7px 0}.foot .f1-bot a{display:inline-block;padding:6px 0}.top .hd-menu a{padding-top:9px;padding-bottom:9px}header .hd-by{font-size:.7rem}
 .noi button[aria-label="Lên đầu trang"]{transition:opacity .4s}.noi:not(.xa) button[aria-label="Lên đầu trang"]{opacity:0;pointer-events:none}@media (max-width:900px){.noi{display:none}}
+
+/* chọn theo ngân sách ở đầu trang */
+.ns-b{padding:8px 0;background:#101116;border:1px solid rgba(179,146,86,.45);box-shadow:0 20px 44px #000b;text-align:left}
+.ns-b a{position:relative;display:block;padding:11px 22px 11px 42px;font-family:var(--serif);font-size:1rem;line-height:1.3;letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--chu)}
+.ns-b a:before{content:"";position:absolute;left:20px;top:50%;width:7px;height:7px;margin-top:-4px;transform:rotate(45deg);border:1px solid var(--gold)}
+.ns-b a:hover,.ns-b a:focus-visible{background:#1b1d26;color:var(--gold-sang)}.ns-b a:hover:before{background:var(--gold-sang)}
+.ns{position:relative;justify-self:end}
+.ns>button{display:flex;align-items:center;gap:9px;padding:8px 0;background:none;border:0;color:var(--chu-mo);font:inherit;font-size:.74rem;letter-spacing:.16em;cursor:pointer}
+.ns>button:after{content:"";width:5px;height:5px;margin-top:-3px;border:solid var(--gold-sang);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.ns>button:hover,.ns>button[aria-expanded=true]{color:var(--gold-sang)}
+.ns .ns-b{position:absolute;right:0;top:calc(100% + 6px);z-index:5}.ns .ns-b[hidden]{display:none}
+@media (max-width:1020px){.hd-r1{position:relative}.ns{position:absolute;left:10px;top:9px}.ns>button{min-height:36px;padding:0;gap:0;font-size:.7rem;letter-spacing:.02em;line-height:1.25;text-align:left}.ns>button:after,.ns .dai{display:none}.ns .cuoi{display:inline-block}.ns .cuoi:first-letter{text-transform:uppercase}.ns>button{color:var(--gold-sang)}.ns .ns-b{left:0;right:auto}.ns .ns-b a{padding-top:13px;padding-bottom:13px}}
+@media (max-width:374px){.ns>button{width:38px}}

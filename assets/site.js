@@ -617,3 +617,6 @@
 })();
 
 ;(function(){var n=document.querySelector(".noi");if(!n)return;function x(){n.classList.toggle("xa",window.scrollY>500)}addEventListener("scroll",x,{passive:true});x()})();
+
+(function(){var n=document.querySelector('.ns');if(!n)return;var b=n.querySelector('button'),p=n.querySelector('.ns-b');function mo(x){p.hidden=!x;b.setAttribute('aria-expanded',x)}
+b.onclick=function(){mo(p.hidden)};p.addEventListener('click',function(e){if(e.target.closest('a'))mo(false)});document.addEventListener('click',function(e){if(!n.contains(e.target))mo(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){mo(false);b.focus()}})})();
